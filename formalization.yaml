@@ -53,18 +53,18 @@ sources:
       - "Leonhard Euler"
     id: "Euler (1782), Verh. Zeeuwsch Genootsch. Wetensch. Vlissingen 9, 85-239"
     type: paper
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Classical obstruction to transversals on even cyclic Latin squares Z_{2k}."
+    note: "Classical obstruction to transversals on even cyclic Latin squares Z_{2k}, independently proved in cyclicSquare_even_no_transversal."
   - title: "A note on finite abelian groups / A combinatorial problem on abelian groups"
     authors:
       - "Lowell J. Paige"
       - "Marshall Hall Jr."
     id: "Paige (1947), Bull. AMS 53, 590-593; Hall (1952), Proc. AMS 3, 584-587"
     type: paper
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Sum-of-entries criterion for transversals in finite abelian groups (formalized in cyclicSquare_even_no_transversal and generalized in delta_lemma_obstruction)."
+    note: "Sum-of-entries criterion for transversals in finite abelian groups (independently proved in cyclicSquare_even_no_transversal and generalized in delta_lemma_obstruction)."
   - title: "On orthogonal Latin squares"
     authors:
       - "Henry B. Mann"
@@ -80,7 +80,7 @@ sources:
       - "Nicholas J. Cavenagh"
     id: "Drapal & Kepka (1989), Comment. Math. Univ. Carolin. 30, 621-626; Cavenagh (2003), Discrete Math. 266, 139-151"
     type: paper
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
     note: "Minimum Latin trade sizes on cyclic groups Z_5 (d = 8) and Z_7 (d = 9), re-certified in pure Lean kernel alongside the d < 2n translation reduction and cofactor-vanishing radii."
   - title: "The number of transversals in a Latin square"
@@ -91,7 +91,7 @@ sources:
     id: "doi:10.1007/s10623-006-0012-8"
     type: paper
     location: "https://doi.org/10.1007/s10623-006-0012-8"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
     note: "Designs, Codes and Cryptography 40 (2006), 269-284. Exhaustive species classification and minimum transversal bounds up to order 9, including the order-9 extremal few-transversal Latin square LS9fewtrans (T = 68) certified directly in pure-kernel Lean 4 here."
   - title: "Transversals in Latin squares: A survey / Counting transversals via parastrophy signed sums"
@@ -100,9 +100,9 @@ sources:
       - "Ian M. Wanless"
     id: "Wanless (2011), Surveys in Combinatorics, 403-437; Best & Wanless (2020), Algebr. Comb. 3(6), 1375-1391 (arXiv:1912.11230)"
     type: paper
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Established the 4-type parity partition, the 4-point Walsh-Hadamard parastrophy signed-sum identity, the 4 | T(L) total sign-nullity criterion, and the order-7 and order-9 extremal squares LS7mu and LS9fewtrans formalized here."
+    note: "Established the 4-type parity partition, the 4-point Walsh-Hadamard parastrophy signed-sum identity, the 4 | T(L) total sign-nullity criterion, and the order-7 and order-9 extremal squares LS7mu and LS9fewtrans independently proved here."
   - title: "Finite nets II: Uniqueness and imbedding / Polyhedral structure of the 3-index assignment polytope"
     authors:
       - "Richard H. Bruck"
