@@ -14,9 +14,9 @@
       "path": "RyserTransversals/fidelity.json",
       "source_sha256": "1f317783536dce569afcf59f39bfd68546116e98b7b0a73d33053060c385c2d7",
       "source_lines": 1048,
-      "reader_sha256": "a32f003ae41a8028a2569ab1704630e314ae8a49aa45cfe319ac492571c4eb2a",
-      "reader_lines": 958,
-      "summary": "14 internal workflow fields removed; 1 text field normalized"
+      "reader_sha256": "e2f93e14528bb038746ee84223f71743c9cb8c4b6dfa43e5ae8fca4194f5d01f",
+      "reader_lines": 954,
+      "summary": "16 internal workflow fields removed"
     },
     {
       "path": "RyserTransversals/receipt.json",

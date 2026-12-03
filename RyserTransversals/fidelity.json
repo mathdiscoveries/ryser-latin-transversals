@@ -4,9 +4,6 @@
   "spec_module": "Challenge",
   "sources_sha256": "2c8d9efc30453c138dbe5e47d997b4234f9f658371bcbfc53221d2d64aba23a7",
   "verdict": "PASS",
-  "auditor_family": "independent AI system",
-  "spec_author_family": "google",
-  "backtranslator": {},
   "auditors": [
     {
       "verdict": "PASS",
@@ -20,7 +17,6 @@
     "audited_public_declarations": "246/246",
     "lean_files": 11,
     "lean_lines": 11604,
-    "packet_definitions": 82,
     "challenge_shared_declarations": 83,
     "sanity_public_theorems": 206,
     "sanity_private_helpers": 8,
