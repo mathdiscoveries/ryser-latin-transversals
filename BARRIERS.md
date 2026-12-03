@@ -1,0 +1,108 @@
+# Formalization Scope and Irreducible Barriers (`ryser-latin-transversals`)
+
+Generated and checked by AI systems. No human mathematician has yet refereed the proof.
+
+All **5 of 5** structural theorem families in `sources/claims.md`
+(universal odd-order $\Delta$-lemma no-go and mod-4 $\mathbb{Z}_2$-defect dichotomy; odd-order
+group orthogonal mates and heterogeneous block extensions; intercalate turn law and exact
+$\mathbb{Z}_5$/$\mathbb{Z}_7$ trade and cofactor radii; Best–Wanless Walsh–Hadamard
+sign-nullity wall; and conflict-clique LP collapse and $\mathbb{Z}_4$ Chvátal–Gomory hierarchy)
+together with foundational cyclic parity, $\nu(\mathbb{Z}_8) = 7$, all distance-$9$ $\mathbb{Z}_7$
+trades ($T = 19$ with an internal zero-cofactor cell, backed by pure-kernel pairwise distinctness
+of all 66 reduced distance-9 trade grids), exact Chvátal rank $2$ of $\sum_{S_9} x \le 2$ over
+$P_{\mathrm{line}}(\mathbb{Z}_4)$ (violated at $27/13 > 2$ on full $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$
+and valid on $\mathrm{CG}_2(P_{\mathrm{line}}(\mathbb{Z}_4))$), the order-$9$ extremal witness
+`LS9fewtrans` ($T = 68$, McKay–McLeod–Wanless 2006), and orthogonal-mate Hamming bounds are
+completely proved in pure-kernel Lean 4 (`0` `sorry`, `0` `admit`, `0` `native_decide`,
+standard axioms `{propext, Classical.choice, Quot.sound}` only) and exposed in
+`Challenge.lean` / `comparator.json` (**70 compared theorems**, `70/73` total claims, all unconditional).
+
+The items below are the **only** results remaining outside pure-kernel Lean 4, each classified
+under an irreducible barrier class:
+
+---
+
+## 1. Open Problem Context: Ryser's Conjecture (1967)
+
+- **Statement:** Every odd-order Latin square has at least one full transversal ($T(L) \ge 1$).
+- **Status:** Open for general odd orders $n$ as of 2026 (known exhaustively for odd $n \le 9$,
+  with near-transversal lower bounds reaching $n - 1$ for sufficiently large odd $n$,
+  Montgomery 2023).
+- **Role in this package:** Neither Ryser's Conjecture nor its negation is asserted, assumed,
+  or proved. Every one of the `70` compared theorems in `Challenge.lean` is an unconditional
+  structural theorem, barrier theorem, or certified finite witness.
+
+---
+
+## 2. `external_compute_scale`: Exhaustive Computational Censuses
+
+Verified in audited zero-float integer/rational Python (`m1_verify.py`, deterministic receipt
+`m1_receipt.json` SHA-256
+`8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`):
+
+1. **Complete $1 \le n \le 7$ orbit–stabilizer enumeration (`Census 1`):**
+   - Exhaustive classification of all `1, 1, 1, 2, 2, 12, 147` main classes and
+     `1, 1, 1, 2, 2, 22, 564` isotopy classes for $1 \le n \le 7$, reproducing all
+     `16,942,080` reduced order-7 squares and the exact orbit sum `61,479,419,904,000` labeled
+     order-7 squares, plus transversal/bachelor statistics (`90` odd vs. `57` even $T$ and
+     `93 / 147` bachelor classes at $n = 7$; `6 / 12` transversal-free classes at $n = 6$).
+   - **What IS in pure-kernel Lean 4:** Representative finite benchmark witnesses
+     (`kleinFourSquare`, `n5NonGroup`, `n7LS7mu`, `n7Flip1`, `n7EvenPos`) are certified directly
+     in `finite_witnesses_le7_certified`, alongside exact isotopy and $S_3$ parastrophy
+     invariance (`isotopy_preserves_transversalCount_and_abs_sums`,
+     `transpose_preserves_transversalCount_and_swaps_sums`,
+     `rowSymConj_preserves_transversalCount_and_swaps_sums`).
+   - **Workload and current implementation boundary:** Exhaustively generating and canonizing all
+     `16,942,080` reduced order-7 Latin squares into `147` main classes and computing
+     automorphism stabilizers and full transversal spectra is a large finite enumeration workload
+     not implemented in this Lean package (no pure-kernel order-7 full-space generator/canonizer
+     or decomposed certificate has been built or benchmarked here), so Census 1 remains verified
+     externally in exact zero-float integer/rational Python (`m1_verify.py`).
+
+2. **Uniqueness across all 147 order-7 main classes for total sign-nullity (`Census 2`):**
+   - Exhaustive sweep over all `147` order-7 main-class representatives proving that exactly `2`
+     main classes achieve $(S_{rc}, S_{rs}, S_{cs}) = (0, 0, 0)$ (and `2` additional classes
+     have a single vanishing signed sum).
+   - **What IS in pure-kernel Lean 4:** Both total sign-nullity witnesses (`n7TotalNullWit24`
+     with $T = 24$, $t = (6, 6, 6, 6)$, `0` bachelor cells, `15` intercalates; `n7TotalNullWit16`
+     with $T = 16$, $t = (4, 4, 4, 4)$, `3` bachelor cells, `16` intercalates) and the general
+     Walsh–Hadamard $4 \mid T(L)$ theorem (`best_wanless_walsh_hadamard`,
+     `total_sign_null_dvd_four`) are proved unconditionally in pure kernel.
+   - **Workload and current implementation boundary:** Uniqueness depends on Census 1's complete
+     partition of all `16,942,080` reduced order-7 squares into `147` main classes plus
+     signed-transversal evaluation over `7! = 5,040` column permutations per representative
+     (`740,880` permutations total). Because no complete `147`-class kernel enumeration or
+     decomposed uniqueness certificate is implemented in this package, Census 2 remains verified
+     externally in `m1_verify.py`.
+
+3. **Large-order Meet-in-the-Middle DP certifications at $n = 11, 13$ (`Census 3`):**
+   - Exact MITM DP transversal counts for the order-11 witness `LS11fewtrans` ($n = 11$, $T = 778$;
+     upper bound $t_{\min}(11) \le 778$ recorded by R. Bean on OEIS A091323, Sep 2026, alongside the
+     McKay–McLeod–Wanless transversal-data archive) and R. Bean's order-13 square ($n = 13$,
+     $T = 11{,}744$, OEIS A091323, Sep 2026).
+   - **What IS in pure-kernel Lean 4:** All three previously bundled smaller items are now proved
+     unconditionally in pure-kernel Lean 4: (a) the order-9 extremal witness `LS9fewtrans`
+     ($T = 68$, McKay–McLeod–Wanless 2006; compared theorem `ls9FewTrans_transversalCount_eq_68`,
+     proved via depth-2 sharded backtracking under default kernel limits with zero `set_option`),
+     (b) for every $k \ge 1$,
+     $T(\mathbb{Z}_{2k}) = 0$, $\nu(\mathbb{Z}_{2k}) \le 2k - 1$, and exact $\nu(\mathbb{Z}_8) = 7$
+     (`cyclicSquare_even_no_transversal`, `cyclicSquare_even_partialTransversal_card_le`,
+     `cyclicSquare8_nu_eq_seven`), and (c) $T(L) = 19$ together with an internal changed
+     zero-cofactor cell $S_{cs}^{(r,c)}(L) = 0$ (hence $7 \mid S_{cs}^{(r,c)}(L)$)
+     for every order-7 Latin square $L$ at Hamming distance $9$ from $\mathbb{Z}_7$
+     (proved in Lean via three affine $\mathbb{Z}_7$-autotopism orbit representatives; compared
+     theorems `z7_perturbation_and_cofactor_radii` and
+     `z7_d9_all_t19_and_internal_cofactor_zero`, backed by verified internal library theorem
+     `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` certifying all `66` pairwise
+     distinct reduced distance-9 trade grids (`((enumReducedTrades 7 9).map (applyTrade 7)).Nodup`)
+     and $7 \nmid S_{cs}^{(0,0)}$ on every entry directly in pure kernel).
+   - **Workload and current implementation boundary:** Direct permutation enumeration spans
+     $11! = 39{,}916{,}800$ permutations at $n = 11$ (a `5`/`6`-row MITM split has up to
+     `55,440` and `332,640` ordered partial column choices before symbol pruning) and
+     $13! = 6{,}227{,}020{,}800$ permutations at $n = 13$ (a `6`-row MITM boundary has up to
+     $\binom{13}{6}^2 = 2{,}944{,}656$ column/symbol mask pairs). This package's direct
+     backtracking counter (`enumTransAux` / `countTransFn`, sharded at depth 2 for $n = 9$ in
+     `C70`) has not been scaled or replaced by a verified MITM/decomposed pure-kernel certificate
+     at $n = 11$ or $n = 13$ (no kernel resource benchmark for a decomposed $n = 11$ or $n = 13$
+     certificate has been run here), so these two larger counts remain verified externally by
+     exact integer MITM DP in `m1_verify.py`.

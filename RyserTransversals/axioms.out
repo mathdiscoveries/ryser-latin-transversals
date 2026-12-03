@@ -1,0 +1,893 @@
+RyserTransversals.LatinSquare : ℕ → Type
+'RyserTransversals.LatinSquare' does not depend on any axioms
+@RyserTransversals.LatinSquare.ext : ∀ {n : ℕ} {x y : RyserTransversals.LatinSquare n}, x.entry = y.entry → x = y
+'RyserTransversals.LatinSquare.ext' does not depend on any axioms
+@RyserTransversals.LatinSquare.ofInjective : {n : ℕ} →
+  (entry : Fin n → Fin n → Fin n) →
+    (∀ (r : Fin n), Function.Injective (entry r)) →
+      (∀ (c : Fin n), Function.Injective fun r => entry r c) → RyserTransversals.LatinSquare n
+'RyserTransversals.LatinSquare.ofInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.row_injective : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r : Fin n),
+  Function.Injective (L.entry r)
+'RyserTransversals.LatinSquare.row_injective' does not depend on any axioms
+@RyserTransversals.LatinSquare.row_surjective : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r : Fin n),
+  Function.Surjective (L.entry r)
+'RyserTransversals.LatinSquare.row_surjective' does not depend on any axioms
+@RyserTransversals.LatinSquare.col_injective : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (c : Fin n),
+  Function.Injective fun r => L.entry r c
+'RyserTransversals.LatinSquare.col_injective' does not depend on any axioms
+@RyserTransversals.LatinSquare.col_surjective : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (c : Fin n),
+  Function.Surjective fun r => L.entry r c
+'RyserTransversals.LatinSquare.col_surjective' does not depend on any axioms
+@RyserTransversals.LatinSquare.rowEquiv : {n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Equiv.Perm (Fin n)
+'RyserTransversals.LatinSquare.rowEquiv' depends on axioms: [Classical.choice]
+@RyserTransversals.LatinSquare.colEquiv : {n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Equiv.Perm (Fin n)
+'RyserTransversals.LatinSquare.colEquiv' depends on axioms: [Classical.choice]
+@RyserTransversals.LatinSquare.rowEquiv_apply : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n),
+  (L.rowEquiv r) c = L.entry r c
+'RyserTransversals.LatinSquare.rowEquiv_apply' depends on axioms: [Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.colEquiv_apply : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n),
+  (L.colEquiv c) r = L.entry r c
+'RyserTransversals.LatinSquare.colEquiv_apply' depends on axioms: [Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.IsReduced : {n : ℕ} → [NeZero n] → RyserTransversals.LatinSquare n → Prop
+'RyserTransversals.LatinSquare.IsReduced' depends on axioms: [propext]
+@RyserTransversals.LatinSquare.hammingDist : {n : ℕ} →
+  RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.LatinSquare.hammingDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.hammingDist_self : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), L.hammingDist L = 0
+'RyserTransversals.LatinSquare.hammingDist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.hammingDist_comm : ∀ {n : ℕ} (L₁ L₂ : RyserTransversals.LatinSquare n),
+  L₁.hammingDist L₂ = L₂.hammingDist L₁
+'RyserTransversals.LatinSquare.hammingDist_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.hammingDist_eq_zero_iff : ∀ {n : ℕ} (L₁ L₂ : RyserTransversals.LatinSquare n),
+  L₁.hammingDist L₂ = 0 ↔ L₁ = L₂
+'RyserTransversals.LatinSquare.hammingDist_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.toGrid : {n : ℕ} → RyserTransversals.LatinSquare n → List (List ℕ)
+'RyserTransversals.LatinSquare.toGrid' does not depend on any axioms
+@RyserTransversals.LatinSquare.toGrid_length : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), L.toGrid.length = n
+'RyserTransversals.LatinSquare.toGrid_length' depends on axioms: [propext]
+@RyserTransversals.LatinSquare.toGrid_getD_getD : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n),
+  (L.toGrid.getD ↑r []).getD (↑c) 0 = ↑(L.entry r c)
+'RyserTransversals.LatinSquare.toGrid_getD_getD' depends on axioms: [propext]
+@RyserTransversals.IsTransversal : {n : ℕ} → RyserTransversals.LatinSquare n → Equiv.Perm (Fin n) → Prop
+'RyserTransversals.IsTransversal' depends on axioms: [Quot.sound]
+@RyserTransversals.isTransversal_iff_injective : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (σ : Equiv.Perm (Fin n)), RyserTransversals.IsTransversal L σ ↔ Function.Injective fun r => L.entry r (σ r)
+'RyserTransversals.isTransversal_iff_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.decidableIsTransversal : {n : ℕ} →
+  (L : RyserTransversals.LatinSquare n) → (σ : Equiv.Perm (Fin n)) → Decidable (RyserTransversals.IsTransversal L σ)
+'RyserTransversals.decidableIsTransversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsTransversal.symPerm : {n : ℕ} →
+  {L : RyserTransversals.LatinSquare n} →
+    {σ : Equiv.Perm (Fin n)} → RyserTransversals.IsTransversal L σ → Equiv.Perm (Fin n)
+'RyserTransversals.IsTransversal.symPerm' depends on axioms: [Classical.choice, Quot.sound]
+@RyserTransversals.IsTransversal.symPerm_apply : ∀ {n : ℕ} {L : RyserTransversals.LatinSquare n}
+  {σ : Equiv.Perm (Fin n)} (h : RyserTransversals.IsTransversal L σ) (r : Fin n), h.symPerm r = L.entry r (σ r)
+'RyserTransversals.IsTransversal.symPerm_apply' depends on axioms: [Classical.choice, Quot.sound]
+@RyserTransversals.transversalFinset : {n : ℕ} → RyserTransversals.LatinSquare n → Finset (Equiv.Perm (Fin n))
+'RyserTransversals.transversalFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.mem_transversalFinset : ∀ {n : ℕ} {L : RyserTransversals.LatinSquare n} {σ : Equiv.Perm (Fin n)},
+  σ ∈ RyserTransversals.transversalFinset L ↔ RyserTransversals.IsTransversal L σ
+'RyserTransversals.mem_transversalFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.transversalCount : {n : ℕ} → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.transversalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.HasTransversal : {n : ℕ} → RyserTransversals.LatinSquare n → Prop
+'RyserTransversals.HasTransversal' depends on axioms: [Quot.sound]
+@RyserTransversals.hasTransversal_iff_pos : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.HasTransversal L ↔ 0 < RyserTransversals.transversalCount L
+'RyserTransversals.hasTransversal_iff_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsBachelorCell : {n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Fin n → Prop
+'RyserTransversals.IsBachelorCell' depends on axioms: [Quot.sound]
+@RyserTransversals.decidableIsBachelorCell : {n : ℕ} →
+  (L : RyserTransversals.LatinSquare n) → (r c : Fin n) → Decidable (RyserTransversals.IsBachelorCell L r c)
+'RyserTransversals.decidableIsBachelorCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsPartialTransversal : {n : ℕ} → RyserTransversals.LatinSquare n → Finset (Fin n × Fin n) → Prop
+'RyserTransversals.IsPartialTransversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsOrthogonalMate : {n : ℕ} → RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n → Prop
+'RyserTransversals.IsOrthogonalMate' does not depend on any axioms
+@RyserTransversals.isOrthogonalMate_iff_injective : ∀ {n : ℕ} (L M : RyserTransversals.LatinSquare n),
+  RyserTransversals.IsOrthogonalMate L M ↔ Function.Injective fun p => (L.entry p.1 p.2, M.entry p.1 p.2)
+'RyserTransversals.isOrthogonalMate_iff_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsOrthogonalMate.transversalAt : {n : ℕ} →
+  {L M : RyserTransversals.LatinSquare n} → RyserTransversals.IsOrthogonalMate L M → Fin n → Equiv.Perm (Fin n)
+'RyserTransversals.IsOrthogonalMate.transversalAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsOrthogonalMate.transversalAt_mate_entry : ∀ {n : ℕ} {L M : RyserTransversals.LatinSquare n}
+  (h : RyserTransversals.IsOrthogonalMate L M) (a r : Fin n), M.entry r ((h.transversalAt a) r) = a
+'RyserTransversals.IsOrthogonalMate.transversalAt_mate_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsOrthogonalMate.transversalAt_isTransversal : ∀ {n : ℕ} {L M : RyserTransversals.LatinSquare n}
+  (h : RyserTransversals.IsOrthogonalMate L M) (a : Fin n), RyserTransversals.IsTransversal L (h.transversalAt a)
+'RyserTransversals.IsOrthogonalMate.transversalAt_isTransversal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.IsOrthogonalMate.transversalAt_disjoint : ∀ {n : ℕ} {L M : RyserTransversals.LatinSquare n}
+  (h : RyserTransversals.IsOrthogonalMate L M) {a b : Fin n},
+  a ≠ b → ∀ (r : Fin n), (h.transversalAt a) r ≠ (h.transversalAt b) r
+'RyserTransversals.IsOrthogonalMate.transversalAt_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.transversalCount_ge_sub_hammingDist_of_disjoint : ∀ {n : ℕ} (L L' : RyserTransversals.LatinSquare n)
+  (T : Fin n → Equiv.Perm (Fin n)),
+  (∀ (a : Fin n), RyserTransversals.IsTransversal L (T a)) →
+    (∀ (a b : Fin n), a ≠ b → ∀ (r : Fin n), (T a) r ≠ (T b) r) →
+      n - L.hammingDist L' ≤ RyserTransversals.transversalCount L'
+'RyserTransversals.transversalCount_ge_sub_hammingDist_of_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.IsOrthogonalMate.transversalCount_ge_sub_hammingDist : ∀ {n : ℕ}
+  {L M : RyserTransversals.LatinSquare n},
+  RyserTransversals.IsOrthogonalMate L M →
+    ∀ (L' : RyserTransversals.LatinSquare n), n - L.hammingDist L' ≤ RyserTransversals.transversalCount L'
+'RyserTransversals.IsOrthogonalMate.transversalCount_ge_sub_hammingDist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.cayleySquareOfEquiv : {G : Type u_1} →
+  [Group G] → {n : ℕ} → Fin n ≃ G → RyserTransversals.LatinSquare n
+'RyserTransversals.cayleySquareOfEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.cayleySquareOfEquiv_entry : ∀ {G : Type u_1} [inst : Group G] {n : ℕ} (e : Fin n ≃ G) (r c : Fin n),
+  (RyserTransversals.cayleySquareOfEquiv e).entry r c = e.symm (e r * e c)
+'RyserTransversals.cayleySquareOfEquiv_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cayleySquare : (G : Type u_1) →
+  [Group G] → [inst : Fintype G] → RyserTransversals.LatinSquare (Fintype.card G)
+'RyserTransversals.cayleySquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare : (n : ℕ) → RyserTransversals.LatinSquare n
+'RyserTransversals.cyclicSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_entry_val : ∀ (n : ℕ) (r c : Fin n),
+  ↑((RyserTransversals.cyclicSquare n).entry r c) = (↑r + ↑c) % n
+'RyserTransversals.cyclicSquare_entry_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_entry_zmod : ∀ (n : ℕ) [NeZero n] (r c : Fin n),
+  ↑↑((RyserTransversals.cyclicSquare n).entry r c) = ↑↑r + ↑↑c
+'RyserTransversals.cyclicSquare_entry_zmod' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_isReduced : ∀ (n : ℕ) [inst : NeZero n], (RyserTransversals.cyclicSquare n).IsReduced
+'RyserTransversals.cyclicSquare_isReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.two_mul_sum_fin_val : ∀ (m : ℕ), 2 * ∑ i, ↑i = m * (m - 1)
+'RyserTransversals.two_mul_sum_fin_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_even_no_transversal : ∀ (k : ℕ),
+  1 ≤ k → RyserTransversals.transversalCount (RyserTransversals.cyclicSquare (2 * k)) = 0
+'RyserTransversals.cyclicSquare_even_no_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_odd_id_transversal : ∀ (k : ℕ),
+  RyserTransversals.IsTransversal (RyserTransversals.cyclicSquare (2 * k + 1)) (Equiv.refl (Fin (2 * k + 1)))
+'RyserTransversals.cyclicSquare_odd_id_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_odd_has_transversal : ∀ (k : ℕ),
+  RyserTransversals.HasTransversal (RyserTransversals.cyclicSquare (2 * k + 1))
+'RyserTransversals.cyclicSquare_odd_has_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_odd_transversalCount_pos : ∀ (k : ℕ),
+  0 < RyserTransversals.transversalCount (RyserTransversals.cyclicSquare (2 * k + 1))
+'RyserTransversals.cyclicSquare_odd_transversalCount_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicSquare_even_partialTransversal_card_le : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ (S : Finset (Fin (2 * k) × Fin (2 * k))),
+      RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare (2 * k)) S → S.card ≤ 2 * k - 1
+'RyserTransversals.cyclicSquare_even_partialTransversal_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RyserTransversals.cyclicSquare8_nu_eq_seven : RyserTransversals.transversalCount (RyserTransversals.cyclicSquare 8) =
+    0 ∧
+  (∃ S, RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 8) S ∧ S.card = 7) ∧
+    ∀ (S : Finset (Fin 8 × Fin 8)),
+      RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 8) S → S.card ≤ 7
+'RyserTransversals.cyclicSquare8_nu_eq_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.permInvCount : {n : ℕ} → Equiv.Perm (Fin n) → ℕ
+'RyserTransversals.permInvCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.permInvCount_one : ∀ (n : ℕ), RyserTransversals.permInvCount 1 = 0
+'RyserTransversals.permInvCount_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.permInvCount_mul_swap_parity : ∀ {n : ℕ} (σ : Equiv.Perm (Fin n)) {a b : Fin n},
+  a < b → (-1) ^ RyserTransversals.permInvCount (σ * Equiv.swap a b) = -(-1) ^ RyserTransversals.permInvCount σ
+'RyserTransversals.permInvCount_mul_swap_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.permSign_eq_neg_one_pow_invCount : ∀ {n : ℕ} (σ : Equiv.Perm (Fin n)),
+  Equiv.Perm.sign σ = (-1) ^ RyserTransversals.permInvCount σ
+'RyserTransversals.permSign_eq_neg_one_pow_invCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.listInvCount : List ℕ → ℕ
+'RyserTransversals.listInvCount' does not depend on any axioms
+RyserTransversals.listSignInt : List ℕ → ℤ
+'RyserTransversals.listSignInt' does not depend on any axioms
+@RyserTransversals.listInvCount_ofFn : ∀ {n : ℕ} (f : Fin n → ℕ),
+  RyserTransversals.listInvCount (List.ofFn f) = {p | p.1 < p.2 ∧ f p.2 < f p.1}.card
+'RyserTransversals.listInvCount_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.listSignInt_ofFn_eq_sign : ∀ {n : ℕ} (σ : Equiv.Perm (Fin n)),
+  RyserTransversals.listSignInt (List.ofFn fun i => ↑(σ i)) = ↑(Equiv.Perm.sign σ)
+'RyserTransversals.listSignInt_ofFn_eq_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.enumTransAux : List (List ℕ) → ℕ → ℕ → List ℕ → List ℕ → List (List ℕ)
+'RyserTransversals.enumTransAux' depends on axioms: [propext, Quot.sound]
+RyserTransversals.enumTransversals : List (List ℕ) → ℕ → List (List ℕ)
+'RyserTransversals.enumTransversals' depends on axioms: [propext, Quot.sound]
+RyserTransversals.enumTransversalsPin00 : List (List ℕ) → ℕ → List (List ℕ)
+'RyserTransversals.enumTransversalsPin00' depends on axioms: [propext, Quot.sound]
+RyserTransversals.nodup_enumTransAux : ∀ (g : List (List ℕ)) (fuel r : ℕ) (remCols usedSyms : List ℕ),
+  remCols.Nodup → (RyserTransversals.enumTransAux g fuel r remCols usedSyms).Nodup
+'RyserTransversals.nodup_enumTransAux' depends on axioms: [propext, Quot.sound]
+RyserTransversals.mem_enumTransAux_iff : ∀ (g : List (List ℕ)) (fuel r : ℕ) (remCols usedSyms cs : List ℕ),
+  remCols.Nodup →
+    remCols.length = fuel →
+      (cs ∈ RyserTransversals.enumTransAux g fuel r remCols usedSyms ↔
+        cs.length = fuel ∧
+          cs.Nodup ∧
+            (∀ c ∈ cs, c ∈ remCols) ∧
+              (∀ (i : ℕ) (hi : i < cs.length), (g.getD (r + i) []).getD cs[i] 0 ∉ usedSyms) ∧
+                ∀ (i j : ℕ) (hi : i < cs.length) (hj : j < cs.length),
+                  i ≠ j → (g.getD (r + i) []).getD cs[i] 0 ≠ (g.getD (r + j) []).getD cs[j] 0)
+'RyserTransversals.mem_enumTransAux_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.permToList : {n : ℕ} → Equiv.Perm (Fin n) → List ℕ
+'RyserTransversals.permToList' depends on axioms: [Quot.sound]
+@RyserTransversals.permToList_injective : ∀ {n : ℕ}, Function.Injective RyserTransversals.permToList
+'RyserTransversals.permToList_injective' depends on axioms: [propext, Quot.sound]
+@RyserTransversals.mem_enumTransversals_iff : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (cs : List ℕ),
+  cs ∈ RyserTransversals.enumTransversals L.toGrid n ↔
+    ∃ σ, RyserTransversals.IsTransversal L σ ∧ cs = RyserTransversals.permToList σ
+'RyserTransversals.mem_enumTransversals_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.nodup_enumTransversals : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  (RyserTransversals.enumTransversals L.toGrid n).Nodup
+'RyserTransversals.nodup_enumTransversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.transversalCount_eq_enumTransversals_length : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.transversalCount L = (RyserTransversals.enumTransversals L.toGrid n).length
+'RyserTransversals.transversalCount_eq_enumTransversals_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.sum_transversalFinset_eq_enumTransversals : ∀ {n : ℕ} {α : Type u_1} [inst : AddCommMonoid α]
+  (L : RyserTransversals.LatinSquare n) (f : List ℕ → α),
+  ∑ σ ∈ RyserTransversals.transversalFinset L, f (RyserTransversals.permToList σ) =
+    (List.map f (RyserTransversals.enumTransversals L.toGrid n)).sum
+'RyserTransversals.sum_transversalFinset_eq_enumTransversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.mem_enumTransversalsPin00_iff : ∀ {n : ℕ} [inst : NeZero n] (L : RyserTransversals.LatinSquare n)
+  (cs : List ℕ),
+  cs ∈ RyserTransversals.enumTransversalsPin00 L.toGrid n ↔
+    ∃ σ, RyserTransversals.IsTransversal L σ ∧ σ 0 = 0 ∧ cs = RyserTransversals.permToList σ
+'RyserTransversals.mem_enumTransversalsPin00_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.nodup_enumTransversalsPin00 : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  (RyserTransversals.enumTransversalsPin00 L.toGrid n).Nodup
+'RyserTransversals.nodup_enumTransversalsPin00' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.deltaTarget : {n : ℕ} →
+  {A : Type u_1} → [AddCommGroup A] → (Fin n → A) → (Fin n → A) → (Fin n → A) → A
+'RyserTransversals.deltaTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsZeroDefectDelta : {n : ℕ} →
+  {A : Type u_1} → [AddCommGroup A] → RyserTransversals.LatinSquare n → (Fin n → A) → (Fin n → A) → (Fin n → A) → Prop
+'RyserTransversals.IsZeroDefectDelta' does not depend on any axioms
+@RyserTransversals.delta_lemma_obstruction : ∀ {n : ℕ} {A : Type u_1} [inst : AddCommGroup A]
+  (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → A),
+  RyserTransversals.IsZeroDefectDelta L α β γ →
+    RyserTransversals.deltaTarget α β γ ≠ 0 → RyserTransversals.transversalCount L = 0
+'RyserTransversals.delta_lemma_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.delta_zero_defect_odd_no_go : ∀ {n : ℕ} {A : Type u_1} [inst : AddCommGroup A],
+  Odd n →
+    ∀ (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → A),
+      RyserTransversals.IsZeroDefectDelta L α β γ → RyserTransversals.deltaTarget α β γ = 0
+'RyserTransversals.delta_zero_defect_odd_no_go' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.z2DefectCount : {n : ℕ} →
+  RyserTransversals.LatinSquare n → (Fin n → ZMod 2) → (Fin n → ZMod 2) → (Fin n → ZMod 2) → ℕ
+'RyserTransversals.z2DefectCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.z2TargetOdd : {n : ℕ} → (Fin n → ZMod 2) → (Fin n → ZMod 2) → (Fin n → ZMod 2) → Prop
+'RyserTransversals.z2TargetOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.minZ2Defect : ℕ → ℕ
+'RyserTransversals.minZ2Defect' does not depend on any axioms
+RyserTransversals.defectQuad : ℤ → ℤ → ℤ → ℤ → ℤ
+'RyserTransversals.defectQuad' does not depend on any axioms
+@RyserTransversals.defectQuad_max_lower_bound : ∀ {n U V W M : ℤ},
+  3 ≤ n →
+    n % 2 = 1 →
+      U % 2 = 1 →
+        V % 2 = 1 →
+          W % 2 = 1 →
+            |U| ≤ n →
+              |V| ≤ n →
+                |W| ≤ n →
+                  (U + V + W) % 4 = (3 * n - 2) % 4 →
+                    RyserTransversals.defectQuad n U V W ≤ M →
+                      RyserTransversals.defectQuad n (-U) (-V) W ≤ M →
+                        RyserTransversals.defectQuad n (-U) V (-W) ≤ M →
+                          RyserTransversals.defectQuad n U (-V) (-W) ≤ M → (if n % 4 = 1 then n + 1 else 2 * n) ≤ M
+'RyserTransversals.defectQuad_max_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.z2_defect_lower_bound : ∀ {n : ℕ},
+  Odd n →
+    ∀ (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → ZMod 2),
+      RyserTransversals.z2TargetOdd α β γ → RyserTransversals.minZ2Defect n ≤ RyserTransversals.z2DefectCount L α β γ
+'RyserTransversals.z2_defect_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z2Mod4OneEntry : (m : ℕ) → 1 ≤ m → Fin (2 * m + 1) → Fin (2 * m + 1) → Fin (2 * m + 1)
+'RyserTransversals.z2Mod4OneEntry' depends on axioms: [propext, Quot.sound]
+RyserTransversals.z2Mod4OneSquare : (m : ℕ) → 1 ≤ m → RyserTransversals.LatinSquare (2 * m + 1)
+'RyserTransversals.z2Mod4OneSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.z2_defect_tight : ∀ {n : ℕ},
+  Odd n →
+    ∃ L α β γ,
+      RyserTransversals.z2TargetOdd α β γ ∧ RyserTransversals.z2DefectCount L α β γ = RyserTransversals.minZ2Defect n
+'RyserTransversals.z2_defect_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.z2_min_defect_dichotomy : ∀ {n : ℕ},
+  Odd n →
+    (∀ (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → ZMod 2),
+        RyserTransversals.z2TargetOdd α β γ →
+          RyserTransversals.minZ2Defect n ≤ RyserTransversals.z2DefectCount L α β γ) ∧
+      ∃ L α β γ,
+        RyserTransversals.z2TargetOdd α β γ ∧ RyserTransversals.z2DefectCount L α β γ = RyserTransversals.minZ2Defect n
+'RyserTransversals.z2_min_defect_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.minZ2Defect_values_le_21 : List.map RyserTransversals.minZ2Defect
+    [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21] =
+  [1, 3, 3, 7, 5, 11, 7, 15, 9, 19, 11]
+'RyserTransversals.minZ2Defect_values_le_21' does not depend on any axioms
+RyserTransversals.odd_group_sq_bijective : ∀ (G : Type u_1) [inst : Group G] [inst_1 : Fintype G],
+  Odd (Fintype.card G) → Function.Bijective fun g => g * g
+'RyserTransversals.odd_group_sq_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.groupMateOfEquiv : {G : Type u_1} → [Group G] → {n : ℕ} → Fin n ≃ G → RyserTransversals.LatinSquare n
+'RyserTransversals.groupMateOfEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.odd_group_cayley_orthogonalMate : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {n : ℕ},
+  Odd (Fintype.card G) →
+    ∀ (e : Fin n ≃ G),
+      RyserTransversals.IsOrthogonalMate (RyserTransversals.cayleySquareOfEquiv e)
+        (RyserTransversals.groupMateOfEquiv e)
+'RyserTransversals.odd_group_cayley_orthogonalMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cayleySquare_odd_has_orthogonalMate : ∀ (G : Type u_1) [inst : Group G] [inst_1 : Fintype G],
+  Odd (Fintype.card G) → ∃ M, RyserTransversals.IsOrthogonalMate (RyserTransversals.cayleySquare G) M
+'RyserTransversals.cayleySquare_odd_has_orthogonalMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.odd_group_cayley_transversalCount_ge_sub_hamming : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : Fintype G] {n : ℕ},
+  Odd (Fintype.card G) →
+    ∀ (e : Fin n ≃ G) (L' : RyserTransversals.LatinSquare n),
+      n - (RyserTransversals.cayleySquareOfEquiv e).hammingDist L' ≤ RyserTransversals.transversalCount L'
+'RyserTransversals.odd_group_cayley_transversalCount_ge_sub_hamming' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.odd_group_cayley_no_intercalate : ∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {n : ℕ},
+  Odd (Fintype.card G) →
+    ∀ (e : Fin n ≃ G) (r₁ r₂ c₁ c₂ : Fin n),
+      r₁ ≠ r₂ →
+        c₁ ≠ c₂ →
+          (RyserTransversals.cayleySquareOfEquiv e).entry r₁ c₁ =
+              (RyserTransversals.cayleySquareOfEquiv e).entry r₂ c₂ →
+            (RyserTransversals.cayleySquareOfEquiv e).entry r₁ c₂ =
+                (RyserTransversals.cayleySquareOfEquiv e).entry r₂ c₁ →
+              False
+'RyserTransversals.odd_group_cayley_no_intercalate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.F21 : Type
+'RyserTransversals.F21' does not depend on any axioms
+@RyserTransversals.F21.ext : ∀ {x y : RyserTransversals.F21}, x.u = y.u → x.v = y.v → x = y
+'RyserTransversals.F21.ext' does not depend on any axioms
+RyserTransversals.instFintypeF21 : Fintype RyserTransversals.F21
+'RyserTransversals.instFintypeF21' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.f21Scale : ZMod 3 → ZMod 7
+'RyserTransversals.f21Scale' depends on axioms: [propext, Quot.sound]
+RyserTransversals.instGroupF21 : Group RyserTransversals.F21
+'RyserTransversals.instGroupF21' depends on axioms: [propext, Quot.sound]
+RyserTransversals.card_F21 : Fintype.card RyserTransversals.F21 = 21
+'RyserTransversals.card_F21' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.F21_nonabelian : ∃ x y, x * y ≠ y * x
+'RyserTransversals.F21_nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.f21Equiv : Fin 21 ≃ RyserTransversals.F21
+'RyserTransversals.f21Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.f21_orthogonalMate_and_no_intercalate : RyserTransversals.IsOrthogonalMate
+    (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv)
+    (RyserTransversals.groupMateOfEquiv RyserTransversals.f21Equiv) ∧
+  ∀ (r₁ r₂ c₁ c₂ : Fin 21),
+    r₁ ≠ r₂ →
+      c₁ ≠ c₂ →
+        (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₁ c₁ =
+            (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₂ c₂ →
+          (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₁ c₂ =
+              (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₂ c₁ →
+            False
+'RyserTransversals.f21_orthogonalMate_and_no_intercalate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.heteroExt : {m k : ℕ} →
+  RyserTransversals.LatinSquare m →
+    (Fin m → Fin m → RyserTransversals.LatinSquare k) → RyserTransversals.LatinSquare (m * k)
+'RyserTransversals.heteroExt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.liftBlockPerm : {m k : ℕ} →
+  Equiv.Perm (Fin m) → (Fin m → Equiv.Perm (Fin k)) → Equiv.Perm (Fin (m * k))
+'RyserTransversals.liftBlockPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.liftBlockPerm_isTransversal : ∀ {m k : ℕ} (A : RyserTransversals.LatinSquare m)
+  (B : Fin m → Fin m → RyserTransversals.LatinSquare k) (σA : Equiv.Perm (Fin m)) (σB : Fin m → Equiv.Perm (Fin k)),
+  RyserTransversals.IsTransversal A σA →
+    (∀ (i : Fin m), RyserTransversals.IsTransversal (B i (σA i)) (σB i)) →
+      RyserTransversals.IsTransversal (RyserTransversals.heteroExt A B) (RyserTransversals.liftBlockPerm σA σB)
+'RyserTransversals.liftBlockPerm_isTransversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.heteroExt_transversalCount_ge : ∀ {m k : ℕ},
+  0 < k →
+    ∀ (A : RyserTransversals.LatinSquare m) (B : Fin m → Fin m → RyserTransversals.LatinSquare k),
+      ∑ σA ∈ RyserTransversals.transversalFinset A, ∏ i, RyserTransversals.transversalCount (B i (σA i)) ≤
+        RyserTransversals.transversalCount (RyserTransversals.heteroExt A B)
+'RyserTransversals.heteroExt_transversalCount_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n5NonGroup : RyserTransversals.LatinSquare 5
+'RyserTransversals.n5NonGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.transversalCount_cyclic3 : RyserTransversals.transversalCount (RyserTransversals.cyclicSquare 3) = 3
+'RyserTransversals.transversalCount_cyclic3' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.transversalCount_cyclic5 : RyserTransversals.transversalCount (RyserTransversals.cyclicSquare 5) = 15
+'RyserTransversals.transversalCount_cyclic5' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.transversalCount_n5NonGroup : RyserTransversals.transversalCount RyserTransversals.n5NonGroup = 3
+'RyserTransversals.transversalCount_n5NonGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.hetero15Blocks : Fin 3 → Fin 3 → RyserTransversals.LatinSquare 5
+'RyserTransversals.hetero15Blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.hetero15Witness : RyserTransversals.LatinSquare 15
+'RyserTransversals.hetero15Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.hetero15Witness_transversalCount_ge_405 : 405 ≤
+  RyserTransversals.transversalCount RyserTransversals.hetero15Witness
+'RyserTransversals.hetero15Witness_transversalCount_ge_405' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.Intercalate : {n : ℕ} → RyserTransversals.LatinSquare n → Type
+'RyserTransversals.Intercalate' does not depend on any axioms
+@RyserTransversals.Intercalate.hsyms : ∀ {n : ℕ} {L : RyserTransversals.LatinSquare n}
+  (I : RyserTransversals.Intercalate L), L.entry I.r1 I.c1 ≠ L.entry I.r1 I.c2
+'RyserTransversals.Intercalate.hsyms' does not depend on any axioms
+@RyserTransversals.turnIntercalate : {n : ℕ} →
+  (L : RyserTransversals.LatinSquare n) → RyserTransversals.Intercalate L → RyserTransversals.LatinSquare n
+'RyserTransversals.turnIntercalate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.Intercalate.switched : {n : ℕ} →
+  {L : RyserTransversals.LatinSquare n} →
+    (I : RyserTransversals.Intercalate L) → RyserTransversals.Intercalate (RyserTransversals.turnIntercalate L I)
+'RyserTransversals.Intercalate.switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.turnIntercalate_involutive : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (I : RyserTransversals.Intercalate L),
+  RyserTransversals.turnIntercalate (RyserTransversals.turnIntercalate L I) I.switched = L
+'RyserTransversals.turnIntercalate_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.turnIntercalate_hammingDist : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (I : RyserTransversals.Intercalate L), L.hammingDist (RyserTransversals.turnIntercalate L I) = 4
+'RyserTransversals.turnIntercalate_hammingDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.intercalate_k2_empty : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (I : RyserTransversals.Intercalate L) (σ : Equiv.Perm (Fin n)),
+  RyserTransversals.IsTransversal L σ → ¬((σ I.r1 = I.c1 ∨ σ I.r1 = I.c2) ∧ (σ I.r2 = I.c1 ∨ σ I.r2 = I.c2))
+'RyserTransversals.intercalate_k2_empty' depends on axioms: [Quot.sound]
+@RyserTransversals.intercalateHitCount : {n : ℕ} →
+  {L : RyserTransversals.LatinSquare n} → RyserTransversals.Intercalate L → Equiv.Perm (Fin n) → ℕ
+'RyserTransversals.intercalateHitCount' depends on axioms: [Quot.sound]
+@RyserTransversals.intercalateHitCount_le_one : ∀ {n : ℕ} {L : RyserTransversals.LatinSquare n}
+  (I : RyserTransversals.Intercalate L) {σ : Equiv.Perm (Fin n)},
+  RyserTransversals.IsTransversal L σ → RyserTransversals.intercalateHitCount I σ ≤ 1
+'RyserTransversals.intercalateHitCount_le_one' depends on axioms: [propext, Quot.sound]
+@RyserTransversals.k0Transversals : {n : ℕ} →
+  (L : RyserTransversals.LatinSquare n) → RyserTransversals.Intercalate L → Finset (Equiv.Perm (Fin n))
+'RyserTransversals.k0Transversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.k1Transversals : {n : ℕ} →
+  (L : RyserTransversals.LatinSquare n) → RyserTransversals.Intercalate L → Finset (Equiv.Perm (Fin n))
+'RyserTransversals.k1Transversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.transversalCount_intercalate_partition : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (I : RyserTransversals.Intercalate L),
+  RyserTransversals.transversalCount L =
+    (RyserTransversals.k0Transversals L I).card + (RyserTransversals.k1Transversals L I).card
+'RyserTransversals.transversalCount_intercalate_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.turnIntercalate_k0Transversals_eq : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (I : RyserTransversals.Intercalate L),
+  RyserTransversals.k0Transversals (RyserTransversals.turnIntercalate L I) I.switched =
+    RyserTransversals.k0Transversals L I
+'RyserTransversals.turnIntercalate_k0Transversals_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.turnIntercalate_transversalCount_change : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (I : RyserTransversals.Intercalate L),
+  ↑(RyserTransversals.transversalCount (RyserTransversals.turnIntercalate L I)) -
+        ↑(RyserTransversals.transversalCount L) =
+      ↑(RyserTransversals.k1Transversals (RyserTransversals.turnIntercalate L I) I.switched).card -
+        ↑(RyserTransversals.k1Transversals L I).card ∧
+    (RyserTransversals.k0Transversals L I).card ≤
+      RyserTransversals.transversalCount (RyserTransversals.turnIntercalate L I)
+'RyserTransversals.turnIntercalate_transversalCount_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.intercalateCount : {n : ℕ} → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.intercalateCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.intercalateCount_cyclic_even : ∀ (m : ℕ),
+  RyserTransversals.intercalateCount (RyserTransversals.cyclicSquare (2 * m)) = m * m
+'RyserTransversals.intercalateCount_cyclic_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.symSign : {n : ℕ} → RyserTransversals.LatinSquare n → Equiv.Perm (Fin n) → ℤ
+'RyserTransversals.symSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.signedSumRC : {n : ℕ} → RyserTransversals.LatinSquare n → ℤ
+'RyserTransversals.signedSumRC' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.signedSumRS : {n : ℕ} → RyserTransversals.LatinSquare n → ℤ
+'RyserTransversals.signedSumRS' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.signedSumCS : {n : ℕ} → RyserTransversals.LatinSquare n → ℤ
+'RyserTransversals.signedSumCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.cofactorCS : {n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Fin n → ℤ
+'RyserTransversals.cofactorCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.listSymPerm : List (List ℕ) → List ℕ → List ℕ
+'RyserTransversals.listSymPerm' depends on axioms: [propext]
+@RyserTransversals.listSymPerm_permToList : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) {σ : Equiv.Perm (Fin n)}
+  (h : RyserTransversals.IsTransversal L σ),
+  RyserTransversals.listSymPerm L.toGrid (RyserTransversals.permToList σ) = RyserTransversals.permToList h.symPerm
+'RyserTransversals.listSymPerm_permToList' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.evalCofactor00CS : List (List ℕ) → ℕ → ℤ
+'RyserTransversals.evalCofactor00CS' depends on axioms: [propext, Quot.sound]
+@RyserTransversals.cofactorCS_zero_eq_eval : ∀ {n : ℕ} [inst : NeZero n] (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.cofactorCS L 0 0 = RyserTransversals.evalCofactor00CS L.toGrid n
+'RyserTransversals.cofactorCS_zero_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.vandermonde : ℕ → ℤ
+'RyserTransversals.vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.vandermonde_perm_eq : ∀ {n : ℕ} (τ : Equiv.Perm (Fin n)),
+  ∏ p with p.1 < p.2, (↑↑(τ p.2) - ↑↑(τ p.1)) = ↑(Equiv.Perm.sign τ) * RyserTransversals.vandermonde n
+'RyserTransversals.vandermonde_perm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.vandermonde_mul_signedSumCS : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  ∑ σ, ↑(Equiv.Perm.sign σ) * ∏ p with p.1 < p.2, (↑↑(L.entry p.2 (σ p.2)) - ↑↑(L.entry p.1 (σ p.1))) =
+    RyserTransversals.vandermonde n * RyserTransversals.signedSumCS L
+'RyserTransversals.vandermonde_mul_signedSumCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.prime_not_dvd_vandermonde : ∀ {p : ℕ}, Nat.Prime p → ¬↑p ∣ RyserTransversals.vandermonde p
+'RyserTransversals.prime_not_dvd_vandermonde' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.cyclicShiftPerm : (n : ℕ) → Fin n → Equiv.Perm (Fin n)
+'RyserTransversals.cyclicShiftPerm' depends on axioms: [propext, Quot.sound]
+RyserTransversals.cyclicShiftPerm_pow_card : ∀ (n : ℕ) (s : Fin n), RyserTransversals.cyclicShiftPerm n s ^ n = 1
+'RyserTransversals.cyclicShiftPerm_pow_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.odd_cyclicShiftPerm_sign_one : ∀ {n : ℕ},
+  Odd n → ∀ (s : Fin n), Equiv.Perm.sign (RyserTransversals.cyclicShiftPerm n s) = 1
+'RyserTransversals.odd_cyclicShiftPerm_sign_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.odd_cyclic_dvd_signedSumCS : ∀ {n : ℕ},
+  Odd n → ↑n ∣ RyserTransversals.signedSumCS (RyserTransversals.cyclicSquare n)
+'RyserTransversals.odd_cyclic_dvd_signedSumCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.perm_hamming_ne_one : ∀ {n : ℕ} (f g : Fin n → Fin n),
+  Function.Bijective f → Function.Bijective g → {x | f x ≠ g x}.card ≠ 1
+'RyserTransversals.perm_hamming_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.exists_unchanged_row_and_col_of_hamming_lt_two_mul : ∀ {n : ℕ}
+  (L L' : RyserTransversals.LatinSquare n),
+  L.hammingDist L' < 2 * n →
+    (∃ r₀, ∀ (c : Fin n), L'.entry r₀ c = L.entry r₀ c) ∧ ∃ c₀, ∀ (r : Fin n), L'.entry r c₀ = L.entry r c₀
+'RyserTransversals.exists_unchanged_row_and_col_of_hamming_lt_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.translateCyclic : {n : ℕ} →
+  RyserTransversals.LatinSquare n → Fin n → Fin n → RyserTransversals.LatinSquare n
+'RyserTransversals.translateCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.translateCyclic_cyclicSquare : ∀ {n : ℕ} (r₀ c₀ : Fin n),
+  RyserTransversals.translateCyclic (RyserTransversals.cyclicSquare n) r₀ c₀ = RyserTransversals.cyclicSquare n
+'RyserTransversals.translateCyclic_cyclicSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.hammingDist_translateCyclic_cyclicSquare : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (r₀ c₀ : Fin n),
+  (RyserTransversals.translateCyclic L r₀ c₀).hammingDist (RyserTransversals.cyclicSquare n) =
+    L.hammingDist (RyserTransversals.cyclicSquare n)
+'RyserTransversals.hammingDist_translateCyclic_cyclicSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.translateCyclic_isReduced : ∀ {n : ℕ} [inst : NeZero n] (L : RyserTransversals.LatinSquare n)
+  (r₀ c₀ : Fin n),
+  (∀ (c : Fin n), L.entry r₀ c = (RyserTransversals.cyclicSquare n).entry r₀ c) →
+    (∀ (r : Fin n), L.entry r c₀ = (RyserTransversals.cyclicSquare n).entry r c₀) →
+      (RyserTransversals.translateCyclic L r₀ c₀).IsReduced
+'RyserTransversals.translateCyclic_isReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.unreduced_to_reduced_of_hamming_lt_two_mul : ∀ {n : ℕ} [inst : NeZero n]
+  (L : RyserTransversals.LatinSquare n),
+  L.hammingDist (RyserTransversals.cyclicSquare n) < 2 * n →
+    ∃ Lred,
+      Lred.IsReduced ∧
+        Lred.hammingDist (RyserTransversals.cyclicSquare n) = L.hammingDist (RyserTransversals.cyclicSquare n)
+'RyserTransversals.unreduced_to_reduced_of_hamming_lt_two_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.cofactorCS_translateCyclic_eq : ∀ {n : ℕ} [inst : NeZero n],
+  Odd n →
+    ∀ (L : RyserTransversals.LatinSquare n) (r₀ c₀ : Fin n),
+      RyserTransversals.cofactorCS (RyserTransversals.translateCyclic L r₀ c₀) 0 0 =
+        RyserTransversals.cofactorCS L r₀ c₀
+'RyserTransversals.cofactorCS_translateCyclic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.chooseColsContaining : List ℕ → ℕ → List ℕ → List (List ℕ)
+'RyserTransversals.chooseColsContaining' depends on axioms: [propext, Quot.sound]
+RyserTransversals.mem_chooseColsContaining : ∀ (req : List ℕ) (b : ℕ) (l s : List ℕ),
+  l.Nodup → s.Sublist l → s.length ≤ b → (∀ x ∈ l, x ∈ req → x ∈ s) → s ∈ RyserTransversals.chooseColsContaining req b l
+'RyserTransversals.mem_chooseColsContaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.assignRow : ℕ → ℕ → List (ℕ × ℕ × ℕ) → List ℕ → List ℕ → List (List (ℕ × ℕ × ℕ))
+'RyserTransversals.assignRow' does not depend on any axioms
+RyserTransversals.tradeSearchAux : ℕ → ℕ → ℕ → ℕ → List (ℕ × ℕ × ℕ) → List (List (ℕ × ℕ × ℕ))
+'RyserTransversals.tradeSearchAux' depends on axioms: [propext, Quot.sound]
+RyserTransversals.enumReducedTrades : ℕ → ℕ → List (List (ℕ × ℕ × ℕ))
+'RyserTransversals.enumReducedTrades' depends on axioms: [propext, Quot.sound]
+RyserTransversals.applyTradeEntry : ℕ → List (ℕ × ℕ × ℕ) → ℕ → ℕ → ℕ
+'RyserTransversals.applyTradeEntry' does not depend on any axioms
+RyserTransversals.applyTrade : ℕ → List (ℕ × ℕ × ℕ) → List (List ℕ)
+'RyserTransversals.applyTrade' does not depend on any axioms
+@RyserTransversals.rowDiffCols : {p : ℕ} → RyserTransversals.LatinSquare p → ℕ → List ℕ
+'RyserTransversals.rowDiffCols' does not depend on any axioms
+@RyserTransversals.rowTrade : {p : ℕ} → RyserTransversals.LatinSquare p → ℕ → List (ℕ × ℕ × ℕ)
+'RyserTransversals.rowTrade' does not depend on any axioms
+@RyserTransversals.prefixTrade : {p : ℕ} → RyserTransversals.LatinSquare p → ℕ → List (ℕ × ℕ × ℕ)
+'RyserTransversals.prefixTrade' does not depend on any axioms
+@RyserTransversals.fullTrade : {p : ℕ} → RyserTransversals.LatinSquare p → List (ℕ × ℕ × ℕ)
+'RyserTransversals.fullTrade' does not depend on any axioms
+@RyserTransversals.fullTrade_mem_enumReducedTrades : ∀ {p maxD : ℕ} [inst : NeZero p]
+  (L : RyserTransversals.LatinSquare p),
+  L.IsReduced →
+    0 < L.hammingDist (RyserTransversals.cyclicSquare p) →
+      L.hammingDist (RyserTransversals.cyclicSquare p) ≤ maxD →
+        RyserTransversals.fullTrade L ∈ RyserTransversals.enumReducedTrades p maxD
+'RyserTransversals.fullTrade_mem_enumReducedTrades' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.applyTrade_fullTrade : ∀ {p : ℕ} [inst : NeZero p] (L : RyserTransversals.LatinSquare p),
+  L.IsReduced → RyserTransversals.applyTrade p (RyserTransversals.fullTrade L) = L.toGrid
+'RyserTransversals.applyTrade_fullTrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z5_enumReducedTrades_le7_empty : RyserTransversals.enumReducedTrades 5 7 = []
+'RyserTransversals.z5_enumReducedTrades_le7_empty' depends on axioms: [propext, Quot.sound]
+RyserTransversals.L5_d8 : RyserTransversals.LatinSquare 5
+'RyserTransversals.L5_d8' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z5_perturbation_and_cofactor_radius : (∀ (L : RyserTransversals.LatinSquare 5),
+    L ≠ RyserTransversals.cyclicSquare 5 → 8 ≤ L.hammingDist (RyserTransversals.cyclicSquare 5)) ∧
+  RyserTransversals.L5_d8.IsReduced ∧
+    RyserTransversals.L5_d8.hammingDist (RyserTransversals.cyclicSquare 5) = 8 ∧
+      RyserTransversals.transversalCount RyserTransversals.L5_d8 = 3 ∧
+        RyserTransversals.cofactorCS RyserTransversals.L5_d8 0 0 = 0
+'RyserTransversals.z5_perturbation_and_cofactor_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z7_enumReducedTrades_le8_empty : RyserTransversals.enumReducedTrades 7 8 = []
+'RyserTransversals.z7_enumReducedTrades_le8_empty' depends on axioms: [propext, Quot.sound]
+RyserTransversals.z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish : (RyserTransversals.enumReducedTrades 7
+        9).length =
+    66 ∧
+  ((RyserTransversals.enumReducedTrades 7 9).all fun tr =>
+        decide (RyserTransversals.evalCofactor00CS (RyserTransversals.applyTrade 7 tr) 7 % 7 ≠ 0)) =
+      true ∧
+    (List.map (RyserTransversals.applyTrade 7) (RyserTransversals.enumReducedTrades 7 9)).Nodup
+'RyserTransversals.z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish' depends on axioms: [propext, Quot.sound]
+RyserTransversals.L7_d9_red : RyserTransversals.LatinSquare 7
+'RyserTransversals.L7_d9_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.L7_d9_unred : RyserTransversals.LatinSquare 7
+'RyserTransversals.L7_d9_unred' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.L7_d10_red : RyserTransversals.LatinSquare 7
+'RyserTransversals.L7_d10_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z7_perturbation_and_cofactor_radii : (∀ (L : RyserTransversals.LatinSquare 7),
+    L ≠ RyserTransversals.cyclicSquare 7 → 9 ≤ L.hammingDist (RyserTransversals.cyclicSquare 7)) ∧
+  (∀ (L : RyserTransversals.LatinSquare 7),
+      L.IsReduced →
+        L ≠ RyserTransversals.cyclicSquare 7 →
+          7 ∣ RyserTransversals.cofactorCS L 0 0 → 10 ≤ L.hammingDist (RyserTransversals.cyclicSquare 7)) ∧
+    (RyserTransversals.L7_d9_red.IsReduced ∧
+        RyserTransversals.L7_d9_red.hammingDist (RyserTransversals.cyclicSquare 7) = 9 ∧
+          RyserTransversals.transversalCount RyserTransversals.L7_d9_red = 19 ∧
+            RyserTransversals.cofactorCS RyserTransversals.L7_d9_red 0 0 = -2 ∧
+              RyserTransversals.cofactorCS RyserTransversals.L7_d9_red 1 1 = 0) ∧
+      (RyserTransversals.L7_d9_unred.hammingDist (RyserTransversals.cyclicSquare 7) = 9 ∧
+          RyserTransversals.L7_d9_unred.entry 0 0 ≠ 0 ∧
+            RyserTransversals.cofactorCS RyserTransversals.L7_d9_unred 0 0 = 0) ∧
+        RyserTransversals.L7_d10_red.IsReduced ∧
+          RyserTransversals.L7_d10_red.hammingDist (RyserTransversals.cyclicSquare 7) = 10 ∧
+            RyserTransversals.transversalCount RyserTransversals.L7_d10_red = 23 ∧
+              RyserTransversals.cofactorCS RyserTransversals.L7_d10_red 0 0 = 0
+'RyserTransversals.z7_perturbation_and_cofactor_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z7_d9_all_t19_and_internal_cofactor_zero : ∀ (L : RyserTransversals.LatinSquare 7),
+  L.hammingDist (RyserTransversals.cyclicSquare 7) = 9 →
+    RyserTransversals.transversalCount L = 19 ∧
+      ∃ r c,
+        L.entry r c ≠ (RyserTransversals.cyclicSquare 7).entry r c ∧
+          RyserTransversals.cofactorCS L r c = 0 ∧ 7 ∣ RyserTransversals.cofactorCS L r c
+'RyserTransversals.z7_d9_all_t19_and_internal_cofactor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.tPP : {n : ℕ} → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.tPP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.tPM : {n : ℕ} → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.tPM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.tMP : {n : ℕ} → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.tMP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.tMM : {n : ℕ} → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.tMM' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.best_wanless_4point_sums : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  ↑(RyserTransversals.transversalCount L) =
+      ↑(RyserTransversals.tPP L) + ↑(RyserTransversals.tPM L) + ↑(RyserTransversals.tMP L) +
+        ↑(RyserTransversals.tMM L) ∧
+    RyserTransversals.signedSumRC L =
+        ↑(RyserTransversals.tPP L) + ↑(RyserTransversals.tPM L) - ↑(RyserTransversals.tMP L) -
+          ↑(RyserTransversals.tMM L) ∧
+      RyserTransversals.signedSumRS L =
+          ↑(RyserTransversals.tPP L) - ↑(RyserTransversals.tPM L) + ↑(RyserTransversals.tMP L) -
+            ↑(RyserTransversals.tMM L) ∧
+        RyserTransversals.signedSumCS L =
+          ↑(RyserTransversals.tPP L) - ↑(RyserTransversals.tPM L) - ↑(RyserTransversals.tMP L) +
+            ↑(RyserTransversals.tMM L)
+'RyserTransversals.best_wanless_4point_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.best_wanless_walsh_hadamard : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  4 * ↑(RyserTransversals.tPP L) =
+      ↑(RyserTransversals.transversalCount L) + RyserTransversals.signedSumRC L + RyserTransversals.signedSumRS L +
+        RyserTransversals.signedSumCS L ∧
+    4 * ↑(RyserTransversals.tPM L) =
+        ↑(RyserTransversals.transversalCount L) + RyserTransversals.signedSumRC L - RyserTransversals.signedSumRS L -
+          RyserTransversals.signedSumCS L ∧
+      4 * ↑(RyserTransversals.tMP L) =
+          ↑(RyserTransversals.transversalCount L) - RyserTransversals.signedSumRC L + RyserTransversals.signedSumRS L -
+            RyserTransversals.signedSumCS L ∧
+        4 * ↑(RyserTransversals.tMM L) =
+          ↑(RyserTransversals.transversalCount L) - RyserTransversals.signedSumRC L - RyserTransversals.signedSumRS L +
+            RyserTransversals.signedSumCS L
+'RyserTransversals.best_wanless_walsh_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.total_sign_null_dvd_four : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.signedSumRC L = 0 →
+    RyserTransversals.signedSumRS L = 0 →
+      RyserTransversals.signedSumCS L = 0 →
+        RyserTransversals.tPP L = RyserTransversals.tPM L ∧
+          RyserTransversals.tPM L = RyserTransversals.tMP L ∧
+            RyserTransversals.tMP L = RyserTransversals.tMM L ∧
+              RyserTransversals.transversalCount L = 4 * RyserTransversals.tPP L ∧
+                4 ∣ RyserTransversals.transversalCount L
+'RyserTransversals.total_sign_null_dvd_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.applyIsotopy : {n : ℕ} →
+  RyserTransversals.LatinSquare n →
+    Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → RyserTransversals.LatinSquare n
+'RyserTransversals.applyIsotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.transpose : {n : ℕ} → RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n
+'RyserTransversals.LatinSquare.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.LatinSquare.rowSymConj : {n : ℕ} → RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n
+'RyserTransversals.LatinSquare.rowSymConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.isotopy_preserves_transversalCount_and_abs_sums : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (πr πc πs : Equiv.Perm (Fin n)),
+  have L' := RyserTransversals.applyIsotopy L πr πc πs;
+  RyserTransversals.transversalCount L' = RyserTransversals.transversalCount L ∧
+    |RyserTransversals.signedSumRC L'| = |RyserTransversals.signedSumRC L| ∧
+      |RyserTransversals.signedSumRS L'| = |RyserTransversals.signedSumRS L| ∧
+        |RyserTransversals.signedSumCS L'| = |RyserTransversals.signedSumCS L|
+'RyserTransversals.isotopy_preserves_transversalCount_and_abs_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.transpose_preserves_transversalCount_and_swaps_sums : ∀ {n : ℕ}
+  (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.transversalCount L.transpose = RyserTransversals.transversalCount L ∧
+    RyserTransversals.signedSumRC L.transpose = RyserTransversals.signedSumRC L ∧
+      RyserTransversals.signedSumRS L.transpose = RyserTransversals.signedSumCS L ∧
+        RyserTransversals.signedSumCS L.transpose = RyserTransversals.signedSumRS L
+'RyserTransversals.transpose_preserves_transversalCount_and_swaps_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RyserTransversals.rowSymConj_preserves_transversalCount_and_swaps_sums : ∀ {n : ℕ}
+  (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.transversalCount L.rowSymConj = RyserTransversals.transversalCount L ∧
+    RyserTransversals.signedSumRC L.rowSymConj = RyserTransversals.signedSumCS L ∧
+      RyserTransversals.signedSumRS L.rowSymConj = RyserTransversals.signedSumRS L ∧
+        RyserTransversals.signedSumCS L.rowSymConj = RyserTransversals.signedSumRC L
+'RyserTransversals.rowSymConj_preserves_transversalCount_and_swaps_sums' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RyserTransversals.evalSignedSumRC : List (List ℕ) → ℕ → ℤ
+'RyserTransversals.evalSignedSumRC' depends on axioms: [propext, Quot.sound]
+RyserTransversals.evalSignedSumRS : List (List ℕ) → ℕ → ℤ
+'RyserTransversals.evalSignedSumRS' depends on axioms: [propext, Quot.sound]
+RyserTransversals.evalSignedSumCS : List (List ℕ) → ℕ → ℤ
+'RyserTransversals.evalSignedSumCS' depends on axioms: [propext, Quot.sound]
+@RyserTransversals.signedSumRC_eq_eval : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.signedSumRC L = RyserTransversals.evalSignedSumRC L.toGrid n
+'RyserTransversals.signedSumRC_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.signedSumRS_eq_eval : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.signedSumRS L = RyserTransversals.evalSignedSumRS L.toGrid n
+'RyserTransversals.signedSumRS_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.signedSumCS_eq_eval : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.signedSumCS L = RyserTransversals.evalSignedSumCS L.toGrid n
+'RyserTransversals.signedSumCS_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.isBachelorCell_iff_enum : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n),
+  RyserTransversals.IsBachelorCell L r c ↔
+    ((RyserTransversals.enumTransversals L.toGrid n).all fun cs => cs.getD (↑r) n != ↑c) = true
+'RyserTransversals.isBachelorCell_iff_enum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.bachelorCellCount : {n : ℕ} → RyserTransversals.LatinSquare n → ℕ
+'RyserTransversals.bachelorCellCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.bachelorCellCount_eq_eval : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n),
+  RyserTransversals.bachelorCellCount L =
+    {p | ((RyserTransversals.enumTransversals L.toGrid n).all fun cs => cs.getD (↑p.1) n != ↑p.2) = true}.card
+'RyserTransversals.bachelorCellCount_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7TotalNullWit24 : RyserTransversals.LatinSquare 7
+'RyserTransversals.n7TotalNullWit24' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7TotalNullWit16 : RyserTransversals.LatinSquare 7
+'RyserTransversals.n7TotalNullWit16' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7TotalNullWit24_certified : RyserTransversals.transversalCount RyserTransversals.n7TotalNullWit24 =
+    24 ∧
+  RyserTransversals.signedSumRC RyserTransversals.n7TotalNullWit24 = 0 ∧
+    RyserTransversals.signedSumRS RyserTransversals.n7TotalNullWit24 = 0 ∧
+      RyserTransversals.signedSumCS RyserTransversals.n7TotalNullWit24 = 0 ∧
+        RyserTransversals.tPP RyserTransversals.n7TotalNullWit24 = 6 ∧
+          RyserTransversals.tPM RyserTransversals.n7TotalNullWit24 = 6 ∧
+            RyserTransversals.tMP RyserTransversals.n7TotalNullWit24 = 6 ∧
+              RyserTransversals.tMM RyserTransversals.n7TotalNullWit24 = 6 ∧
+                RyserTransversals.bachelorCellCount RyserTransversals.n7TotalNullWit24 = 0 ∧
+                  RyserTransversals.intercalateCount RyserTransversals.n7TotalNullWit24 = 15
+'RyserTransversals.n7TotalNullWit24_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7TotalNullWit16_certified : RyserTransversals.transversalCount RyserTransversals.n7TotalNullWit16 =
+    16 ∧
+  RyserTransversals.signedSumRC RyserTransversals.n7TotalNullWit16 = 0 ∧
+    RyserTransversals.signedSumRS RyserTransversals.n7TotalNullWit16 = 0 ∧
+      RyserTransversals.signedSumCS RyserTransversals.n7TotalNullWit16 = 0 ∧
+        RyserTransversals.tPP RyserTransversals.n7TotalNullWit16 = 4 ∧
+          RyserTransversals.tPM RyserTransversals.n7TotalNullWit16 = 4 ∧
+            RyserTransversals.tMP RyserTransversals.n7TotalNullWit16 = 4 ∧
+              RyserTransversals.tMM RyserTransversals.n7TotalNullWit16 = 4 ∧
+                RyserTransversals.bachelorCellCount RyserTransversals.n7TotalNullWit16 = 3 ∧
+                  RyserTransversals.intercalateCount RyserTransversals.n7TotalNullWit16 = 16
+'RyserTransversals.n7TotalNullWit16_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.kleinFourSquare : RyserTransversals.LatinSquare 4
+'RyserTransversals.kleinFourSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7LS7mu : RyserTransversals.LatinSquare 7
+'RyserTransversals.n7LS7mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7LS7muIntercalate1 : RyserTransversals.Intercalate RyserTransversals.n7LS7mu
+'RyserTransversals.n7LS7muIntercalate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7Flip1 : RyserTransversals.LatinSquare 7
+'RyserTransversals.n7Flip1' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7Flip1Intercalate2 : RyserTransversals.Intercalate RyserTransversals.n7Flip1
+'RyserTransversals.n7Flip1Intercalate2' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.n7EvenPos : RyserTransversals.LatinSquare 7
+'RyserTransversals.n7EvenPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.finite_witnesses_le7_certified : RyserTransversals.transversalCount
+      RyserTransversals.kleinFourSquare =
+    8 ∧
+  RyserTransversals.bachelorCellCount RyserTransversals.n5NonGroup = 12 ∧
+    RyserTransversals.transversalCount RyserTransversals.n7LS7mu = 3 ∧
+      RyserTransversals.bachelorCellCount RyserTransversals.n7LS7mu = 36 ∧
+        RyserTransversals.transversalCount RyserTransversals.n7Flip1 = 21 ∧
+          RyserTransversals.transversalCount RyserTransversals.n7EvenPos = 30
+'RyserTransversals.finite_witnesses_le7_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.Conflicts : {n : ℕ} → RyserTransversals.LatinSquare n → Fin n × Fin n → Fin n × Fin n → Prop
+'RyserTransversals.Conflicts' does not depend on any axioms
+@RyserTransversals.instDecidableConflicts : {n : ℕ} →
+  (L : RyserTransversals.LatinSquare n) → (p q : Fin n × Fin n) → Decidable (RyserTransversals.Conflicts L p q)
+'RyserTransversals.instDecidableConflicts' does not depend on any axioms
+@RyserTransversals.IsConflictClique : {n : ℕ} → RyserTransversals.LatinSquare n → Finset (Fin n × Fin n) → Prop
+'RyserTransversals.IsConflictClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsLineSubset : {n : ℕ} → RyserTransversals.LatinSquare n → Finset (Fin n × Fin n) → Prop
+'RyserTransversals.IsLineSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.nonline_conflict_clique_card_le_four : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (Q : Finset (Fin n × Fin n)),
+  RyserTransversals.IsConflictClique L Q → ¬RyserTransversals.IsLineSubset L Q → Q.card ≤ 4
+'RyserTransversals.nonline_conflict_clique_card_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.conflict_clique_card_le_max_four : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n)
+  (Q : Finset (Fin n × Fin n)), RyserTransversals.IsConflictClique L Q → Q.card ≤ max n 4
+'RyserTransversals.conflict_clique_card_le_max_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.InPLine : {n : ℕ} → RyserTransversals.LatinSquare n → (Fin n × Fin n → ℚ) → Prop
+'RyserTransversals.InPLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.InPClique : {n : ℕ} → RyserTransversals.LatinSquare n → (Fin n × Fin n → ℚ) → Prop
+'RyserTransversals.InPClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.inPClique_imp_inPLine : ∀ {n : ℕ} {L : RyserTransversals.LatinSquare n} {x : Fin n × Fin n → ℚ},
+  RyserTransversals.InPClique L x → RyserTransversals.InPLine L x
+'RyserTransversals.inPClique_imp_inPLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.pline_obj_le_n : ∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) {x : Fin n × Fin n → ℚ},
+  RyserTransversals.InPLine L x → ∑ p, x p ≤ ↑n
+'RyserTransversals.pline_obj_le_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.clique_lp_collapse : ∀ {n : ℕ},
+  4 ≤ n →
+    ∀ (L : RyserTransversals.LatinSquare n),
+      (∀ (x : Fin n × Fin n → ℚ), RyserTransversals.InPLine L x → ∑ p, x p ≤ ↑n) ∧
+        (∀ (x : Fin n × Fin n → ℚ), RyserTransversals.InPClique L x → ∑ p, x p ≤ ↑n) ∧
+          (RyserTransversals.InPClique L fun x => 1 / ↑n) ∧ ∑ _p, 1 / ↑n = ↑n
+'RyserTransversals.clique_lp_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.IsIntegerPoint : {E : Type u_1} → (E → ℚ) → Prop
+'RyserTransversals.IsIntegerPoint' depends on axioms: [propext, Quot.sound]
+@RyserTransversals.cg1_cut_sound : ∀ {E : Type u_1} [inst : Fintype E] {P : (E → ℚ) → Prop} (a : E → ℤ) (b : ℚ),
+  (∀ (y : E → ℚ), P y → ∑ e, ↑(a e) * y e ≤ b) →
+    ∀ {x : E → ℚ}, P x → RyserTransversals.IsIntegerPoint x → ∑ e, ↑(a e) * x e ≤ ↑⌊b⌋
+'RyserTransversals.cg1_cut_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.InCG1 : {E : Type u_1} → [Fintype E] → ((E → ℚ) → Prop) → (E → ℚ) → Prop
+'RyserTransversals.InCG1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.InCG2 : {E : Type u_1} → [Fintype E] → ((E → ℚ) → Prop) → (E → ℚ) → Prop
+'RyserTransversals.InCG2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.intPoint_mem_inCG1 : ∀ {E : Type u_1} [inst : Fintype E] {P : (E → ℚ) → Prop} {x : E → ℚ},
+  P x → RyserTransversals.IsIntegerPoint x → RyserTransversals.InCG1 P x
+'RyserTransversals.intPoint_mem_inCG1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.valid_of_nonneg_multipliers : ∀ {E : Type u_1} {ι : Type u_2} [inst : Fintype E] [inst_1 : Fintype ι]
+  {P : (E → ℚ) → Prop},
+  (∀ (y : E → ℚ), P y → ∀ (e : E), 0 ≤ y e) →
+    ∀ (A : ι → E → ℚ) (b u : ι → ℚ),
+      (∀ (i : ι), 0 ≤ u i) →
+        (∀ (y : E → ℚ), P y → ∀ (i : ι), ∑ e, A i e * y e ≤ b i) →
+          ∀ (a : E → ℤ),
+            (∀ (e : E), ↑(a e) ≤ ∑ i, u i * A i e) →
+              ∀ {x : E → ℚ}, RyserTransversals.InCG1 P x → ∑ e, ↑(a e) * x e ≤ ↑⌊∑ i, u i * b i⌋
+'RyserTransversals.valid_of_nonneg_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z4_no_le8_01_cut : ∀ (S : Finset (Fin 4 × Fin 4)),
+  5 ≤ S.card → ∃ T ⊆ S, RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 4) T ∧ T.card = 2
+'RyserTransversals.z4_no_le8_01_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z4S9 : Finset (Fin 4 × Fin 4)
+'RyserTransversals.z4S9' depends on axioms: [propext, Quot.sound]
+RyserTransversals.z4S9_card_and_nu_le_two : RyserTransversals.z4S9.card = 9 ∧
+  ∀ T ⊆ RyserTransversals.z4S9, RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 4) T → T.card ≤ 2
+'RyserTransversals.z4S9_card_and_nu_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z4ShiftCell : Fin 4 → Fin 4 → Fin 4 × Fin 4 → Fin 4 × Fin 4
+'RyserTransversals.z4ShiftCell' depends on axioms: [propext, Quot.sound]
+@RyserTransversals.cg1_pclique_z4_le_32_9 : ∀ {x : Fin 4 × Fin 4 → ℚ},
+  RyserTransversals.InCG1 (RyserTransversals.InPClique (RyserTransversals.cyclicSquare 4)) x → ∑ p, x p ≤ 32 / 9
+'RyserTransversals.cg1_pclique_z4_le_32_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z4HalfWitness : Fin 4 × Fin 4 → ℚ
+'RyserTransversals.z4HalfWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z4S9CG1Witness : Fin 4 × Fin 4 → ℚ
+'RyserTransversals.z4S9CG1Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.s9_not_cg1_over_pline_z4 : RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)
+    RyserTransversals.z4HalfWitness ∧
+  ∑ p ∈ RyserTransversals.z4S9, RyserTransversals.z4HalfWitness p = 3 ∧
+    ¬∃ b,
+        (∀ (y : Fin 4 × Fin 4 → ℚ),
+            RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4) y → ∑ p ∈ RyserTransversals.z4S9, y p ≤ b) ∧
+          ⌊b⌋ ≤ 2
+'RyserTransversals.s9_not_cg1_over_pline_z4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.s9_in_cg2_over_pline_z4 : ∀ {x : Fin 4 × Fin 4 → ℚ},
+  RyserTransversals.InCG2 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x →
+    ∑ p ∈ RyserTransversals.z4S9, x p ≤ 2
+'RyserTransversals.s9_in_cg2_over_pline_z4' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.s9_cg1_witness_separates : RyserTransversals.InCG1
+    (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) RyserTransversals.z4S9CG1Witness ∧
+  ∑ p ∈ RyserTransversals.z4S9, RyserTransversals.z4S9CG1Witness p = 27 / 13 ∧
+    2 < ∑ p ∈ RyserTransversals.z4S9, RyserTransversals.z4S9CG1Witness p
+'RyserTransversals.s9_cg1_witness_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.s9_exact_cg_rank_two_over_pline_z4 : (∃ x,
+    RyserTransversals.InCG1 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x ∧
+      2 < ∑ p ∈ RyserTransversals.z4S9, x p) ∧
+  ∀ (x : Fin 4 × Fin 4 → ℚ),
+    RyserTransversals.InCG2 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x →
+      ∑ p ∈ RyserTransversals.z4S9, x p ≤ 2
+'RyserTransversals.s9_exact_cg_rank_two_over_pline_z4' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z4LineCG1Weight : Fin 4 × Fin 4 → ℤ
+'RyserTransversals.z4LineCG1Weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RyserTransversals.cg1_pline_z4_le_24_7 : ∀ {x : Fin 4 × Fin 4 → ℚ},
+  RyserTransversals.InCG1 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x → ∑ p, x p ≤ 24 / 7
+'RyserTransversals.cg1_pline_z4_le_24_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.z4_cg1_hierarchy_strict_and_tight : (24 / 7 < 32 / 9 ∧ 32 / 9 < 4) ∧
+  ∑ _p, 3 / 14 = 24 / 7 ∧ ∑ p, ↑(RyserTransversals.z4LineCG1Weight p) * (3 / 14) = 3
+'RyserTransversals.z4_cg1_hierarchy_strict_and_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.ls9FewTrans : RyserTransversals.LatinSquare 9
+'RyserTransversals.ls9FewTrans' depends on axioms: [propext, Classical.choice, Quot.sound]
+RyserTransversals.ls9FewTrans_transversalCount_eq_68 : RyserTransversals.transversalCount
+    RyserTransversals.ls9FewTrans =
+  68
+'RyserTransversals.ls9FewTrans_transversalCount_eq_68' depends on axioms: [propext, Classical.choice, Quot.sound]

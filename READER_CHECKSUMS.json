@@ -1,0 +1,30 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_sha256": "0bc9aaf0a698378feb30ad63e8f90fae7cf441f8c3caa59823ff77e79327577f",
+      "source_lines": 18,
+      "reader_sha256": "e569caf93c8b4c01d4fb87e1db54693e189a2de9aab9834e2c4fd2c3bba9f565",
+      "reader_lines": 20,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "RyserTransversals/fidelity.json",
+      "source_sha256": "1f317783536dce569afcf59f39bfd68546116e98b7b0a73d33053060c385c2d7",
+      "source_lines": 1048,
+      "reader_sha256": "a32f003ae41a8028a2569ab1704630e314ae8a49aa45cfe319ac492571c4eb2a",
+      "reader_lines": 958,
+      "summary": "14 internal workflow fields removed; 1 text field normalized"
+    },
+    {
+      "path": "RyserTransversals/receipt.json",
+      "source_sha256": "97a31c73a705d6e8b4e2e36cf3edd48cb2d4ddece2af5209cba82e17e5942e5a",
+      "source_lines": 6085,
+      "reader_sha256": "769d62975128aebd3e6b634145b1f2f9638fa90bd55d8c37ee31a05ee76c3660",
+      "reader_lines": 6072,
+      "summary": "10 internal workflow fields removed"
+    }
+  ]
+}

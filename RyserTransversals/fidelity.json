@@ -1,0 +1,958 @@
+{
+  "schema_version": 2,
+  "target": "RyserTransversals",
+  "spec_module": "Challenge",
+  "sources_sha256": "2c8d9efc30453c138dbe5e47d997b4234f9f658371bcbfc53221d2d64aba23a7",
+  "verdict": "PASS",
+  "auditor_family": "independent AI system",
+  "spec_author_family": "google",
+  "backtranslator": {},
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0
+    }
+  ],
+  "scope": {
+    "claims_total": 73,
+    "claims_exact_in_lean": 70,
+    "claims_external_compute_scale": 3,
+    "audited_public_declarations": "246/246",
+    "lean_files": 11,
+    "lean_lines": 11604,
+    "packet_definitions": 82,
+    "challenge_shared_declarations": 83,
+    "sanity_public_theorems": 206,
+    "sanity_private_helpers": 8,
+    "open_problem": "Ryser's conjecture (1967): every Latin square of odd order has a transversal. It remains open for general odd n and is neither assumed nor proved anywhere in this package.",
+    "summary": "All 70 compared theorems (C01 to C70) are faithful, exact renderings of their informal statements and are proved in pure-kernel Lean 4 with only propext, Classical.choice and Quot.sound. They cover the Hamming lower bounds from disjoint transversals and orthogonal mates, cyclic parity and nu(Z_8) = 7, the odd-order Delta-lemma no-go and the mod-4 Z_2-defect dichotomy, odd-order group mates and block extensions, the intercalate turn law and the exact Z_5 and Z_7 trade and cofactor radii, the Best-Wanless Walsh-Hadamard sign-nullity identities, the conflict-clique LP collapse and the Z_4 Chvatal-Gomory bounds with exact rank 2, and the order-9 witness with T = 68. The three remaining claims (E1 to E3) are exhaustive computations correctly classified as external_compute_scale. No blocking red was found."
+  },
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, all order-$n$ Latin squares $L, L'$, and any family $T : \\mathrm{Fin}\\ n \\to \\mathrm{Equiv.Perm}\\ (\\mathrm{Fin}\\ n)$ of $n$ full transversals of $L$ that are pairwise cell-disjoint ($\\forall a \\neq b,\\ \\forall r,\\ T\\ a\\ r \\neq T\\ b\\ r$), we have $n - |L \\triangle L'| \\le T(L')$ (over $\\mathbb{N}$, equivalently $n \\le T(L') + |L \\triangle L'|$).",
+      "lean_theorem": "RyserTransversals.transversalCount_ge_sub_hammingDist_of_disjoint",
+      "lean_statement_sha256": "b6167f16daad931ac84fdb2c9b57e736425bda2143309d743194e3bcde357e1e",
+      "nonvacuous_witness": "RyserTransversals.Sanity.transversalCount_ge_sub_hammingDist_of_disjoint_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C02",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and all order-$n$ Latin squares $L, M, L'$, if $M$ is an orthogonal mate of $L$, then $n - |L \\triangle L'| \\le T(L')$ (over $\\mathbb{N}$, equivalently $n \\le T(L') + |L \\triangle L'|$).",
+      "lean_theorem": "RyserTransversals.IsOrthogonalMate.transversalCount_ge_sub_hammingDist",
+      "lean_statement_sha256": "4dbd19815d843d03b8b6563f37523edcb08b56de2048771ef56531530e84d5a0",
+      "nonvacuous_witness": "RyserTransversals.Sanity.transversalCount_ge_sub_hammingDist_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C03",
+      "informal_statement": "For every $k \\in \\mathbb{N}$ with $1 \\le k$, the even cyclic Latin square `cyclicSquare (2 * k)` satisfies $T(\\mathbb{Z}_{2k}) = 0$.",
+      "lean_theorem": "RyserTransversals.cyclicSquare_even_no_transversal",
+      "lean_statement_sha256": "1119fe8458ce7eb2ffd3313bfce86902209c731d9eb885e568ffd0300d4f34f8",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cyclicSquare_even_no_transversal_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C04",
+      "informal_statement": "For every $k \\in \\mathbb{N}$, the odd cyclic Latin square `cyclicSquare (2 * k + 1)` admits a full transversal (`HasTransversal`).",
+      "lean_theorem": "RyserTransversals.cyclicSquare_odd_has_transversal",
+      "lean_statement_sha256": "9ea0d7dd85455209972e7b37cc8751dcc1aee2cc1965944f39922cac6ba54378",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cyclicSquare_odd_has_transversal_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C05",
+      "informal_statement": "For every $k \\in \\mathbb{N}$, the odd cyclic Latin square `cyclicSquare (2 * k + 1)` satisfies $0 < T(\\mathbb{Z}_{2k+1})$.",
+      "lean_theorem": "RyserTransversals.cyclicSquare_odd_transversalCount_pos",
+      "lean_statement_sha256": "7764ca49c31ce0a8d36e23b16534a6a72e693ac43cc5b7e4dbead526384559eb",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cyclicSquare_odd_transversalCount_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C06",
+      "informal_statement": "For every $k \\in \\mathbb{N}$ with $1 \\le k$ and every partial transversal $S$ of `cyclicSquare (2 * k)`, we have `S.card ≤ 2 * k - 1`.",
+      "lean_theorem": "RyserTransversals.cyclicSquare_even_partialTransversal_card_le",
+      "lean_statement_sha256": "d3cc0cd9adc5ac541d6d90bc0eb9fb0dbd3ddd5ba391d7506946749445d241b3",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cyclicSquare_even_partialTransversal_card_le_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C07",
+      "informal_statement": "For $\\mathbb{Z}_8 = \\mathrm{cyclicSquare}\\ 8$, simultaneously `transversalCount (cyclicSquare 8) = 0`, there exists a partial transversal $S$ of $\\mathbb{Z}_8$ with `S.card = 7`, and every partial transversal $S$ of $\\mathbb{Z}_8$ satisfies `S.card ≤ 7` ($\\nu(\\mathbb{Z}_8) = 7$).",
+      "lean_theorem": "RyserTransversals.cyclicSquare8_nu_eq_seven",
+      "lean_statement_sha256": "6adf58cff6f99888667cc2313ba5c8b631a4ea176b596bba8e538a5ca87de894",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C08",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every additive commutative group $(A, +)$, every order-$n$ Latin square $L$, and any maps $\\alpha, \\beta, \\gamma : \\mathrm{Fin}\\ n \\to A$ satisfying `IsZeroDefectDelta L α β γ` and `deltaTarget α β γ ≠ 0`, we have $T(L) = 0$.",
+      "lean_theorem": "RyserTransversals.delta_lemma_obstruction",
+      "lean_statement_sha256": "dff5ea277c197362cb5650b2bb40927b3d46e642812e503d72973f0682abf57c",
+      "nonvacuous_witness": "RyserTransversals.Sanity.delta_lemma_obstruction_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C09",
+      "informal_statement": "For every odd $n \\in \\mathbb{N}$, every additive commutative group $(A, +)$, every order-$n$ Latin square $L$, and any maps $\\alpha, \\beta, \\gamma : \\mathrm{Fin}\\ n \\to A$ satisfying `IsZeroDefectDelta L α β γ`, we have `deltaTarget α β γ = 0`.",
+      "lean_theorem": "RyserTransversals.delta_zero_defect_odd_no_go",
+      "lean_statement_sha256": "c00077e80865fc3662b97b7ca891c3a4e7101b880be0faa680edfa65c8390e0f",
+      "nonvacuous_witness": "RyserTransversals.Sanity.delta_zero_defect_odd_no_go_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "For all integers $n, U, V, W, M \\in \\mathbb{Z}$ satisfying $3 \\le n$, $n \\bmod 2 = 1$, $U \\bmod 2 = V \\bmod 2 = W \\bmod 2 = 1$, $|U| \\le n$, $|V| \\le n$, $|W| \\le n$, $(U + V + W) \\bmod 4 = (3n - 2) \\bmod 4$, and `defectQuad n (±U) (±V) (±W) ≤ M` for all four even-sign choices `(U, V, W)`, `(-U, -V, W)`, `(-U, V, -W)`, `(U, -V, -W)`, we have `(if n % 4 = 1 then n + 1 else 2 * n) ≤ M`.",
+      "lean_theorem": "RyserTransversals.defectQuad_max_lower_bound",
+      "lean_statement_sha256": "99546897db1e8cb51fb0d59927257e71c95309ada44aa4c733d33396f4dbf5a5",
+      "nonvacuous_witness": "RyserTransversals.Sanity.defectQuad_max_lower_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "For every odd $n \\in \\mathbb{N}$, every order-$n$ Latin square $L$, and all maps $\\alpha, \\beta, \\gamma : \\mathrm{Fin}\\ n \\to \\mathrm{ZMod}\\ 2$ with `z2TargetOdd α β γ`, we have `minZ2Defect n ≤ z2DefectCount L α β γ`.",
+      "lean_theorem": "RyserTransversals.z2_defect_lower_bound",
+      "lean_statement_sha256": "4e28b3f46b4cdf81cfef9515e463bf8c2ce1c275be2fd186762775025f9ce915",
+      "nonvacuous_witness": "RyserTransversals.Sanity.z2_defect_lower_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "For every odd $n \\in \\mathbb{N}$, there exist an order-$n$ Latin square $L$ and maps $\\alpha, \\beta, \\gamma : \\mathrm{Fin}\\ n \\to \\mathrm{ZMod}\\ 2$ satisfying `z2TargetOdd α β γ` and `z2DefectCount L α β γ = minZ2Defect n`.",
+      "lean_theorem": "RyserTransversals.z2_defect_tight",
+      "lean_statement_sha256": "cbdd76b5a098270aede35c55e60efb8ec40e75630af38798658dbb528788637d",
+      "nonvacuous_witness": "RyserTransversals.Sanity.z2_defect_tight_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "For every odd $n \\in \\mathbb{N}$, simultaneously (1) every order-$n$ Latin square $L$ and every $\\alpha, \\beta, \\gamma : \\mathrm{Fin}\\ n \\to \\mathrm{ZMod}\\ 2$ with `z2TargetOdd α β γ` satisfies `minZ2Defect n ≤ z2DefectCount L α β γ`, and (2) there exist an order-$n$ Latin square $L$ and $\\alpha, \\beta, \\gamma : \\mathrm{Fin}\\ n \\to \\mathrm{ZMod}\\ 2$ with `z2TargetOdd α β γ` achieving `z2DefectCount L α β γ = minZ2Defect n`.",
+      "lean_theorem": "RyserTransversals.z2_min_defect_dichotomy",
+      "lean_statement_sha256": "d39aaacd8bf833acfcfa94b0ddf31677cedea25853ade1aca3640d7cf92b42c3",
+      "nonvacuous_witness": "RyserTransversals.Sanity.z2_min_defect_dichotomy_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "Evaluating `minZ2Defect` on `[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]` yields `[1, 3, 3, 7, 5, 11, 7, 15, 9, 19, 11]`.",
+      "lean_theorem": "RyserTransversals.minZ2Defect_values_le_21",
+      "lean_statement_sha256": "9c4993224bad33e40a8c6e134443980af9c48162a4a93436bfd17f126b7268d8",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "For every finite group $G$ of odd cardinality `Odd (Fintype.card G)`, the squaring map `g ↦ g * g` on $G$ is bijective.",
+      "lean_theorem": "RyserTransversals.odd_group_sq_bijective",
+      "lean_statement_sha256": "6c87db78570a6e0ea5ff150c242d85a17f7b3c01822a43d3aa91083863c16ccf",
+      "nonvacuous_witness": "RyserTransversals.Sanity.odd_group_sq_bijective_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "For every finite group $G$ of odd cardinality, every $n \\in \\mathbb{N}$, and every equivalence `e : Fin n ≃ G`, `groupMateOfEquiv e` is an orthogonal mate of `cayleySquareOfEquiv e`.",
+      "lean_theorem": "RyserTransversals.odd_group_cayley_orthogonalMate",
+      "lean_statement_sha256": "f12a237cd3831dcf7698e3c947b39caad976ac69052427864d4dfa49db5d8294",
+      "nonvacuous_witness": "RyserTransversals.Sanity.odd_group_cayley_orthogonalMate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C17",
+      "informal_statement": "For every finite group $G$ of odd cardinality, there exists a Latin square $M$ of order `Fintype.card G` that is an orthogonal mate of `cayleySquare G`.",
+      "lean_theorem": "RyserTransversals.cayleySquare_odd_has_orthogonalMate",
+      "lean_statement_sha256": "f2d0b89f0c3db7db9ec543ed4b6589381a0c09b08c3e0d08cca832c036275be2",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cayleySquare_odd_has_orthogonalMate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C18",
+      "informal_statement": "For every finite group $G$ of odd cardinality, every $n \\in \\mathbb{N}$, every equivalence `e : Fin n ≃ G`, and every order-$n$ Latin square $L'$, we have $n - |\\mathrm{cayleySquareOfEquiv}\\ e \\triangle L'| \\le T(L')$.",
+      "lean_theorem": "RyserTransversals.odd_group_cayley_transversalCount_ge_sub_hamming",
+      "lean_statement_sha256": "bdf5f90be22a77b85de4e832f8239a0ad85df6a1fafcabee78c2aaaec0eb6d39",
+      "nonvacuous_witness": "RyserTransversals.Sanity.odd_group_cayley_transversalCount_ge_sub_hamming_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C19",
+      "informal_statement": "For every finite group $G$ of odd cardinality, every $n \\in \\mathbb{N}$, every equivalence `e : Fin n ≃ G`, and all `r₁, r₂, c₁, c₂ : Fin n` with `r₁ ≠ r₂` and `c₁ ≠ c₂`, it is impossible that `(cayleySquareOfEquiv e).entry r₁ c₁ = (cayleySquareOfEquiv e).entry r₂ c₂` and `(cayleySquareOfEquiv e).entry r₁ c₂ = (cayleySquareOfEquiv e).entry r₂ c₁`.",
+      "lean_theorem": "RyserTransversals.odd_group_cayley_no_intercalate",
+      "lean_statement_sha256": "58e3e257f063e9797ad83fa418227a0ebdbb0bacbd6eed91ea69360e4513027b",
+      "nonvacuous_witness": "RyserTransversals.Sanity.odd_group_cayley_no_intercalate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C20",
+      "informal_statement": "The finite group `F21` has cardinality `Fintype.card F21 = 21`.",
+      "lean_theorem": "RyserTransversals.card_F21",
+      "lean_statement_sha256": "d1ad857d6cbdfb6a294b2de0655f33c26fcdecd597369b79e8b51c0d3dc180c0",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C21",
+      "informal_statement": "There exist elements `x, y : F21` with `x * y ≠ y * x`.",
+      "lean_theorem": "RyserTransversals.F21_nonabelian",
+      "lean_statement_sha256": "5a5fc235479acc95ce64b07289dfb36f1e65c98c5ca3594b4ea78c0fa79d3369",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C22",
+      "informal_statement": "`groupMateOfEquiv f21Equiv` is an orthogonal mate of `cayleySquareOfEquiv f21Equiv`, and `cayleySquareOfEquiv f21Equiv` contains no $2 \\times 2$ intercalate (`∀ r₁ r₂ c₁ c₂ : Fin 21, r₁ ≠ r₂ → c₁ ≠ c₂ → entry r₁ c₁ = entry r₂ c₂ → entry r₁ c₂ = entry r₂ c₁ → False`).",
+      "lean_theorem": "RyserTransversals.f21_orthogonalMate_and_no_intercalate",
+      "lean_statement_sha256": "7ab208c6046274dd94c32be1e936c87cd509e428deb344dd1ec087f28b7fe8c1",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C23",
+      "informal_statement": "For all $m, k \\in \\mathbb{N}$ with $0 < k$, every outer square $A : \\mathrm{LatinSquare}\\ m$, and every block array $B : \\mathrm{Fin}\\ m \\to \\mathrm{Fin}\\ m \\to \\mathrm{LatinSquare}\\ k$, we have $\\sum_{\\sigma_A \\in \\mathrm{transversalFinset}\\ A} \\prod_{i \\in \\mathrm{Fin}\\ m} T(B\\ i\\ (\\sigma_A\\ i)) \\le T(\\mathrm{heteroExt}\\ A\\ B)$.",
+      "lean_theorem": "RyserTransversals.heteroExt_transversalCount_ge",
+      "lean_statement_sha256": "780ad80601c346b3e9b6b3eebd524513339a3989570f6511b74fc9c0c5fc16f2",
+      "nonvacuous_witness": "RyserTransversals.Sanity.heteroExt_transversalCount_ge_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C24",
+      "informal_statement": "`transversalCount (cyclicSquare 3) = 3`.",
+      "lean_theorem": "RyserTransversals.transversalCount_cyclic3",
+      "lean_statement_sha256": "bf294005fc5b095fe3be0f32b4d0147614b2710b89da3e16947c880d62184a82",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C25",
+      "informal_statement": "`transversalCount (cyclicSquare 5) = 15`.",
+      "lean_theorem": "RyserTransversals.transversalCount_cyclic5",
+      "lean_statement_sha256": "460518e15a5f42daa1be3ea229a3747c919b88548285fbf2fd30b31dbeb84822",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C26",
+      "informal_statement": "`transversalCount n5NonGroup = 3`.",
+      "lean_theorem": "RyserTransversals.transversalCount_n5NonGroup",
+      "lean_statement_sha256": "c8c0ab20ef8d05a3632f861bedbf705ef768c4db98f98c15e68a1602aa508377",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C27",
+      "informal_statement": "`405 ≤ transversalCount hetero15Witness`.",
+      "lean_theorem": "RyserTransversals.hetero15Witness_transversalCount_ge_405",
+      "lean_statement_sha256": "1dc63d8c8b247fbe483a377a7c8a486b0ae29b986211cfec029ba04efe13b319",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C28",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every intercalate $I$ of $L$, turning $I$ and then turning `I.switched` recovers $L$: `turnIntercalate (turnIntercalate L I) I.switched = L`.",
+      "lean_theorem": "RyserTransversals.turnIntercalate_involutive",
+      "lean_statement_sha256": "ca0bdfb2a3b4989031e0338dcb06c08a3721552799b2685c2772b81291e20b7a",
+      "nonvacuous_witness": "RyserTransversals.Sanity.turnIntercalate_involutive_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C29",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every intercalate $I$ of $L$, `L.hammingDist (turnIntercalate L I) = 4`.",
+      "lean_theorem": "RyserTransversals.turnIntercalate_hammingDist",
+      "lean_statement_sha256": "93540568c25843a079190b78a8a926c899939b390dbdee232c65fad0b50417cf",
+      "nonvacuous_witness": "RyserTransversals.Sanity.turnIntercalate_hammingDist_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C30",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, every intercalate $I$ of $L$, and every full transversal $\\sigma$ of $L$, it is impossible that both $\\sigma(I.r_1) \\in \\{I.c_1, I.c_2\\}$ and $\\sigma(I.r_2) \\in \\{I.c_1, I.c_2\\}$.",
+      "lean_theorem": "RyserTransversals.intercalate_k2_empty",
+      "lean_statement_sha256": "30b356f49f959f097d969b109bba396df10f94f9e6771b9d7f62806488d47649",
+      "nonvacuous_witness": "RyserTransversals.Sanity.intercalate_k2_empty_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C31",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every intercalate $I$ of $L$, `transversalCount L = (k0Transversals L I).card + (k1Transversals L I).card`.",
+      "lean_theorem": "RyserTransversals.transversalCount_intercalate_partition",
+      "lean_statement_sha256": "4b6abef8069672b910b9eaae028cc9502bd5df519c79e758b0588b5809dba9c3",
+      "nonvacuous_witness": "RyserTransversals.Sanity.transversalCount_intercalate_partition_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C32",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every intercalate $I$ of $L$, `k0Transversals (turnIntercalate L I) I.switched = k0Transversals L I`.",
+      "lean_theorem": "RyserTransversals.turnIntercalate_k0Transversals_eq",
+      "lean_statement_sha256": "234a64314bdd8467279f0adae036278e96a471ffab9bb94733ed58c3a3433011",
+      "nonvacuous_witness": "RyserTransversals.Sanity.turnIntercalate_k0Transversals_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C33",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every intercalate $I$ of $L$, `(T(turnIntercalate L I) : ℤ) - (T(L) : ℤ) = (|(k1Transversals (turnIntercalate L I) I.switched)| : ℤ) - (|(k1Transversals L I)| : ℤ)` and `(k0Transversals L I).card ≤ transversalCount (turnIntercalate L I)`.",
+      "lean_theorem": "RyserTransversals.turnIntercalate_transversalCount_change",
+      "lean_statement_sha256": "e7e9eb70b6705d6660dc268c8f1c12acbd302e35338dd64d1d92f9d09bb767cc",
+      "nonvacuous_witness": "RyserTransversals.Sanity.turnIntercalate_transversalCount_change_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C34",
+      "informal_statement": "For every $m \\in \\mathbb{N}$, `intercalateCount (cyclicSquare (2 * m)) = m * m`.",
+      "lean_theorem": "RyserTransversals.intercalateCount_cyclic_even",
+      "lean_statement_sha256": "564a739c5fef4acb4b24e2442a2cb52d70125cf729edbc6d49661af04976fef8",
+      "nonvacuous_witness": "RyserTransversals.Sanity.intercalateCount_cyclic_even_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C35",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and every $L : \\mathrm{LatinSquare}\\ n$, $\\sum_{\\sigma \\in S_n} (\\operatorname{sgn}\\ \\sigma : \\mathbb{Z}) \\cdot \\prod_{p \\in \\mathrm{Fin}\\ n \\times \\mathrm{Fin}\\ n,\\ p.1 < p.2} (((L.\\mathrm{entry}\\ p.2\\ (\\sigma\\ p.2)).\\mathrm{val} : \\mathbb{Z}) - ((L.\\mathrm{entry}\\ p.1\\ (\\sigma\\ p.1)).\\mathrm{val} : \\mathbb{Z})) = \\mathrm{vandermonde}\\ n \\cdot \\mathrm{signedSumCS}\\ L$.",
+      "lean_theorem": "RyserTransversals.vandermonde_mul_signedSumCS",
+      "lean_statement_sha256": "f1b54893b86c07cc48eeb8cb860070cffa2da1154929ccf3293a6998e7fe9d29",
+      "nonvacuous_witness": "RyserTransversals.Sanity.vandermonde_mul_signedSumCS_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C36",
+      "informal_statement": "For every prime $p \\in \\mathbb{N}$, `¬ ((p : ℤ) ∣ vandermonde p)`.",
+      "lean_theorem": "RyserTransversals.prime_not_dvd_vandermonde",
+      "lean_statement_sha256": "c205159eadef4b97e4c737c6e3ac39865954d4fd5a855bee6ea660179e1e8540",
+      "nonvacuous_witness": "RyserTransversals.Sanity.prime_not_dvd_vandermonde_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C37",
+      "informal_statement": "For every odd $n \\in \\mathbb{N}$, `(n : ℤ) ∣ signedSumCS (cyclicSquare n)`.",
+      "lean_theorem": "RyserTransversals.odd_cyclic_dvd_signedSumCS",
+      "lean_statement_sha256": "958a6fcfd82e1b0062cb8c91c3d0b756b50dd5a5aee568d0aa909156c0ed116c",
+      "nonvacuous_witness": "RyserTransversals.Sanity.odd_cyclic_dvd_signedSumCS_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C38",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and all $L, L' : \\mathrm{LatinSquare}\\ n$ with `L.hammingDist L' < 2 * n`, there exists a row `r₀ : Fin n` on which `L'` agrees identically with `L`, and there exists a column `c₀ : Fin n` on which `L'` agrees identically with `L`.",
+      "lean_theorem": "RyserTransversals.exists_unchanged_row_and_col_of_hamming_lt_two_mul",
+      "lean_statement_sha256": "fb1f66d07305a0b465d5cfdd45f515cc85885c6cc93cca27c37bc6932fb61afe",
+      "nonvacuous_witness": "RyserTransversals.Sanity.exists_unchanged_row_and_col_of_hamming_lt_two_mul_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C39",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ with `[NeZero n]` and every $L : \\mathrm{LatinSquare}\\ n$ with `L.hammingDist (cyclicSquare n) < 2 * n`, there exists a reduced Latin square `Lred : LatinSquare n` (`Lred.IsReduced`) with `Lred.hammingDist (cyclicSquare n) = L.hammingDist (cyclicSquare n)`.",
+      "lean_theorem": "RyserTransversals.unreduced_to_reduced_of_hamming_lt_two_mul",
+      "lean_statement_sha256": "d58351e9ee24a008ec69f2400382915aa3c101f28e3232b0e9dd0b5f473a8b5c",
+      "nonvacuous_witness": "RyserTransversals.Sanity.unreduced_to_reduced_of_hamming_lt_two_mul_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C40",
+      "informal_statement": "For every odd $n \\in \\mathbb{N}$ with `[NeZero n]`, every $L : \\mathrm{LatinSquare}\\ n$, and all `r₀, c₀ : Fin n`, `cofactorCS (translateCyclic L r₀ c₀) 0 0 = cofactorCS L r₀ c₀`.",
+      "lean_theorem": "RyserTransversals.cofactorCS_translateCyclic_eq",
+      "lean_statement_sha256": "151bdad684834cfd988c487945c1fce17b806bb9d7da62cf772e6776d2e3b452",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cofactorCS_translateCyclic_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C41",
+      "informal_statement": "Five-part order-5 radius certification: (1) every `L : LatinSquare 5` with `L ≠ cyclicSquare 5` satisfies `8 ≤ L.hammingDist (cyclicSquare 5)`; (2) `L5_d8.IsReduced`; (3) `L5_d8.hammingDist (cyclicSquare 5) = 8`; (4) `transversalCount L5_d8 = 3`; and (5) `cofactorCS L5_d8 0 0 = 0`.",
+      "lean_theorem": "RyserTransversals.z5_perturbation_and_cofactor_radius",
+      "lean_statement_sha256": "a074376bf1ce43969d1a9cd4d26119c70dd21830b7c3f4b47f051f6c99cec662",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C42",
+      "informal_statement": "Five-part order-7 radius certification: (1) every `L : LatinSquare 7` with `L ≠ cyclicSquare 7` satisfies `9 ≤ L.hammingDist (cyclicSquare 7)`; (2) every reduced `L : LatinSquare 7` with `L ≠ cyclicSquare 7` and `(7 : ℤ) ∣ cofactorCS L 0 0` satisfies `10 ≤ L.hammingDist (cyclicSquare 7)`; (3) `L7_d9_red` is reduced with `hammingDist = 9`, `transversalCount = 19`, `cofactorCS 0 0 = -2`, and `cofactorCS 1 1 = 0`; (4) `L7_d9_unred` has `hammingDist = 9`, `entry 0 0 ≠ 0`, and `cofactorCS 0 0 = 0`; and (5) `L7_d10_red` is reduced with `hammingDist = 10`, `transversalCount = 23`, and `cofactorCS 0 0 = 0`.",
+      "lean_theorem": "RyserTransversals.z7_perturbation_and_cofactor_radii",
+      "lean_statement_sha256": "987f0a3796c7bdbc690b0963b6cdda9ac40a788cda0c19f58b292637912113bb",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C43",
+      "informal_statement": "For every order-7 Latin square `L : LatinSquare 7` at Hamming distance `LatinSquare.hammingDist L (cyclicSquare 7) = 9`, `transversalCount L = 19` and there exist `r, c : Fin 7` with `L.entry r c ≠ (cyclicSquare 7).entry r c`, `cofactorCS L r c = 0`, and `(7 : ℤ) ∣ cofactorCS L r c`.",
+      "lean_theorem": "RyserTransversals.z7_d9_all_t19_and_internal_cofactor_zero",
+      "lean_statement_sha256": "2eb4e09b7cd6d00f2d15ae79d1713b4cc08c62e5f587429c5eecf2fe28d492be",
+      "nonvacuous_witness": "RyserTransversals.Sanity.z7_d9_all_t19_and_internal_cofactor_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C44",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and every $L : \\mathrm{LatinSquare}\\ n$, over $\\mathbb{Z}$: $T(L) = t_{++} + t_{+-} + t_{-+} + t_{--}$, $S_{rc}(L) = t_{++} + t_{+-} - t_{-+} - t_{--}$, $S_{rs}(L) = t_{++} - t_{+-} + t_{-+} - t_{--}$, and $S_{cs}(L) = t_{++} - t_{+-} - t_{-+} + t_{--}$.",
+      "lean_theorem": "RyserTransversals.best_wanless_4point_sums",
+      "lean_statement_sha256": "b81ee52cabcad16adec01803734fa9951d94a95ca4d50a3b84bce843ee67c5f1",
+      "nonvacuous_witness": "RyserTransversals.Sanity.best_wanless_4point_sums_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C45",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and every $L : \\mathrm{LatinSquare}\\ n$, over $\\mathbb{Z}$: $4 t_{++} = T + S_{rc} + S_{rs} + S_{cs}$, $4 t_{+-} = T + S_{rc} - S_{rs} - S_{cs}$, $4 t_{-+} = T - S_{rc} + S_{rs} - S_{cs}$, and $4 t_{--} = T - S_{rc} - S_{rs} + S_{cs}$.",
+      "lean_theorem": "RyserTransversals.best_wanless_walsh_hadamard",
+      "lean_statement_sha256": "1932d558f24b851015f6fac83e9a4c2a22fd9817f67b2999c23062d40dcb1f57",
+      "nonvacuous_witness": "RyserTransversals.Sanity.best_wanless_walsh_hadamard_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C46",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and every $L : \\mathrm{LatinSquare}\\ n$, if `signedSumRC L = 0`, `signedSumRS L = 0`, and `signedSumCS L = 0`, then `tPP L = tPM L`, `tPM L = tMP L`, `tMP L = tMM L`, `transversalCount L = 4 * tPP L`, and `4 ∣ transversalCount L`.",
+      "lean_theorem": "RyserTransversals.total_sign_null_dvd_four",
+      "lean_statement_sha256": "b75dc9828e4b1c3208fb7257290f81f1f5646177b0f1245dd92762a632c9b814",
+      "nonvacuous_witness": "RyserTransversals.Sanity.total_sign_null_dvd_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C47",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and all permutations `πr, πc, πs : Equiv.Perm (Fin n)`, letting `L' := applyIsotopy L πr πc πs`, we have `transversalCount L' = transversalCount L`, `|signedSumRC L'| = |signedSumRC L|`, `|signedSumRS L'| = |signedSumRS L|`, and `|signedSumCS L'| = |signedSumCS L|`.",
+      "lean_theorem": "RyserTransversals.isotopy_preserves_transversalCount_and_abs_sums",
+      "lean_statement_sha256": "c9d30460c70c48711dbbad94d2cf9195a34fe2b7e6e1aca0180bd30ad792ab4e",
+      "nonvacuous_witness": "RyserTransversals.Sanity.isotopy_preserves_transversalCount_and_abs_sums_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C48",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and every $L : \\mathrm{LatinSquare}\\ n$, `transversalCount L.transpose = transversalCount L`, `signedSumRC L.transpose = signedSumRC L`, `signedSumRS L.transpose = signedSumCS L`, and `signedSumCS L.transpose = signedSumRS L`.",
+      "lean_theorem": "RyserTransversals.transpose_preserves_transversalCount_and_swaps_sums",
+      "lean_statement_sha256": "6953d4195b8c044dc25170c8db7c275ecbf025ec871e1ddb196fc739021de0bf",
+      "nonvacuous_witness": "RyserTransversals.Sanity.transpose_preserves_transversalCount_and_swaps_sums_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C49",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ and every $L : \\mathrm{LatinSquare}\\ n$, `transversalCount L.rowSymConj = transversalCount L`, `signedSumRC L.rowSymConj = signedSumCS L`, `signedSumRS L.rowSymConj = signedSumRS L`, and `signedSumCS L.rowSymConj = signedSumRC L`.",
+      "lean_theorem": "RyserTransversals.rowSymConj_preserves_transversalCount_and_swaps_sums",
+      "lean_statement_sha256": "187157e0e1985481625976f3be09179848235f065f252faf80456286c359f837",
+      "nonvacuous_witness": "RyserTransversals.Sanity.rowSymConj_preserves_transversalCount_and_swaps_sums_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C50",
+      "informal_statement": "`n7TotalNullWit24` satisfies `transversalCount = 24`, `signedSumRC = signedSumRS = signedSumCS = 0`, `tPP = tPM = tMP = tMM = 6`, `bachelorCellCount = 0`, and `intercalateCount = 15`.",
+      "lean_theorem": "RyserTransversals.n7TotalNullWit24_certified",
+      "lean_statement_sha256": "91d0ada8069d9118dfc7223e7cf7f54999eb0d118c6d3e18525240840195dc5b",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C51",
+      "informal_statement": "`n7TotalNullWit16` satisfies `transversalCount = 16`, `signedSumRC = signedSumRS = signedSumCS = 0`, `tPP = tPM = tMP = tMM = 4`, `bachelorCellCount = 3`, and `intercalateCount = 16`.",
+      "lean_theorem": "RyserTransversals.n7TotalNullWit16_certified",
+      "lean_statement_sha256": "8a835b3bb3de210caf4f4c8768e73aa49169a4a25aaca34a59391bbf2aee7b33",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C52",
+      "informal_statement": "`transversalCount kleinFourSquare = 8`, `bachelorCellCount n5NonGroup = 12`, `transversalCount n7LS7mu = 3`, `bachelorCellCount n7LS7mu = 36`, `transversalCount n7Flip1 = 21`, and `transversalCount n7EvenPos = 30`.",
+      "lean_theorem": "RyserTransversals.finite_witnesses_le7_certified",
+      "lean_statement_sha256": "4c4b1c5ecc6f3b62db79bcc318ade4aa3c1db8d87cd97e808ee5f9a5ad54bd97",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C53",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every finite cell set `Q : Finset (Fin n × Fin n)` that is a conflict clique of `L` (`IsConflictClique L Q`) and not a line subset (`¬ IsLineSubset L Q`), we have `Q.card ≤ 4`.",
+      "lean_theorem": "RyserTransversals.nonline_conflict_clique_card_le_four",
+      "lean_statement_sha256": "03f5f6371eb77c5d27a209efd476b3b2753b23dc5c417dafb9a9dd3996d1fa80",
+      "nonvacuous_witness": "RyserTransversals.Sanity.nonline_conflict_clique_card_le_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C54",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every conflict clique `Q : Finset (Fin n × Fin n)` of `L`, we have `Q.card ≤ max n 4`.",
+      "lean_theorem": "RyserTransversals.conflict_clique_card_le_max_four",
+      "lean_statement_sha256": "ac32309188bca69833faa1a71901d91da27a688e185de67a3d2d6271484a40ca",
+      "nonvacuous_witness": "RyserTransversals.Sanity.conflict_clique_card_le_max_four_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C55",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every $x : \\mathrm{Fin}\\ n \\times \\mathrm{Fin}\\ n \\to \\mathbb{Q}$, `InPClique L x` implies `InPLine L x`.",
+      "lean_theorem": "RyserTransversals.inPClique_imp_inPLine",
+      "lean_statement_sha256": "a833839ee4d5a4139c24371aff963dde3c244fcfebf4ab8efb97de8d8b46cede",
+      "nonvacuous_witness": "RyserTransversals.Sanity.inPClique_imp_inPLine_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C56",
+      "informal_statement": "For every $n \\in \\mathbb{N}$, every $L : \\mathrm{LatinSquare}\\ n$, and every $x : \\mathrm{Fin}\\ n \\times \\mathrm{Fin}\\ n \\to \\mathbb{Q}$ satisfying `InPLine L x`, we have $\\sum_{p \\in \\mathrm{Fin}\\ n \\times \\mathrm{Fin}\\ n} x(p) \\le (n : \\mathbb{Q})$.",
+      "lean_theorem": "RyserTransversals.pline_obj_le_n",
+      "lean_statement_sha256": "9d89a7331251b8de37afcdd890f0f7c39fd8123f4152a6340876c43ec066e005",
+      "nonvacuous_witness": "RyserTransversals.Sanity.pline_obj_le_n_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C57",
+      "informal_statement": "For every $n \\in \\mathbb{N}$ with $4 \\le n$ and every $L : \\mathrm{LatinSquare}\\ n$, (1) every $x \\in \\mathrm{InPLine}\\ L$ satisfies $\\sum_p x(p) \\le (n : \\mathbb{Q})$, (2) every $x \\in \\mathrm{InPClique}\\ L$ satisfies $\\sum_p x(p) \\le (n : \\mathbb{Q})$, (3) the constant vector `fun _ => (1 : ℚ) / n` satisfies `InPClique L`, and (4) $\\sum_{p \\in \\mathrm{Fin}\\ n \\times \\mathrm{Fin}\\ n} ((1 : \\mathbb{Q}) / n) = (n : \\mathbb{Q})$.",
+      "lean_theorem": "RyserTransversals.clique_lp_collapse",
+      "lean_statement_sha256": "7362bff033a373db7235c37c1edad869268a48bd89741ff2ec4d9167e559a58f",
+      "nonvacuous_witness": "RyserTransversals.Sanity.clique_lp_collapse_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C58",
+      "informal_statement": "For any finite type `E` (`[Fintype E]`), any predicate `P : (E → ℚ) → Prop`, any `a : E → ℤ` and `b : ℚ` with `∀ y, P y → ∑ e, (a e : ℚ) * y e ≤ b`, and any `x : E → ℚ` with `P x` and `IsIntegerPoint x`, we have `∑ e, (a e : ℚ) * x e ≤ (⌊b⌋ : ℚ)`.",
+      "lean_theorem": "RyserTransversals.cg1_cut_sound",
+      "lean_statement_sha256": "da671544a03446885cf3b2a5f95dbadc3b62bff9d8b58acd286c215e09ef6d32",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cg1_cut_sound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C59",
+      "informal_statement": "For any finite type `E` (`[Fintype E]`), any `P : (E → ℚ) → Prop`, and any `x : E → ℚ` with `P x` and `IsIntegerPoint x`, we have `InCG1 P x`.",
+      "lean_theorem": "RyserTransversals.intPoint_mem_inCG1",
+      "lean_statement_sha256": "75ea25df69f7b5225e4180f41f4daf07541e2763dcdf34911b9c209802b390f7",
+      "nonvacuous_witness": "RyserTransversals.Sanity.intPoint_mem_inCG1_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C60",
+      "informal_statement": "For any finite types `E, ι` (`[Fintype E]`, `[Fintype ι]`), any predicate on coordinatewise nonnegative rational vectors `P : (E → ℚ) → Prop` (`∀ y, P y → ∀ e, 0 ≤ y e`), any constraints `A : ι → E → ℚ`, `b : ι → ℚ` valid on `P` (`∀ y, P y → ∀ i, ∑ e, A i e * y e ≤ b i`), any non-negative multipliers `u : ι → ℚ` (`∀ i, 0 ≤ u i`), any `a : E → ℤ` with `∀ e, (a e : ℚ) ≤ ∑ i, u i * A i e`, and any `x : E → ℚ` with `InCG1 P x`, we have `∑ e, (a e : ℚ) * x e ≤ (⌊∑ i, u i * b i⌋ : ℚ)`.",
+      "lean_theorem": "RyserTransversals.valid_of_nonneg_multipliers",
+      "lean_statement_sha256": "f1fa3d88f71a85b4bd9ed30e06a782633e55453b46312042904a8b78a99896d3",
+      "nonvacuous_witness": "RyserTransversals.Sanity.valid_of_nonneg_multipliers_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C61",
+      "informal_statement": "For every cell subset `S : Finset (Fin 4 × Fin 4)` with `5 ≤ S.card`, there exists `T ⊆ S` such that `IsPartialTransversal (cyclicSquare 4) T` and `T.card = 2`.",
+      "lean_theorem": "RyserTransversals.z4_no_le8_01_cut",
+      "lean_statement_sha256": "470bcb50e7492256b3b922b3b88e23fc733ebcd1eddd9134cf58d02b6d47581e",
+      "nonvacuous_witness": "RyserTransversals.Sanity.z4_no_le8_01_cut_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C62",
+      "informal_statement": "Closed (zero-binder) fixed-board proposition on `z4S9` over `cyclicSquare 4`: `z4S9.card = 9`, and every `T ⊆ z4S9` satisfying `IsPartialTransversal (cyclicSquare 4) T` satisfies `T.card ≤ 2`.",
+      "lean_theorem": "RyserTransversals.z4S9_card_and_nu_le_two",
+      "lean_statement_sha256": "9a4bf02668b4b41ecebc7e7d404b9f1375e8a48846ef504cf97f4ad147a0c384",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C63",
+      "informal_statement": "For every `x : Fin 4 × Fin 4 → ℚ` satisfying `InCG1 (InPClique (cyclicSquare 4)) x`, we have $\\sum_{p \\in \\mathrm{Fin}\\ 4 \\times \\mathrm{Fin}\\ 4} x(p) \\le (32 : \\mathbb{Q}) / 9$.",
+      "lean_theorem": "RyserTransversals.cg1_pclique_z4_le_32_9",
+      "lean_statement_sha256": "b9705e869dea2fa6c8a0781f09bdfc85227ecbfdc9ba8b018f8ab6a9c576a612",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cg1_pclique_z4_le_32_9_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C64",
+      "informal_statement": "`InPLine (cyclicSquare 4) z4HalfWitness`, $\\sum_{p \\in \\mathrm{z4S9}} \\mathrm{z4HalfWitness}\\ p = 3$, and there does not exist $b \\in \\mathbb{Q}$ such that $(\\forall y,\\ \\mathrm{InPLine}\\ (\\mathrm{cyclicSquare}\\ 4)\\ y \\to \\sum_{p \\in \\mathrm{z4S9}} y(p) \\le b)$ and $\\lfloor b \\rfloor \\le 2$ (ruling out a direct single-step rounding of the `z4S9` indicator vector over $P_{\\mathrm{line}}(\\mathbb{Z}_4)$).",
+      "lean_theorem": "RyserTransversals.s9_not_cg1_over_pline_z4",
+      "lean_statement_sha256": "15fd2bc95a068367d5b83687e07377d40e3f6fabe6208924837f33dea0379679",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C65",
+      "informal_statement": "For every `x : Fin 4 × Fin 4 → ℚ` satisfying `InCG2 (InPLine (cyclicSquare 4)) x`, we have $\\sum_{p \\in \\mathrm{z4S9}} x(p) \\le 2$ (rank-2 closure upper bound).",
+      "lean_theorem": "RyserTransversals.s9_in_cg2_over_pline_z4",
+      "lean_statement_sha256": "0c833466d209ba99ff88a7df369c42aceeebb5dab10e9dcaee5d6547234bd793",
+      "nonvacuous_witness": "RyserTransversals.Sanity.s9_in_cg2_over_pline_z4_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C66",
+      "informal_statement": "`InCG1 (InPLine (cyclicSquare 4)) z4S9CG1Witness`, $\\sum_{p \\in \\mathrm{z4S9}} \\mathrm{z4S9CG1Witness}\\ p = (27 : \\mathbb{Q}) / 13$, and $(2 : \\mathbb{Q}) < \\sum_{p \\in \\mathrm{z4S9}} \\mathrm{z4S9CG1Witness}\\ p$ (proving $\\sum_{S_9} x \\le 2$ fails on the full rank-1 Chvátal–Gomory closure $\\mathrm{CG}_1(P_{\\mathrm{line}}(\\mathbb{Z}_4))$).",
+      "lean_theorem": "RyserTransversals.s9_cg1_witness_separates",
+      "lean_statement_sha256": "f61a7422d36b823c73083831aaafb0e253a0a030b4b3c09592172ca09ec47a34",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C67",
+      "informal_statement": "Simultaneously (1) there exists `x : Fin 4 × Fin 4 → ℚ` with `InCG1 (InPLine (cyclicSquare 4)) x` and $(2 : \\mathbb{Q}) < \\sum_{p \\in \\mathrm{z4S9}} x(p)$, and (2) every `x : Fin 4 × Fin 4 → ℚ` with `InCG2 (InPLine (cyclicSquare 4)) x` satisfies $\\sum_{p \\in \\mathrm{z4S9}} x(p) \\le 2$ (true exact Chvátal rank 2 over $P_{\\mathrm{line}}(\\mathbb{Z}_4)$).",
+      "lean_theorem": "RyserTransversals.s9_exact_cg_rank_two_over_pline_z4",
+      "lean_statement_sha256": "e91e30fd147acc436876c4eb0fede46384e7869998ccc8d6fa8cee0f3f2ba1d7",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C68",
+      "informal_statement": "For every `x : Fin 4 × Fin 4 → ℚ` satisfying `InCG1 (InPLine (cyclicSquare 4)) x`, we have $\\sum_{p \\in \\mathrm{Fin}\\ 4 \\times \\mathrm{Fin}\\ 4} x(p) \\le (24 : \\mathbb{Q}) / 7$.",
+      "lean_theorem": "RyserTransversals.cg1_pline_z4_le_24_7",
+      "lean_statement_sha256": "9576eecc63b8cfc626680fa8b3acfd9162c6235ea50ffe9d29f7b07279d57f65",
+      "nonvacuous_witness": "RyserTransversals.Sanity.cg1_pline_z4_le_24_7_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "C69",
+      "informal_statement": "Over $\\mathbb{Q}$, $(24/7 < 32/9 \\land 32/9 < 4)$, $\\sum_{p \\in \\mathrm{Fin}\\ 4 \\times \\mathrm{Fin}\\ 4} (3/14) = 24/7$, and $\\sum_{p \\in \\mathrm{Fin}\\ 4 \\times \\mathrm{Fin}\\ 4} (\\mathrm{z4LineCG1Weight}\\ p : \\mathbb{Q}) \\cdot (3/14) = 3$.",
+      "lean_theorem": "RyserTransversals.z4_cg1_hierarchy_strict_and_tight",
+      "lean_statement_sha256": "1c14084a460ce01a74f07f2ba05aa0f32fdd2685c7cc76ea36bf0d41b3882827",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "supporting"
+    },
+    {
+      "claim_id": "C70",
+      "informal_statement": "Closed (zero-binder) pure-kernel certification of Wanless's order-9 extremal few-transversal Latin square `LS9fewtrans`: `transversalCount ls9FewTrans = 68`.",
+      "lean_theorem": "RyserTransversals.ls9FewTrans_transversalCount_eq_68",
+      "lean_statement_sha256": "629652611f34a6617705bf2849981bcc60f576734f1d040151ad563a7063c37c",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main"
+    },
+    {
+      "claim_id": "E1",
+      "informal_statement": "Exhaustive orbit–stabilizer classification of all `1, 1, 1, 2, 2, 12, 147` main classes and `1, 1, 1, 2, 2, 22, 564` isotopy classes for $1 \\le n \\le 7$, reproducing all `16,942,080` reduced order-7 Latin squares and the exact orbit sum `61,479,419,904,000` labeled order-7 squares (with `90` odd vs. `57` even $T$ and `93 / 147` bachelor classes at $n = 7$, and `6 / 12` transversal-free classes at $n = 6$), is verified in audited zero-float integer/rational Python (`m1_verify.py`, `m1_receipt.json` SHA-256 `8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`); no pure-kernel order-7 full-space generator/canonizer or decomposed certificate for the `16,942,080` reduced squares is implemented in this Lean package, while representative finite witnesses (`C50`–`C52`) and isotopy / $S_3$ parastrophy invariance (`C47`–`C49`) are proved unconditionally in Lean 4.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": false,
+      "role": "supporting",
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Exhaustive generation and canonization of all 16,942,080 reduced order-7 Latin squares into 147 main classes and 564 isotopy classes, with automorphism stabilizers and the labeled orbit sum 61,479,419,904,000 = 7! * 6! * 16,942,080, is a finite enumeration of a size that no pure-kernel generator, canonizer or decomposed certificate in this package attempts. Lean proves the representative witnesses (C50 to C52), isotopy and parastrophy invariance (C47 to C49) and, separately, the much smaller distance-9 trade census around Z_7: all 66 reduced distance-9 grids with pure-kernel pairwise distinctness (((enumReducedTrades 7 9).map (applyTrade 7)).Nodup, library theorem z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish). That census does not discharge E1."
+    },
+    {
+      "claim_id": "E2",
+      "informal_statement": "Exhaustive sweep over all `147` order-7 main-class representatives proving that only the `2` main classes represented by `n7TotalNullWit24` and `n7TotalNullWit16` achieve total sign-nullity $(S_{rc}, S_{rs}, S_{cs}) = (0, 0, 0)$ (plus `2` single-zero classes and `0` two-zero classes) is verified in `m1_verify.py` (`m1_receipt.json` SHA-256 `8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`) because completeness depends on E1's partition of all `16,942,080` reduced order-7 squares into `147` main classes plus signed-transversal evaluation over `7! = 5,040` permutations per class (`740,880` permutations total) and no complete `147`-class kernel enumeration or decomposed uniqueness certificate is implemented in this package; both witnesses (`C50`–`C51`) and the general Walsh–Hadamard $4 \\mid T(L)$ theorem (`C44`–`C46`) are proved unconditionally in Lean 4.",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": false,
+      "role": "supporting",
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Completeness of the uniqueness claim depends on the E1 partition of all 16,942,080 reduced order-7 squares into 147 main classes, plus signed-transversal evaluation over 7! = 5,040 permutations per representative (147 * 5,040 = 740,880 permutations). No 147-class kernel enumeration or decomposed uniqueness certificate exists in this package. Lean proves both total-null witnesses (C50, C51) and the general Walsh-Hadamard 4 | T(L) criterion (C44 to C46)."
+    },
+    {
+      "claim_id": "E3",
+      "informal_statement": "Exact bitmask Meet-in-the-Middle DP transversal counts for the order-11 witness `LS11fewtrans` ($n = 11$, $T = 778$; upper bound recorded by R. Bean on OEIS A091323, Sep 2026, alongside the McKay–McLeod–Wanless transversal-data archive; brute-force $11! = 39{,}916{,}800$ permutations, or a `5`/`6`-row split with up to `55,440` and `332,640` ordered partial column choices before symbol pruning) and R. Bean's Sep 2026 order-13 square ($T = 11{,}744$, OEIS A091323; brute-force $13! = 6{,}227{,}020{,}800$ permutations, or a `6`-row boundary with up to $\\binom{13}{6}^2 = 2{,}944{,}656$ column/symbol mask pairs) are verified in `m1_verify.py` (`m1_receipt.json` SHA-256 `8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`); this package's direct backtracking counter (`enumTransAux` / `countTransFn`, sharded at depth 2 for $n = 9$ in `C70`) has not been scaled or replaced with a verified MITM/decomposed kernel certificate at $n = 11$ or $n = 13$ (no kernel resource benchmark for a decomposed $n = 11$ or $n = 13$ certificate has been run here). Pure-kernel Lean 4 now unconditionally proves all three previously bundled smaller items: (1) the order-9 extremal witness `LS9fewtrans` ($T = 68$, McKay–McLeod–Wanless 2006; `transversalCount ls9FewTrans = 68`, `C70`, via depth-2 sharded backtracking under default kernel limits), (2) for every $k \\ge 1$, $T(\\mathbb{Z}_{2k}) = 0$, $\\nu(\\mathbb{Z}_{2k}) \\le 2k - 1$, and exact $\\nu(\\mathbb{Z}_8) = 7$ (`C03`, `C06`, `C07`), and (3) $T(L) = 19$ together with an internal changed zero-cofactor cell $S_{cs}^{(r,c)}(L) = 0$ for every distance-9 order-7 Latin square $L$ (`C42`, `C43`, backed by verified internal library theorem `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` certifying all `66` pairwise distinct reduced distance-9 trade grids (`((enumReducedTrades 7 9).map (applyTrade 7)).Nodup`) and $7 \\nmid S_{cs}^{(0,0)}$ on every entry directly in pure kernel).",
+      "lean_theorem": "",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "is_main": false,
+      "role": "supporting",
+      "outside_lean_class": "external_compute_scale",
+      "outside_lean_barrier": "Direct enumeration needs 11! = 39,916,800 permutations at n = 11 and 13! = 6,227,020,800 at n = 13. The package's kernel-evaluated backtracking counter (enumTransAux / countTransFn, split into 63 depth-2 shards for n = 9 in C70) has not been scaled or replaced by a verified meet-in-the-middle or decomposed kernel certificate at n = 11 or 13, and no kernel resource benchmark for one has been run. Attribution is stated correctly: T = 778 for LS11fewtrans is the upper bound recorded by R. Bean on OEIS A091323 alongside the McKay-McLeod-Wanless transversal-data archive, and T = 11,744 is R. Bean's order-13 square (OEIS A091323). The order-9 witness LS9fewtrans (T = 68, McKay-McLeod-Wanless 2006) is proved in Lean (C70) and is not part of E3."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.cg1_pclique_z4_le_32_9",
+      "justification": "(32 : Q) / 9 is a rational literal with nonzero denominator; division in Q is exact, so the bound is exactly 32/9."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.cg1_pline_z4_le_24_7",
+      "justification": "(24 : Q) / 7 is an exact rational literal with nonzero denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.clique_lp_collapse",
+      "justification": "(1 : Q) / n appears under the hypothesis 4 <= n, so the denominator is nonzero and the division is exact; the sum of 1/n over the n^2 cells is n. Lean's 1/0 = 0 convention would change the meaning without the guard, but the guard is in the Lean statement and in the informal claim ledger."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.groupMateOfEquiv",
+      "justification": "The flagged operator is group inversion (e r)^-1 in a Group, which is total and exact; no field division occurs."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.minZ2Defect",
+      "justification": "(n + 1) / 2 is floor division on Nat used only in the branch n % 4 = 1, where n + 1 is even, so the division is exact. Values recomputed for odd n up to 21 (C14)."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.s9_cg1_witness_separates",
+      "justification": "(27 : Q) / 13 is an exact rational literal; the S9 sum 27/13 was recomputed with Fractions."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.z4HalfWitness",
+      "justification": "(1 : Q) / 2 is exact in Q; the witness was recomputed in PLine with S9 sum 3."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.z4S9CG1Witness",
+      "justification": "(7 : Q) / 26 and (2 : Q) / 13 are exact; CG1 membership and the S9 sum 27/13 were recomputed with Fractions."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "RyserTransversals.z4_cg1_hierarchy_strict_and_tight",
+      "justification": "24/7, 32/9 and 3/14 are exact rational literals; all three relations were recomputed with Fractions."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "RyserTransversals.defectQuad_max_lower_bound",
+      "justification": "Int % is Int.emod (Euclidean, result in [0, m) for m > 0), so U % 2 = 1 means U is odd including negative U, and (U + V + W) % 4 = (3n - 2) % 4 is congruence mod 4 even for negative operands. The informal claim ledger uses the same mod notation."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "RyserTransversals.minZ2Defect",
+      "justification": "n % 4 = 1 on Nat is the usual residue test; every theorem using minZ2Defect assumes n odd."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.IsOrthogonalMate.transversalCount_ge_sub_hammingDist",
+      "justification": "n - d <= T(L') on Nat is equivalent to n <= T(L') + d because T >= 0. When d >= n the truncated form reads 0 <= T, true and weaker, never stronger. The informal statement gives the Nat reading and the additive form."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.best_wanless_4point_sums",
+      "justification": "Static match only. The subtractions are in Int: the signed sums are Int-valued and the quadrant counts are cast with (tPP L : Int). No Nat subtraction occurs, and the kernel scan agrees."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.best_wanless_walsh_hadamard",
+      "justification": "Static match only. Every term is in Int ((transversalCount L : Int) and Int-valued signed sums)."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.cyclicShiftPerm",
+      "justification": "Static match on invFun i := i - s. The subtraction is in Fin n, which is modular, not Nat; see the truncating_sub entry for this declaration."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.cyclicSquare_even_partialTransversal_card_le",
+      "justification": "2 * k - 1 on Nat under 1 <= k: since 2k >= 2, no truncation occurs."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.deltaTarget",
+      "justification": "Static match only. The subtraction is in the AddCommGroup A, where it is genuine group subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.odd_group_cayley_transversalCount_ge_sub_hamming",
+      "justification": "Same as the orthogonal-mate bound: the truncated lower bound is equivalent to the additive form and is weaker but true when the distance is at least n."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.transversalCount_ge_sub_hammingDist_of_disjoint",
+      "justification": "Same as the orthogonal-mate bound: equivalent to n <= T(L') + d, and weaker but true when d >= n."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.turnIntercalate_transversalCount_change",
+      "justification": "Static match only. Both sides are differences of explicit Int casts ((... : Int) - (... : Int)), so the identity is a genuine signed difference."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.vandermonde",
+      "justification": "Static match only. Each factor is (p.2.val : Int) - (p.1.val : Int), and p.1 < p.2 makes every factor positive in any case."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "RyserTransversals.vandermonde_mul_signedSumCS",
+      "justification": "Static match only. The differences of symbol values are taken in Int after casts."
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "RyserTransversals.LatinSquare.IsReduced",
+      "justification": "RyserTransversals.LatinSquare.IsReduced lives in the package namespace and is always used as L.IsReduced on a LatinSquare, which resolves to this definition (first row and first column are the identity), not to the ring-theoretic IsReduced (no nonzero nilpotents). The packet definition matches the informal claim ledger."
+    },
+    {
+      "kind": "truncating_sub",
+      "declaration": "RyserTransversals.cyclicShiftPerm",
+      "justification": "Subtraction in Fin n is modular (wrap-around), so i -> i - s is the exact inverse of i -> i + s, as the left_inv and right_inv fields require; for n = 0 the type is empty."
+    }
+  ]
+}

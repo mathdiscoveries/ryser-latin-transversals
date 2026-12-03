@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Pre-publication citation metadata for Lean package version 0.1.0 (matching lakefile.toml; date-released records this pre-publication snapshot prior to public release at the planned repository URL below)."
+type: software
+title: "Ryser's Odd-Order Latin Transversals: Mod-4 Z_2-Defect Dichotomy, Non-Abelian Group Mates, Order-7 Total-Sign-Nullity Wall, and Chvatal-Gomory LP Bound"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/ryser-latin-transversals"
+url: "https://mathdiscoveries.org/results/ryser-latin-transversals"

@@ -1,0 +1,1414 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "RyserTransversals.Conflicts",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Fin n × Fin n → Fin n × Fin n → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (p q : Fin n × Fin n) =>\n  p.1 = q.1 ∨ p.2 = q.2 ∨ L.entry p.1 p.2 = L.entry q.1 q.2"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "u",
+              "type": "ZMod 7"
+            },
+            {
+              "binder": "explicit",
+              "name": "v",
+              "type": "ZMod 3"
+            }
+          ],
+          "name": "RyserTransversals.F21.mk",
+          "type": "ZMod 7 → ZMod 3 → RyserTransversals.F21"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "u",
+          "projection": "RyserTransversals.F21.u",
+          "type": "ZMod 7"
+        },
+        {
+          "binder": "explicit",
+          "name": "v",
+          "projection": "RyserTransversals.F21.v",
+          "type": "ZMod 3"
+        }
+      ],
+      "kind": "structure",
+      "name": "RyserTransversals.F21",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.HasTransversal",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) => ∃ (σ : Equiv.Perm (Fin n)), RyserTransversals.IsTransversal L σ"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.InCG1",
+      "type": "{E : Type u_1} → [Fintype E] → ((E → ℚ) → Prop) → (E → ℚ) → Prop",
+      "value": "fun {E : Type u_1} [Fintype E] (P : (E → ℚ) → Prop) (x : E → ℚ) =>\n  P x ∧ ∀ (a : E → ℤ) (b : ℚ), (∀ (y : E → ℚ), P y → ∑ e : E, ↑(a e) * y e ≤ b) → ∑ e : E, ↑(a e) * x e ≤ ↑⌊b⌋",
+      "value_typed": "fun {E : Type u_1} [Fintype E] (P : (E → ℚ) → Prop) (x : E → ℚ) =>\n  P x ∧\n    ∀ (a : E → ℤ) (b : ℚ),\n      (∀ (y : E → ℚ), P y → ∑ e : E, (↑(a e) : ℚ) * y e ≤ b) → ∑ e : E, (↑(a e) : ℚ) * x e ≤ (↑⌊b⌋ : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.InCG2",
+      "type": "{E : Type u_1} → [Fintype E] → ((E → ℚ) → Prop) → (E → ℚ) → Prop",
+      "value": "fun {E : Type u_1} [Fintype E] (P : (E → ℚ) → Prop) (x : E → ℚ) => RyserTransversals.InCG1 (RyserTransversals.InCG1 P) x"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.InPClique",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → (Fin n × Fin n → ℚ) → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (x : Fin n × Fin n → ℚ) =>\n  (∀ (p : Fin n × Fin n), 0 ≤ x p) ∧\n    ∀ (Q : Finset (Fin n × Fin n)), RyserTransversals.IsConflictClique L Q → ∑ p ∈ Q, x p ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.InPLine",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → (Fin n × Fin n → ℚ) → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (x : Fin n × Fin n → ℚ) =>\n  (∀ (p : Fin n × Fin n), 0 ≤ x p) ∧\n    (∀ (r : Fin n), ∑ c : Fin n, x (r, c) ≤ 1) ∧\n      (∀ (c : Fin n), ∑ r : Fin n, x (r, c) ≤ 1) ∧ ∀ (s : Fin n), ∑ p : Fin n × Fin n with L.entry p.1 p.2 = s, x p ≤ 1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "r1",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "r2",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "c1",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "c2",
+              "type": "Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "hr",
+              "type": "r1 ≠ r2"
+            },
+            {
+              "binder": "explicit",
+              "name": "hc",
+              "type": "c1 ≠ c2"
+            },
+            {
+              "binder": "explicit",
+              "name": "hdiag",
+              "type": "L.entry r1 c1 = L.entry r2 c2"
+            },
+            {
+              "binder": "explicit",
+              "name": "hanti",
+              "type": "L.entry r1 c2 = L.entry r2 c1"
+            }
+          ],
+          "name": "RyserTransversals.Intercalate.mk",
+          "type": "{n : ℕ} →\n  {L : RyserTransversals.LatinSquare n} →\n    (r1 r2 c1 c2 : Fin n) →\n      r1 ≠ r2 →\n        c1 ≠ c2 → L.entry r1 c1 = L.entry r2 c2 → L.entry r1 c2 = L.entry r2 c1 → RyserTransversals.Intercalate L"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "r1",
+          "projection": "RyserTransversals.Intercalate.r1",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "r2",
+          "projection": "RyserTransversals.Intercalate.r2",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "c1",
+          "projection": "RyserTransversals.Intercalate.c1",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "c2",
+          "projection": "RyserTransversals.Intercalate.c2",
+          "type": "Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "hr",
+          "projection": "RyserTransversals.Intercalate.hr",
+          "type": "r1 ≠ r2"
+        },
+        {
+          "binder": "explicit",
+          "name": "hc",
+          "projection": "RyserTransversals.Intercalate.hc",
+          "type": "c1 ≠ c2"
+        },
+        {
+          "binder": "explicit",
+          "name": "hdiag",
+          "projection": "RyserTransversals.Intercalate.hdiag",
+          "type": "L.entry r1 c1 = L.entry r2 c2"
+        },
+        {
+          "binder": "explicit",
+          "name": "hanti",
+          "projection": "RyserTransversals.Intercalate.hanti",
+          "type": "L.entry r1 c2 = L.entry r2 c1"
+        }
+      ],
+      "kind": "structure",
+      "name": "RyserTransversals.Intercalate",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.Intercalate.switched.eq_1",
+          "statement": "∀ {n : ℕ} {L : RyserTransversals.LatinSquare n} (I : RyserTransversals.Intercalate L), I.switched = { r1 := I.r1, r2 := I.r2, c1 := I.c1, c2 := I.c2, hr := ⋯, hc := ⋯, hdiag := ⋯, hanti := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.Intercalate.switched",
+      "type": "{n : ℕ} →\n  {L : RyserTransversals.LatinSquare n} →\n    (I : RyserTransversals.Intercalate L) → RyserTransversals.Intercalate (RyserTransversals.turnIntercalate L I)",
+      "value": "fun {n : ℕ} {L : RyserTransversals.LatinSquare n} (I : RyserTransversals.Intercalate L) =>\n  { r1 := I.r1, r2 := I.r2, c1 := I.c1, c2 := I.c2, hr := ⋯, hc := ⋯, hdiag := ⋯, hanti := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsBachelorCell",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Fin n → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n) =>\n  ∀ (σ : Equiv.Perm (Fin n)), RyserTransversals.IsTransversal L σ → σ r ≠ c",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n) =>\n  ∀ (σ : Equiv.Perm (Fin n)), RyserTransversals.IsTransversal L σ → (σ : Fin n → Fin n) r ≠ c"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsConflictClique",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Finset (Fin n × Fin n) → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (Q : Finset (Fin n × Fin n)) =>\n  ∀ p ∈ Q, ∀ q ∈ Q, RyserTransversals.Conflicts L p q"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.IsIntegerPoint",
+      "type": "{E : Type u_1} → (E → ℚ) → Prop",
+      "value": "fun {E : Type u_1} (x : E → ℚ) => ∀ (e : E), ∃ (k : ℤ), x e = ↑k",
+      "value_typed": "fun {E : Type u_1} (x : E → ℚ) => ∀ (e : E), ∃ (k : ℤ), x e = (↑k : ℚ)"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsLineSubset",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Finset (Fin n × Fin n) → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (Q : Finset (Fin n × Fin n)) =>\n  (∃ (r : Fin n), ∀ p ∈ Q, p.1 = r) ∨ (∃ (c : Fin n), ∀ p ∈ Q, p.2 = c) ∨ ∃ (s : Fin n), ∀ p ∈ Q, L.entry p.1 p.2 = s"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsOrthogonalMate",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n → Prop",
+      "value": "fun {n : ℕ} (L M : RyserTransversals.LatinSquare n) =>\n  Function.Bijective fun (p : Fin n × Fin n) => (L.entry p.1 p.2, M.entry p.1 p.2)"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsPartialTransversal",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Finset (Fin n × Fin n) → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (S : Finset (Fin n × Fin n)) =>\n  ∀ p ∈ S, ∀ q ∈ S, p ≠ q → p.1 ≠ q.1 ∧ p.2 ≠ q.2 ∧ L.entry p.1 p.2 ≠ L.entry q.1 q.2"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsTransversal",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Equiv.Perm (Fin n) → Prop",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (σ : Equiv.Perm (Fin n)) =>\n  Function.Bijective fun (r : Fin n) => L.entry r (σ r)",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (σ : Equiv.Perm (Fin n)) =>\n  Function.Bijective fun (r : Fin n) => L.entry r ((σ : Fin n → Fin n) r)"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsTransversal.symPerm",
+      "type": "{n : ℕ} →\n  {L : RyserTransversals.LatinSquare n} →\n    {σ : Equiv.Perm (Fin n)} → RyserTransversals.IsTransversal L σ → Equiv.Perm (Fin n)",
+      "value": "fun {n : ℕ} {L : RyserTransversals.LatinSquare n} {σ : Equiv.Perm (Fin n)} (h : RyserTransversals.IsTransversal L σ) =>\n  Equiv.ofBijective (fun (r : Fin n) => L.entry r (σ r)) h",
+      "value_typed": "fun {n : ℕ} {L : RyserTransversals.LatinSquare n} {σ : Equiv.Perm (Fin n)} (h : RyserTransversals.IsTransversal L σ) =>\n  Equiv.ofBijective (fun (r : Fin n) => L.entry r ((σ : Fin n → Fin n) r)) h"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.IsZeroDefectDelta",
+      "type": "{n : ℕ} →\n  {A : Type u_1} → [AddCommGroup A] → RyserTransversals.LatinSquare n → (Fin n → A) → (Fin n → A) → (Fin n → A) → Prop",
+      "value": "fun {n : ℕ} {A : Type u_1} [AddCommGroup A] (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → A) =>\n  ∀ (r c : Fin n), γ (L.entry r c) = α r + β c"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.L5_d8.eq_1",
+          "statement": "RyserTransversals.L5_d8 =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 5) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 0, 4 => 4\n      | 1, 0 => 1\n      | 1, 1 => 0\n      | 1, 2 => 3\n      | 1, 3 => 4\n      | 1, 4 => 2\n      | 2, 0 => 2\n      | 2, 1 => 3\n      | 2, 2 => 4\n      | 2, 3 => 0\n      | 2, 4 => 1\n      | 3, 0 => 3\n      | 3, 1 => 4\n      | 3, 2 => 1\n      | 3, 3 => 2\n      | 3, 4 => 0\n      | x, 0 => 4\n      | x, 1 => 2\n      | x, 2 => 0\n      | x, 3 => 1\n      | x, x_1 => 3)\n    RyserTransversals.L5_d8._proof_1 RyserTransversals.L5_d8._proof_2"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.L5_d8",
+      "type": "RyserTransversals.LatinSquare 5",
+      "value": "let tbl := fun (r c : Fin 5) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 4\n  | 1, 4 => 2\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 4\n  | 2, 3 => 0\n  | 2, 4 => 1\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 1\n  | 3, 3 => 2\n  | 3, 4 => 0\n  | x, 0 => 4\n  | x, 1 => 2\n  | x, 2 => 0\n  | x, 3 => 1\n  | x, x_1 => 3;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.L5_d8._proof_1 RyserTransversals.L5_d8._proof_2",
+      "value_typed": "let tbl := fun (r c : Fin 5) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 4\n  | 1, 4 => 2\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 4\n  | 2, 3 => 0\n  | 2, 4 => 1\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 1\n  | 3, 3 => 2\n  | 3, 4 => 0\n  | x, 0 => 4\n  | x, 1 => 2\n  | x, 2 => 0\n  | x, 3 => 1\n  | x, x_1 => 3;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.L5_d8._proof_1 RyserTransversals.L5_d8._proof_2"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.L7_d10_red.eq_1",
+          "statement": "RyserTransversals.L7_d10_red =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 7) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 0, 4 => 4\n      | 0, 5 => 5\n      | 0, 6 => 6\n      | 1, 0 => 1\n      | 1, 1 => 0\n      | 1, 2 => 3\n      | 1, 3 => 2\n      | 1, 4 => 5\n      | 1, 5 => 6\n      | 1, 6 => 4\n      | 2, 0 => 2\n      | 2, 1 => 3\n      | 2, 2 => 0\n      | 2, 3 => 5\n      | 2, 4 => 6\n      | 2, 5 => 4\n      | 2, 6 => 1\n      | 3, 0 => 3\n      | 3, 1 => 4\n      | 3, 2 => 5\n      | 3, 3 => 6\n      | 3, 4 => 0\n      | 3, 5 => 1\n      | 3, 6 => 2\n      | 4, 0 => 4\n      | 4, 1 => 5\n      | 4, 2 => 6\n      | 4, 3 => 0\n      | 4, 4 => 1\n      | 4, 5 => 2\n      | 4, 6 => 3\n      | 5, 0 => 5\n      | 5, 1 => 6\n      | 5, 2 => 4\n      | 5, 3 => 1\n      | 5, 4 => 2\n      | 5, 5 => 3\n      | 5, 6 => 0\n      | x, 0 => 6\n      | x, 1 => 2\n      | x, 2 => 1\n      | x, 3 => 4\n      | x, 4 => 3\n      | x, 5 => 0\n      | x, x_1 => 5)\n    RyserTransversals.L7_d10_red._proof_3 RyserTransversals.L7_d10_red._proof_4"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.L7_d10_red",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "let tbl := fun (r c : Fin 7) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 4\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 0\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 4\n  | 2, 6 => 1\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 5\n  | 3, 3 => 6\n  | 3, 4 => 0\n  | 3, 5 => 1\n  | 3, 6 => 2\n  | 4, 0 => 4\n  | 4, 1 => 5\n  | 4, 2 => 6\n  | 4, 3 => 0\n  | 4, 4 => 1\n  | 4, 5 => 2\n  | 4, 6 => 3\n  | 5, 0 => 5\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 2\n  | 5, 5 => 3\n  | 5, 6 => 0\n  | x, 0 => 6\n  | x, 1 => 2\n  | x, 2 => 1\n  | x, 3 => 4\n  | x, 4 => 3\n  | x, 5 => 0\n  | x, x_1 => 5;\nlet rinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 6\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 2\n  | 2, 1 => 6\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 5\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 5\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 6\n  | 5, 1 => 3\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 2\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 5\n  | x, 1 => 2\n  | x, 2 => 1\n  | x, 3 => 4\n  | x, 4 => 3\n  | x, 5 => 6\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 6\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 2\n  | 2, 1 => 6\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 5\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 5\n  | 3, 2 => 1\n  | 3, 3 => 0\n  | 3, 4 => 6\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 6\n  | 5, 1 => 3\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 2\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 5\n  | x, 1 => 2\n  | x, 2 => 3\n  | x, 3 => 4\n  | x, 4 => 1\n  | x, 5 => 6\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.L7_d10_red._proof_1;\nhave hcol := RyserTransversals.L7_d10_red._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.L7_d10_red._proof_3\n  RyserTransversals.L7_d10_red._proof_4",
+      "value_typed": "let tbl := fun (r c : Fin 7) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 4\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 0\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 4\n  | 2, 6 => 1\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 5\n  | 3, 3 => 6\n  | 3, 4 => 0\n  | 3, 5 => 1\n  | 3, 6 => 2\n  | 4, 0 => 4\n  | 4, 1 => 5\n  | 4, 2 => 6\n  | 4, 3 => 0\n  | 4, 4 => 1\n  | 4, 5 => 2\n  | 4, 6 => 3\n  | 5, 0 => 5\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 2\n  | 5, 5 => 3\n  | 5, 6 => 0\n  | x, 0 => 6\n  | x, 1 => 2\n  | x, 2 => 1\n  | x, 3 => 4\n  | x, 4 => 3\n  | x, 5 => 0\n  | x, x_1 => 5;\nlet rinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 6\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 2\n  | 2, 1 => 6\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 5\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 5\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 6\n  | 5, 1 => 3\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 2\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 5\n  | x, 1 => 2\n  | x, 2 => 1\n  | x, 3 => 4\n  | x, 4 => 3\n  | x, 5 => 6\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 6\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 2\n  | 2, 1 => 6\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 5\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 5\n  | 3, 2 => 1\n  | 3, 3 => 0\n  | 3, 4 => 6\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 6\n  | 5, 1 => 3\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 2\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 5\n  | x, 1 => 2\n  | x, 2 => 3\n  | x, 3 => 4\n  | x, 4 => 1\n  | x, 5 => 6\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.L7_d10_red._proof_1;\nhave hcol := RyserTransversals.L7_d10_red._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.L7_d10_red._proof_3\n  RyserTransversals.L7_d10_red._proof_4"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.L7_d9_red.eq_1",
+          "statement": "RyserTransversals.L7_d9_red =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 7) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 0, 4 => 4\n      | 0, 5 => 5\n      | 0, 6 => 6\n      | 1, 0 => 1\n      | 1, 1 => 0\n      | 1, 2 => 3\n      | 1, 3 => 2\n      | 1, 4 => 5\n      | 1, 5 => 6\n      | 1, 6 => 4\n      | 2, 0 => 2\n      | 2, 1 => 3\n      | 2, 2 => 4\n      | 2, 3 => 5\n      | 2, 4 => 6\n      | 2, 5 => 0\n      | 2, 6 => 1\n      | 3, 0 => 3\n      | 3, 1 => 4\n      | 3, 2 => 5\n      | 3, 3 => 6\n      | 3, 4 => 0\n      | 3, 5 => 1\n      | 3, 6 => 2\n      | 4, 0 => 4\n      | 4, 1 => 5\n      | 4, 2 => 6\n      | 4, 3 => 0\n      | 4, 4 => 1\n      | 4, 5 => 2\n      | 4, 6 => 3\n      | 5, 0 => 5\n      | 5, 1 => 6\n      | 5, 2 => 1\n      | 5, 3 => 4\n      | 5, 4 => 2\n      | 5, 5 => 3\n      | 5, 6 => 0\n      | x, 0 => 6\n      | x, 1 => 2\n      | x, 2 => 0\n      | x, 3 => 1\n      | x, 4 => 3\n      | x, 5 => 4\n      | x, x_1 => 5)\n    RyserTransversals.L7_d9_red._proof_3 RyserTransversals.L7_d9_red._proof_4"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.L7_d9_red",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "let tbl := fun (r c : Fin 7) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 4\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 4\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 0\n  | 2, 6 => 1\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 5\n  | 3, 3 => 6\n  | 3, 4 => 0\n  | 3, 5 => 1\n  | 3, 6 => 2\n  | 4, 0 => 4\n  | 4, 1 => 5\n  | 4, 2 => 6\n  | 4, 3 => 0\n  | 4, 4 => 1\n  | 4, 5 => 2\n  | 4, 6 => 3\n  | 5, 0 => 5\n  | 5, 1 => 6\n  | 5, 2 => 1\n  | 5, 3 => 4\n  | 5, 4 => 2\n  | 5, 5 => 3\n  | 5, 6 => 0\n  | x, 0 => 6\n  | x, 1 => 2\n  | x, 2 => 0\n  | x, 3 => 1\n  | x, 4 => 3\n  | x, 5 => 4\n  | x, x_1 => 5;\nlet rinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 6\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 5\n  | 2, 1 => 6\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 2\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 5\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 6\n  | 5, 1 => 2\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 3\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 2\n  | x, 1 => 3\n  | x, 2 => 1\n  | x, 3 => 4\n  | x, 4 => 5\n  | x, 5 => 6\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 6\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 6\n  | 2, 1 => 5\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 2\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 6\n  | 3, 2 => 1\n  | 3, 3 => 0\n  | 3, 4 => 5\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 2\n  | 5, 1 => 3\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 6\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 5\n  | x, 1 => 2\n  | x, 2 => 3\n  | x, 3 => 4\n  | x, 4 => 1\n  | x, 5 => 6\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.L7_d9_red._proof_1;\nhave hcol := RyserTransversals.L7_d9_red._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.L7_d9_red._proof_3 RyserTransversals.L7_d9_red._proof_4",
+      "value_typed": "let tbl := fun (r c : Fin 7) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 4\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 4\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 0\n  | 2, 6 => 1\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 5\n  | 3, 3 => 6\n  | 3, 4 => 0\n  | 3, 5 => 1\n  | 3, 6 => 2\n  | 4, 0 => 4\n  | 4, 1 => 5\n  | 4, 2 => 6\n  | 4, 3 => 0\n  | 4, 4 => 1\n  | 4, 5 => 2\n  | 4, 6 => 3\n  | 5, 0 => 5\n  | 5, 1 => 6\n  | 5, 2 => 1\n  | 5, 3 => 4\n  | 5, 4 => 2\n  | 5, 5 => 3\n  | 5, 6 => 0\n  | x, 0 => 6\n  | x, 1 => 2\n  | x, 2 => 0\n  | x, 3 => 1\n  | x, 4 => 3\n  | x, 5 => 4\n  | x, x_1 => 5;\nlet rinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 1, 4 => 6\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 5\n  | 2, 1 => 6\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 2\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 5\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 6\n  | 5, 1 => 2\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 3\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 2\n  | x, 1 => 3\n  | x, 2 => 1\n  | x, 3 => 4\n  | x, 4 => 5\n  | x, 5 => 6\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 6\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 6\n  | 2, 1 => 5\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 2\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 4\n  | 3, 1 => 6\n  | 3, 2 => 1\n  | 3, 3 => 0\n  | 3, 4 => 5\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 3\n  | 4, 1 => 4\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 2\n  | 5, 1 => 3\n  | 5, 2 => 4\n  | 5, 3 => 5\n  | 5, 4 => 6\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 5\n  | x, 1 => 2\n  | x, 2 => 3\n  | x, 3 => 4\n  | x, 4 => 1\n  | x, 5 => 6\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.L7_d9_red._proof_1;\nhave hcol := RyserTransversals.L7_d9_red._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.L7_d9_red._proof_3 RyserTransversals.L7_d9_red._proof_4"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.L7_d9_unred",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "RyserTransversals.translateCyclic RyserTransversals.L7_d9_red 1 1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "entry",
+              "type": "Fin n → Fin n → Fin n"
+            },
+            {
+              "binder": "explicit",
+              "name": "row_bijective",
+              "type": "∀ (r : Fin n), Function.Bijective (entry r)"
+            },
+            {
+              "binder": "explicit",
+              "name": "col_bijective",
+              "type": "∀ (c : Fin n), Function.Bijective fun (r : Fin n) => entry r c"
+            }
+          ],
+          "name": "RyserTransversals.LatinSquare.mk",
+          "type": "{n : ℕ} →\n  (entry : Fin n → Fin n → Fin n) →\n    (∀ (r : Fin n), Function.Bijective (entry r)) →\n      (∀ (c : Fin n), Function.Bijective fun (r : Fin n) => entry r c) → RyserTransversals.LatinSquare n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "entry",
+          "projection": "RyserTransversals.LatinSquare.entry",
+          "type": "Fin n → Fin n → Fin n"
+        },
+        {
+          "binder": "explicit",
+          "name": "row_bijective",
+          "projection": "RyserTransversals.LatinSquare.row_bijective",
+          "type": "∀ (r : Fin n), Function.Bijective (entry r)"
+        },
+        {
+          "binder": "explicit",
+          "name": "col_bijective",
+          "projection": "RyserTransversals.LatinSquare.col_bijective",
+          "type": "∀ (c : Fin n), Function.Bijective fun (r : Fin n) => entry r c"
+        }
+      ],
+      "kind": "structure",
+      "name": "RyserTransversals.LatinSquare",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.LatinSquare.IsReduced",
+      "type": "{n : ℕ} → [NeZero n] → RyserTransversals.LatinSquare n → Prop",
+      "value": "fun {n : ℕ} [NeZero n] (L : RyserTransversals.LatinSquare n) =>\n  (∀ (c : Fin n), L.entry 0 c = c) ∧ ∀ (r : Fin n), L.entry r 0 = r"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.LatinSquare.colEquiv",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Equiv.Perm (Fin n)",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (c : Fin n) => Equiv.ofBijective (fun (r : Fin n) => L.entry r c) ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.LatinSquare.hammingDist",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L₁ L₂ : RyserTransversals.LatinSquare n) => {p : Fin n × Fin n | L₁.entry p.1 p.2 ≠ L₂.entry p.1 p.2}.card"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.LatinSquare.ofInjective.eq_1",
+          "statement": "∀ {n : ℕ} (entry : Fin n → Fin n → Fin n) (hrow : ∀ (r : Fin n), Function.Injective (entry r)) (hcol : ∀ (c : Fin n), Function.Injective fun (r : Fin n) => entry r c), RyserTransversals.LatinSquare.ofInjective entry hrow hcol = { entry := entry, row_bijective := ⋯, col_bijective := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.LatinSquare.ofInjective",
+      "type": "{n : ℕ} →\n  (entry : Fin n → Fin n → Fin n) →\n    (∀ (r : Fin n), Function.Injective (entry r)) →\n      (∀ (c : Fin n), Function.Injective fun (r : Fin n) => entry r c) → RyserTransversals.LatinSquare n",
+      "value": "fun {n : ℕ} (entry : Fin n → Fin n → Fin n) (hrow : ∀ (r : Fin n), Function.Injective (entry r))\n    (hcol : ∀ (c : Fin n), Function.Injective fun (r : Fin n) => entry r c) =>\n  { entry := entry, row_bijective := ⋯, col_bijective := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.LatinSquare.rowSymConj.eq_1",
+          "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), L.rowSymConj = RyserTransversals.LatinSquare.ofInjective (fun (s c : Fin n) => (Equiv.symm (L.colEquiv c) : Fin n → Fin n) s) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.LatinSquare.rowSymConj",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  RyserTransversals.LatinSquare.ofInjective (fun (s c : Fin n) => (Equiv.symm (L.colEquiv c)) s) ⋯ ⋯",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  RyserTransversals.LatinSquare.ofInjective (fun (s c : Fin n) => (Equiv.symm (L.colEquiv c) : Fin n → Fin n) s) ⋯ ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.LatinSquare.transpose.eq_1",
+          "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), L.transpose = RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => L.entry c r) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.LatinSquare.transpose",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → RyserTransversals.LatinSquare n",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => L.entry c r) ⋯ ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.applyIsotopy.eq_1",
+          "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (πr πc πs : Equiv.Perm (Fin n)), RyserTransversals.applyIsotopy L πr πc πs = RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => (πs : Fin n → Fin n) (L.entry ((πr : Fin n → Fin n) r) ((πc : Fin n → Fin n) c))) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.applyIsotopy",
+      "type": "{n : ℕ} →\n  RyserTransversals.LatinSquare n →\n    Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → Equiv.Perm (Fin n) → RyserTransversals.LatinSquare n",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (πr πc πs : Equiv.Perm (Fin n)) =>\n  RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => πs (L.entry (πr r) (πc c))) ⋯ ⋯",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (πr πc πs : Equiv.Perm (Fin n)) =>\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin n) => (πs : Fin n → Fin n) (L.entry ((πr : Fin n → Fin n) r) ((πc : Fin n → Fin n) c))) ⋯ ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.bachelorCellCount",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {p : Fin n × Fin n | RyserTransversals.IsBachelorCell L p.1 p.2}.card"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.cayleySquare",
+      "type": "(G : Type u_1) → [Group G] → [inst : Fintype G] → RyserTransversals.LatinSquare (Fintype.card G)",
+      "value": "fun (G : Type u_1) [Group G] [Fintype G] => RyserTransversals.cayleySquareOfEquiv (Fintype.equivFin G).symm"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.cayleySquareOfEquiv.eq_1",
+          "statement": "∀ {G : Type u_1} [inst : Group G] {n : ℕ} (e : Fin n ≃ G), RyserTransversals.cayleySquareOfEquiv e = RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => (e.symm : G → Fin n) ((e : Fin n → G) r * (e : Fin n → G) c)) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.cayleySquareOfEquiv",
+      "type": "{G : Type u_1} → [Group G] → {n : ℕ} → Fin n ≃ G → RyserTransversals.LatinSquare n",
+      "value": "fun {G : Type u_1} [Group G] {n : ℕ} (e : Fin n ≃ G) =>\n  RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => e.symm (e r * e c)) ⋯ ⋯",
+      "value_typed": "fun {G : Type u_1} [Group G] {n : ℕ} (e : Fin n ≃ G) =>\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin n) => (e.symm : G → Fin n) ((e : Fin n → G) r * (e : Fin n → G) c)) ⋯ ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.cofactorCS",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Fin n → ℤ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r₀ c₀ : Fin n) =>\n  ∑ σ ∈ RyserTransversals.transversalFinset L with σ r₀ = c₀, ↑(Equiv.Perm.sign σ) * RyserTransversals.symSign L σ",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r₀ c₀ : Fin n) =>\n  ∑ σ ∈ RyserTransversals.transversalFinset L with (σ : Fin n → Fin n) r₀ = c₀,\n    (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ) * RyserTransversals.symSign L σ"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.cyclicShiftPerm.eq_1",
+          "statement": "∀ (n : ℕ) (s : Fin n), RyserTransversals.cyclicShiftPerm n s = { toFun := fun (i : Fin n) => i + s, invFun := fun (i : Fin n) => i - s, left_inv := ⋯, right_inv := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.cyclicShiftPerm",
+      "type": "(n : ℕ) → Fin n → Equiv.Perm (Fin n)",
+      "value": "fun (n : ℕ) (s : Fin n) =>\n  { toFun := fun (i : Fin n) => i + s, invFun := fun (i : Fin n) => i - s, left_inv := ⋯, right_inv := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.cyclicSquare.eq_1",
+          "statement": "∀ (n : ℕ), RyserTransversals.cyclicSquare n = RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => r + c) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.cyclicSquare",
+      "type": "(n : ℕ) → RyserTransversals.LatinSquare n",
+      "value": "fun (n : ℕ) => RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => r + c) ⋯ ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.decidableIsBachelorCell.eq_1",
+          "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n), RyserTransversals.decidableIsBachelorCell L r c = { decide := decide (∀ a ∈ Finset.univ, (fun (σ : Equiv.Perm (Fin n)) => RyserTransversals.IsTransversal L σ → (σ : Fin n → Fin n) r ≠ c) a), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "RyserTransversals.decidableIsBachelorCell",
+      "type": "{n : ℕ} → (L : RyserTransversals.LatinSquare n) → (r c : Fin n) → Decidable (RyserTransversals.IsBachelorCell L r c)",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n) =>\n  {\n    decide :=\n      decide (∀ a ∈ Finset.univ, (fun (σ : Equiv.Perm (Fin n)) => RyserTransversals.IsTransversal L σ → σ r ≠ c) a),\n    reflects_decide := ⋯ }",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r c : Fin n) =>\n  {\n    decide :=\n      decide\n        (∀ a ∈ Finset.univ,\n          (fun (σ : Equiv.Perm (Fin n)) => RyserTransversals.IsTransversal L σ → (σ : Fin n → Fin n) r ≠ c) a),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.decidableIsTransversal.eq_1",
+          "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (σ : Equiv.Perm (Fin n)), RyserTransversals.decidableIsTransversal L σ = decidable_of_iff (∀ (r₁ r₂ : Fin n), L.entry r₁ ((σ : Fin n → Fin n) r₁) = L.entry r₂ ((σ : Fin n → Fin n) r₂) → r₁ = r₂) ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "RyserTransversals.decidableIsTransversal",
+      "type": "{n : ℕ} →\n  (L : RyserTransversals.LatinSquare n) → (σ : Equiv.Perm (Fin n)) → Decidable (RyserTransversals.IsTransversal L σ)",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (σ : Equiv.Perm (Fin n)) =>\n  decidable_of_iff (∀ (r₁ r₂ : Fin n), L.entry r₁ (σ r₁) = L.entry r₂ (σ r₂) → r₁ = r₂) ⋯",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (σ : Equiv.Perm (Fin n)) =>\n  decidable_of_iff\n    (∀ (r₁ r₂ : Fin n), L.entry r₁ ((σ : Fin n → Fin n) r₁) = L.entry r₂ ((σ : Fin n → Fin n) r₂) → r₁ = r₂) ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.defectQuad",
+      "type": "ℤ → ℤ → ℤ → ℤ → ℤ",
+      "value": "fun (n x y z : ℤ) => n * (x + y + z) - (x * y + x * z + y * z)"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.deltaTarget",
+      "type": "{n : ℕ} → {A : Type u_1} → [AddCommGroup A] → (Fin n → A) → (Fin n → A) → (Fin n → A) → A",
+      "value": "fun {n : ℕ} {A : Type u_1} [AddCommGroup A] (α β γ : Fin n → A) =>\n  ∑ r : Fin n, α r + ∑ c : Fin n, β c - ∑ s : Fin n, γ s"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.f21Equiv.eq_1",
+          "statement": "RyserTransversals.f21Equiv = finProdFinEquiv.symm.trans { toFun := fun (p : Fin 7 × Fin 3) => { u := p.1, v := p.2 }, invFun := fun (x : RyserTransversals.F21) => (x.u, x.v), left_inv := RyserTransversals.f21Equiv._proof_1, right_inv := RyserTransversals.f21Equiv._proof_2 }"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.f21Equiv",
+      "type": "Fin 21 ≃ RyserTransversals.F21",
+      "value": "finProdFinEquiv.symm.trans\n  { toFun := fun (p : Fin 7 × Fin 3) => { u := p.1, v := p.2 }, invFun := fun (x : RyserTransversals.F21) => (x.u, x.v),\n    left_inv := RyserTransversals.f21Equiv._proof_1, right_inv := RyserTransversals.f21Equiv._proof_2 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.f21Scale.eq_1",
+          "statement": "∀ (v : ZMod 3), RyserTransversals.f21Scale v = if v = 0 then 1 else if v = 1 then 2 else 4"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.f21Scale",
+      "type": "ZMod 3 → ZMod 7",
+      "value": "fun (v : ZMod 3) => if v = 0 then 1 else if v = 1 then 2 else 4"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.groupMateOfEquiv.eq_1",
+          "statement": "∀ {G : Type u_1} [inst : Group G] {n : ℕ} (e : Fin n ≃ G), RyserTransversals.groupMateOfEquiv e = RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => (e.symm : G → Fin n) (((e : Fin n → G) r)⁻¹ * (e : Fin n → G) c)) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.groupMateOfEquiv",
+      "type": "{G : Type u_1} → [Group G] → {n : ℕ} → Fin n ≃ G → RyserTransversals.LatinSquare n",
+      "value": "fun {G : Type u_1} [Group G] {n : ℕ} (e : Fin n ≃ G) =>\n  RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => e.symm ((e r)⁻¹ * e c)) ⋯ ⋯",
+      "value_typed": "fun {G : Type u_1} [Group G] {n : ℕ} (e : Fin n ≃ G) =>\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin n) => (e.symm : G → Fin n) (((e : Fin n → G) r)⁻¹ * (e : Fin n → G) c)) ⋯ ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.hetero15Blocks",
+      "type": "Fin 3 → Fin 3 → RyserTransversals.LatinSquare 5",
+      "value": "fun (x x_1 : Fin 3) =>\n  match x, x_1 with\n  | ⟨0, isLt⟩, ⟨1, isLt_1⟩ => RyserTransversals.cyclicSquare 5\n  | ⟨1, isLt⟩, ⟨0, isLt_1⟩ => RyserTransversals.cyclicSquare 5\n  | ⟨2, isLt⟩, ⟨2, isLt_1⟩ => RyserTransversals.cyclicSquare 5\n  | x, x_2 => RyserTransversals.n5NonGroup"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.hetero15Witness",
+      "type": "RyserTransversals.LatinSquare 15",
+      "value": "RyserTransversals.heteroExt (RyserTransversals.cyclicSquare 3) RyserTransversals.hetero15Blocks"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.heteroExt.eq_1",
+          "statement": "∀ {m k : ℕ} (A : RyserTransversals.LatinSquare m) (B : Fin m → Fin m → RyserTransversals.LatinSquare k), RyserTransversals.heteroExt A B = RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin (m * k)) => (finProdFinEquiv : Fin m × Fin k → Fin (m * k)) (A.entry ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) r).1 ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) c).1, (B ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) r).1 ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) c).1).entry ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) r).2 ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) c).2)) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.heteroExt",
+      "type": "{m k : ℕ} →\n  RyserTransversals.LatinSquare m →\n    (Fin m → Fin m → RyserTransversals.LatinSquare k) → RyserTransversals.LatinSquare (m * k)",
+      "value": "fun {m k : ℕ} (A : RyserTransversals.LatinSquare m) (B : Fin m → Fin m → RyserTransversals.LatinSquare k) =>\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin (m * k)) =>\n      finProdFinEquiv\n        (A.entry (finProdFinEquiv.symm r).1 (finProdFinEquiv.symm c).1,\n          (B (finProdFinEquiv.symm r).1 (finProdFinEquiv.symm c).1).entry (finProdFinEquiv.symm r).2\n            (finProdFinEquiv.symm c).2))\n    ⋯ ⋯",
+      "value_typed": "fun {m k : ℕ} (A : RyserTransversals.LatinSquare m) (B : Fin m → Fin m → RyserTransversals.LatinSquare k) =>\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin (m * k)) =>\n      (finProdFinEquiv : Fin m × Fin k → Fin (m * k))\n        (A.entry ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) r).1\n            ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) c).1,\n          (B ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) r).1\n                ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) c).1).entry\n            ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) r).2\n            ((finProdFinEquiv.symm : Fin (m * k) → Fin m × Fin k) c).2))\n    ⋯ ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.instFintypeF21.eq_1",
+          "statement": "RyserTransversals.instFintypeF21 = Fintype.ofEquiv (ZMod 7 × ZMod 3) { toFun := fun (p : ZMod 7 × ZMod 3) => { u := p.1, v := p.2 }, invFun := fun (x : RyserTransversals.F21) => (x.u, x.v), left_inv := RyserTransversals.instFintypeF21._proof_3, right_inv := RyserTransversals.instFintypeF21._proof_4 }"
+        }
+      ],
+      "kind": "instance",
+      "name": "RyserTransversals.instFintypeF21",
+      "type": "Fintype RyserTransversals.F21",
+      "value": "Fintype.ofEquiv (ZMod 7 × ZMod 3)\n  { toFun := fun (p : ZMod 7 × ZMod 3) => { u := p.1, v := p.2 },\n    invFun := fun (x : RyserTransversals.F21) => (x.u, x.v), left_inv := RyserTransversals.instFintypeF21._proof_3,\n    right_inv := RyserTransversals.instFintypeF21._proof_4 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.instGroupF21.eq_1",
+          "statement": "RyserTransversals.instGroupF21 = { one := { u := 0, v := 0 }, mul := fun (x y : RyserTransversals.F21) => { u := x.u + RyserTransversals.f21Scale x.v * y.u, v := x.v + y.v }, mul_assoc := RyserTransversals.instGroupF21._proof_7, one_mul := RyserTransversals.instGroupF21._proof_8, mul_one := RyserTransversals.instGroupF21._proof_9, npow_zero := RyserTransversals.instGroupF21._proof_1, npow_succ := RyserTransversals.instGroupF21._proof_2, inv := fun (x : RyserTransversals.F21) => { u := -(RyserTransversals.f21Scale (-x.v) * x.u), v := -x.v }, div_eq_mul_inv := RyserTransversals.instGroupF21._proof_3, zpow_zero' := RyserTransversals.instGroupF21._proof_4, zpow_succ' := RyserTransversals.instGroupF21._proof_5, zpow_neg' := RyserTransversals.instGroupF21._proof_6, inv_mul_cancel := RyserTransversals.instGroupF21._proof_10 }"
+        }
+      ],
+      "kind": "instance",
+      "name": "RyserTransversals.instGroupF21",
+      "type": "Group RyserTransversals.F21",
+      "value": "{ one := { u := 0, v := 0 },\n  mul := fun (x y : RyserTransversals.F21) => { u := x.u + RyserTransversals.f21Scale x.v * y.u, v := x.v + y.v },\n  mul_assoc := RyserTransversals.instGroupF21._proof_7, one_mul := RyserTransversals.instGroupF21._proof_8,\n  mul_one := RyserTransversals.instGroupF21._proof_9, npow_zero := RyserTransversals.instGroupF21._proof_1,\n  npow_succ := RyserTransversals.instGroupF21._proof_2,\n  inv := fun (x : RyserTransversals.F21) => { u := -(RyserTransversals.f21Scale (-x.v) * x.u), v := -x.v },\n  div_eq_mul_inv := RyserTransversals.instGroupF21._proof_3, zpow_zero' := RyserTransversals.instGroupF21._proof_4,\n  zpow_succ' := RyserTransversals.instGroupF21._proof_5, zpow_neg' := RyserTransversals.instGroupF21._proof_6,\n  inv_mul_cancel := RyserTransversals.instGroupF21._proof_10 }"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.intercalateCount",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {q : (Fin n × Fin n) × Fin n × Fin n |\n      q.1.1 < q.1.2 ∧\n        q.2.1 < q.2.2 ∧ L.entry q.1.1 q.2.1 = L.entry q.1.2 q.2.2 ∧ L.entry q.1.1 q.2.2 = L.entry q.1.2 q.2.1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.intercalateHitCount",
+      "type": "{n : ℕ} → {L : RyserTransversals.LatinSquare n} → RyserTransversals.Intercalate L → Equiv.Perm (Fin n) → ℕ",
+      "value": "fun {n : ℕ} {L : RyserTransversals.LatinSquare n} (I : RyserTransversals.Intercalate L) (σ : Equiv.Perm (Fin n)) =>\n  (if σ I.r1 = I.c1 ∨ σ I.r1 = I.c2 then 1 else 0) + if σ I.r2 = I.c1 ∨ σ I.r2 = I.c2 then 1 else 0",
+      "value_typed": "fun {n : ℕ} {L : RyserTransversals.LatinSquare n} (I : RyserTransversals.Intercalate L) (σ : Equiv.Perm (Fin n)) =>\n  (if (σ : Fin n → Fin n) I.r1 = I.c1 ∨ (σ : Fin n → Fin n) I.r1 = I.c2 then 1 else 0) +\n    if (σ : Fin n → Fin n) I.r2 = I.c1 ∨ (σ : Fin n → Fin n) I.r2 = I.c2 then 1 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.k0Transversals",
+      "type": "{n : ℕ} → (L : RyserTransversals.LatinSquare n) → RyserTransversals.Intercalate L → Finset (Equiv.Perm (Fin n))",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L) =>\n  {σ ∈ RyserTransversals.transversalFinset L | RyserTransversals.intercalateHitCount I σ = 0}"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.k1Transversals",
+      "type": "{n : ℕ} → (L : RyserTransversals.LatinSquare n) → RyserTransversals.Intercalate L → Finset (Equiv.Perm (Fin n))",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L) =>\n  {σ ∈ RyserTransversals.transversalFinset L | RyserTransversals.intercalateHitCount I σ = 1}"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.kleinFourSquare.eq_1",
+          "statement": "RyserTransversals.kleinFourSquare =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 4) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 1, 0 => 1\n      | 1, 1 => 0\n      | 1, 2 => 3\n      | 1, 3 => 2\n      | 2, 0 => 2\n      | 2, 1 => 3\n      | 2, 2 => 0\n      | 2, 3 => 1\n      | x, 0 => 3\n      | x, 1 => 2\n      | x, 2 => 1\n      | x, x_1 => 0)\n    RyserTransversals.kleinFourSquare._proof_2 RyserTransversals.kleinFourSquare._proof_3"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.kleinFourSquare",
+      "type": "RyserTransversals.LatinSquare 4",
+      "value": "let tbl := fun (r c : Fin 4) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | x, 0 => 3\n  | x, 1 => 2\n  | x, 2 => 1\n  | x, x_1 => 0;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.kleinFourSquare._proof_2\n  RyserTransversals.kleinFourSquare._proof_3",
+      "value_typed": "let tbl := fun (r c : Fin 4) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 1, 0 => 1\n  | 1, 1 => 0\n  | 1, 2 => 3\n  | 1, 3 => 2\n  | 2, 0 => 2\n  | 2, 1 => 3\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | x, 0 => 3\n  | x, 1 => 2\n  | x, 2 => 1\n  | x, x_1 => 0;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.kleinFourSquare._proof_2\n  RyserTransversals.kleinFourSquare._proof_3"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.ls9FewTrans.eq_1",
+          "statement": "RyserTransversals.ls9FewTrans =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 9) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 1\n      | 0, 1 => 0\n      | 0, 2 => 2\n      | 0, 3 => 5\n      | 0, 4 => 6\n      | 0, 5 => 7\n      | 0, 6 => 8\n      | 0, 7 => 4\n      | 0, x => 3\n      | 1, 0 => 0\n      | 1, 1 => 2\n      | 1, 2 => 1\n      | 1, 3 => 4\n      | 1, 4 => 3\n      | 1, 5 => 8\n      | 1, 6 => 5\n      | 1, 7 => 6\n      | 1, x => 7\n      | 2, 0 => 2\n      | 2, 1 => 1\n      | 2, 2 => 0\n      | 2, 3 => 3\n      | 2, 4 => 8\n      | 2, 5 => 4\n      | 2, 6 => 6\n      | 2, 7 => 7\n      | 2, x => 5\n      | 3, 0 => 8\n      | 3, 1 => 4\n      | 3, 2 => 3\n      | 3, 3 => 2\n      | 3, 4 => 1\n      | 3, 5 => 0\n      | 3, 6 => 7\n      | 3, 7 => 5\n      | 3, x => 6\n      | 4, 0 => 7\n      | 4, 1 => 3\n      | 4, 2 => 5\n      | 4, 3 => 1\n      | 4, 4 => 4\n      | 4, 5 => 6\n      | 4, 6 => 0\n      | 4, 7 => 8\n      | 4, x => 2\n      | 5, 0 => 3\n      | 5, 1 => 6\n      | 5, 2 => 8\n      | 5, 3 => 7\n      | 5, 4 => 2\n      | 5, 5 => 5\n      | 5, 6 => 4\n      | 5, 7 => 0\n      | 5, x => 1\n      | 6, 0 => 4\n      | 6, 1 => 7\n      | 6, 2 => 6\n      | 6, 3 => 8\n      | 6, 4 => 5\n      | 6, 5 => 1\n      | 6, 6 => 2\n      | 6, 7 => 3\n      | 6, x => 0\n      | 7, 0 => 5\n      | 7, 1 => 8\n      | 7, 2 => 7\n      | 7, 3 => 6\n      | 7, 4 => 0\n      | 7, 5 => 3\n      | 7, 6 => 1\n      | 7, 7 => 2\n      | 7, x => 4\n      | x, 0 => 6\n      | x, 1 => 5\n      | x, 2 => 4\n      | x, 3 => 0\n      | x, 4 => 7\n      | x, 5 => 2\n      | x, 6 => 3\n      | x, 7 => 1\n      | x, x_1 => 8)\n    RyserTransversals.ls9FewTrans._proof_4 RyserTransversals.ls9FewTrans._proof_5"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.ls9FewTrans",
+      "type": "RyserTransversals.LatinSquare 9",
+      "value": "let tbl := fun (r c : Fin 9) =>\n  match ↑r, ↑c with\n  | 0, 0 => 1\n  | 0, 1 => 0\n  | 0, 2 => 2\n  | 0, 3 => 5\n  | 0, 4 => 6\n  | 0, 5 => 7\n  | 0, 6 => 8\n  | 0, 7 => 4\n  | 0, x => 3\n  | 1, 0 => 0\n  | 1, 1 => 2\n  | 1, 2 => 1\n  | 1, 3 => 4\n  | 1, 4 => 3\n  | 1, 5 => 8\n  | 1, 6 => 5\n  | 1, 7 => 6\n  | 1, x => 7\n  | 2, 0 => 2\n  | 2, 1 => 1\n  | 2, 2 => 0\n  | 2, 3 => 3\n  | 2, 4 => 8\n  | 2, 5 => 4\n  | 2, 6 => 6\n  | 2, 7 => 7\n  | 2, x => 5\n  | 3, 0 => 8\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 7\n  | 3, 7 => 5\n  | 3, x => 6\n  | 4, 0 => 7\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 1\n  | 4, 4 => 4\n  | 4, 5 => 6\n  | 4, 6 => 0\n  | 4, 7 => 8\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 8\n  | 5, 3 => 7\n  | 5, 4 => 2\n  | 5, 5 => 5\n  | 5, 6 => 4\n  | 5, 7 => 0\n  | 5, x => 1\n  | 6, 0 => 4\n  | 6, 1 => 7\n  | 6, 2 => 6\n  | 6, 3 => 8\n  | 6, 4 => 5\n  | 6, 5 => 1\n  | 6, 6 => 2\n  | 6, 7 => 3\n  | 6, x => 0\n  | 7, 0 => 5\n  | 7, 1 => 8\n  | 7, 2 => 7\n  | 7, 3 => 6\n  | 7, 4 => 0\n  | 7, 5 => 3\n  | 7, 6 => 1\n  | 7, 7 => 2\n  | 7, x => 4\n  | x, 0 => 6\n  | x, 1 => 5\n  | x, 2 => 4\n  | x, 3 => 0\n  | x, 4 => 7\n  | x, 5 => 2\n  | x, 6 => 3\n  | x, 7 => 1\n  | x, x_1 => 8;\nlet rinv := fun (a b : Fin 9) =>\n  match ↑a, ↑b with\n  | 0, 0 => 1\n  | 0, 1 => 0\n  | 0, 2 => 2\n  | 0, 3 => 8\n  | 0, 4 => 7\n  | 0, 5 => 3\n  | 0, 6 => 4\n  | 0, 7 => 5\n  | 0, x => 6\n  | 1, 0 => 0\n  | 1, 1 => 2\n  | 1, 2 => 1\n  | 1, 3 => 4\n  | 1, 4 => 3\n  | 1, 5 => 6\n  | 1, 6 => 7\n  | 1, 7 => 8\n  | 1, x => 5\n  | 2, 0 => 2\n  | 2, 1 => 1\n  | 2, 2 => 0\n  | 2, 3 => 3\n  | 2, 4 => 5\n  | 2, 5 => 8\n  | 2, 6 => 6\n  | 2, 7 => 7\n  | 2, x => 4\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 7\n  | 3, 6 => 8\n  | 3, 7 => 6\n  | 3, x => 0\n  | 4, 0 => 6\n  | 4, 1 => 3\n  | 4, 2 => 8\n  | 4, 3 => 1\n  | 4, 4 => 4\n  | 4, 5 => 2\n  | 4, 6 => 5\n  | 4, 7 => 0\n  | 4, x => 7\n  | 5, 0 => 7\n  | 5, 1 => 8\n  | 5, 2 => 4\n  | 5, 3 => 0\n  | 5, 4 => 6\n  | 5, 5 => 5\n  | 5, 6 => 1\n  | 5, 7 => 3\n  | 5, x => 2\n  | 6, 0 => 8\n  | 6, 1 => 5\n  | 6, 2 => 6\n  | 6, 3 => 7\n  | 6, 4 => 0\n  | 6, 5 => 4\n  | 6, 6 => 2\n  | 6, 7 => 1\n  | 6, x => 3\n  | 7, 0 => 4\n  | 7, 1 => 6\n  | 7, 2 => 7\n  | 7, 3 => 5\n  | 7, 4 => 8\n  | 7, 5 => 0\n  | 7, 6 => 3\n  | 7, 7 => 2\n  | 7, x => 1\n  | x, 0 => 3\n  | x, 1 => 7\n  | x, 2 => 5\n  | x, 3 => 6\n  | x, 4 => 2\n  | x, 5 => 1\n  | x, 6 => 0\n  | x, 7 => 4\n  | x, x_1 => 8;\nlet cinv := fun (a b : Fin 9) =>\n  match ↑a, ↑b with\n  | 0, 0 => 1\n  | 0, 1 => 0\n  | 0, 2 => 2\n  | 0, 3 => 5\n  | 0, 4 => 6\n  | 0, 5 => 7\n  | 0, 6 => 8\n  | 0, 7 => 4\n  | 0, x => 3\n  | 1, 0 => 0\n  | 1, 1 => 2\n  | 1, 2 => 1\n  | 1, 3 => 4\n  | 1, 4 => 3\n  | 1, 5 => 8\n  | 1, 6 => 5\n  | 1, 7 => 6\n  | 1, x => 7\n  | 2, 0 => 2\n  | 2, 1 => 1\n  | 2, 2 => 0\n  | 2, 3 => 3\n  | 2, 4 => 8\n  | 2, 5 => 4\n  | 2, 6 => 6\n  | 2, 7 => 7\n  | 2, x => 5\n  | 3, 0 => 8\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 7\n  | 3, 7 => 5\n  | 3, x => 6\n  | 4, 0 => 7\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 1\n  | 4, 4 => 4\n  | 4, 5 => 6\n  | 4, 6 => 0\n  | 4, 7 => 8\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 8\n  | 5, 3 => 7\n  | 5, 4 => 2\n  | 5, 5 => 5\n  | 5, 6 => 4\n  | 5, 7 => 0\n  | 5, x => 1\n  | 6, 0 => 4\n  | 6, 1 => 7\n  | 6, 2 => 6\n  | 6, 3 => 8\n  | 6, 4 => 5\n  | 6, 5 => 1\n  | 6, 6 => 2\n  | 6, 7 => 3\n  | 6, x => 0\n  | 7, 0 => 5\n  | 7, 1 => 8\n  | 7, 2 => 7\n  | 7, 3 => 6\n  | 7, 4 => 0\n  | 7, 5 => 3\n  | 7, 6 => 1\n  | 7, 7 => 2\n  | 7, x => 4\n  | x, 0 => 6\n  | x, 1 => 5\n  | x, 2 => 4\n  | x, 3 => 0\n  | x, 4 => 7\n  | x, 5 => 2\n  | x, 6 => 3\n  | x, 7 => 1\n  | x, x_1 => 8;\nhave hrow := RyserTransversals.ls9FewTrans._proof_2;\nhave hcol := RyserTransversals.ls9FewTrans._proof_3;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.ls9FewTrans._proof_4\n  RyserTransversals.ls9FewTrans._proof_5",
+      "value_typed": "let tbl := fun (r c : Fin 9) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 1\n  | 0, 1 => 0\n  | 0, 2 => 2\n  | 0, 3 => 5\n  | 0, 4 => 6\n  | 0, 5 => 7\n  | 0, 6 => 8\n  | 0, 7 => 4\n  | 0, x => 3\n  | 1, 0 => 0\n  | 1, 1 => 2\n  | 1, 2 => 1\n  | 1, 3 => 4\n  | 1, 4 => 3\n  | 1, 5 => 8\n  | 1, 6 => 5\n  | 1, 7 => 6\n  | 1, x => 7\n  | 2, 0 => 2\n  | 2, 1 => 1\n  | 2, 2 => 0\n  | 2, 3 => 3\n  | 2, 4 => 8\n  | 2, 5 => 4\n  | 2, 6 => 6\n  | 2, 7 => 7\n  | 2, x => 5\n  | 3, 0 => 8\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 7\n  | 3, 7 => 5\n  | 3, x => 6\n  | 4, 0 => 7\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 1\n  | 4, 4 => 4\n  | 4, 5 => 6\n  | 4, 6 => 0\n  | 4, 7 => 8\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 8\n  | 5, 3 => 7\n  | 5, 4 => 2\n  | 5, 5 => 5\n  | 5, 6 => 4\n  | 5, 7 => 0\n  | 5, x => 1\n  | 6, 0 => 4\n  | 6, 1 => 7\n  | 6, 2 => 6\n  | 6, 3 => 8\n  | 6, 4 => 5\n  | 6, 5 => 1\n  | 6, 6 => 2\n  | 6, 7 => 3\n  | 6, x => 0\n  | 7, 0 => 5\n  | 7, 1 => 8\n  | 7, 2 => 7\n  | 7, 3 => 6\n  | 7, 4 => 0\n  | 7, 5 => 3\n  | 7, 6 => 1\n  | 7, 7 => 2\n  | 7, x => 4\n  | x, 0 => 6\n  | x, 1 => 5\n  | x, 2 => 4\n  | x, 3 => 0\n  | x, 4 => 7\n  | x, 5 => 2\n  | x, 6 => 3\n  | x, 7 => 1\n  | x, x_1 => 8;\nlet rinv := fun (a b : Fin 9) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 1\n  | 0, 1 => 0\n  | 0, 2 => 2\n  | 0, 3 => 8\n  | 0, 4 => 7\n  | 0, 5 => 3\n  | 0, 6 => 4\n  | 0, 7 => 5\n  | 0, x => 6\n  | 1, 0 => 0\n  | 1, 1 => 2\n  | 1, 2 => 1\n  | 1, 3 => 4\n  | 1, 4 => 3\n  | 1, 5 => 6\n  | 1, 6 => 7\n  | 1, 7 => 8\n  | 1, x => 5\n  | 2, 0 => 2\n  | 2, 1 => 1\n  | 2, 2 => 0\n  | 2, 3 => 3\n  | 2, 4 => 5\n  | 2, 5 => 8\n  | 2, 6 => 6\n  | 2, 7 => 7\n  | 2, x => 4\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 7\n  | 3, 6 => 8\n  | 3, 7 => 6\n  | 3, x => 0\n  | 4, 0 => 6\n  | 4, 1 => 3\n  | 4, 2 => 8\n  | 4, 3 => 1\n  | 4, 4 => 4\n  | 4, 5 => 2\n  | 4, 6 => 5\n  | 4, 7 => 0\n  | 4, x => 7\n  | 5, 0 => 7\n  | 5, 1 => 8\n  | 5, 2 => 4\n  | 5, 3 => 0\n  | 5, 4 => 6\n  | 5, 5 => 5\n  | 5, 6 => 1\n  | 5, 7 => 3\n  | 5, x => 2\n  | 6, 0 => 8\n  | 6, 1 => 5\n  | 6, 2 => 6\n  | 6, 3 => 7\n  | 6, 4 => 0\n  | 6, 5 => 4\n  | 6, 6 => 2\n  | 6, 7 => 1\n  | 6, x => 3\n  | 7, 0 => 4\n  | 7, 1 => 6\n  | 7, 2 => 7\n  | 7, 3 => 5\n  | 7, 4 => 8\n  | 7, 5 => 0\n  | 7, 6 => 3\n  | 7, 7 => 2\n  | 7, x => 1\n  | x, 0 => 3\n  | x, 1 => 7\n  | x, 2 => 5\n  | x, 3 => 6\n  | x, 4 => 2\n  | x, 5 => 1\n  | x, 6 => 0\n  | x, 7 => 4\n  | x, x_1 => 8;\nlet cinv := fun (a b : Fin 9) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 1\n  | 0, 1 => 0\n  | 0, 2 => 2\n  | 0, 3 => 5\n  | 0, 4 => 6\n  | 0, 5 => 7\n  | 0, 6 => 8\n  | 0, 7 => 4\n  | 0, x => 3\n  | 1, 0 => 0\n  | 1, 1 => 2\n  | 1, 2 => 1\n  | 1, 3 => 4\n  | 1, 4 => 3\n  | 1, 5 => 8\n  | 1, 6 => 5\n  | 1, 7 => 6\n  | 1, x => 7\n  | 2, 0 => 2\n  | 2, 1 => 1\n  | 2, 2 => 0\n  | 2, 3 => 3\n  | 2, 4 => 8\n  | 2, 5 => 4\n  | 2, 6 => 6\n  | 2, 7 => 7\n  | 2, x => 5\n  | 3, 0 => 8\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 7\n  | 3, 7 => 5\n  | 3, x => 6\n  | 4, 0 => 7\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 1\n  | 4, 4 => 4\n  | 4, 5 => 6\n  | 4, 6 => 0\n  | 4, 7 => 8\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 8\n  | 5, 3 => 7\n  | 5, 4 => 2\n  | 5, 5 => 5\n  | 5, 6 => 4\n  | 5, 7 => 0\n  | 5, x => 1\n  | 6, 0 => 4\n  | 6, 1 => 7\n  | 6, 2 => 6\n  | 6, 3 => 8\n  | 6, 4 => 5\n  | 6, 5 => 1\n  | 6, 6 => 2\n  | 6, 7 => 3\n  | 6, x => 0\n  | 7, 0 => 5\n  | 7, 1 => 8\n  | 7, 2 => 7\n  | 7, 3 => 6\n  | 7, 4 => 0\n  | 7, 5 => 3\n  | 7, 6 => 1\n  | 7, 7 => 2\n  | 7, x => 4\n  | x, 0 => 6\n  | x, 1 => 5\n  | x, 2 => 4\n  | x, 3 => 0\n  | x, 4 => 7\n  | x, 5 => 2\n  | x, 6 => 3\n  | x, 7 => 1\n  | x, x_1 => 8;\nhave hrow := RyserTransversals.ls9FewTrans._proof_2;\nhave hcol := RyserTransversals.ls9FewTrans._proof_3;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.ls9FewTrans._proof_4\n  RyserTransversals.ls9FewTrans._proof_5"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.minZ2Defect",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 4 = 1 then (n + 1) / 2 else n"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.n5NonGroup.eq_1",
+          "statement": "RyserTransversals.n5NonGroup =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 5) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 0, 4 => 4\n      | 1, 0 => 1\n      | 1, 1 => 3\n      | 1, 2 => 0\n      | 1, 3 => 4\n      | 1, 4 => 2\n      | 2, 0 => 2\n      | 2, 1 => 4\n      | 2, 2 => 1\n      | 2, 3 => 0\n      | 2, 4 => 3\n      | 3, 0 => 3\n      | 3, 1 => 2\n      | 3, 2 => 4\n      | 3, 3 => 1\n      | 3, 4 => 0\n      | x, 0 => 4\n      | x, 1 => 0\n      | x, 2 => 3\n      | x, 3 => 2\n      | x, x_1 => 1)\n    RyserTransversals.n5NonGroup._proof_2 RyserTransversals.n5NonGroup._proof_3"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.n5NonGroup",
+      "type": "RyserTransversals.LatinSquare 5",
+      "value": "let tbl := fun (r c : Fin 5) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 1, 0 => 1\n  | 1, 1 => 3\n  | 1, 2 => 0\n  | 1, 3 => 4\n  | 1, 4 => 2\n  | 2, 0 => 2\n  | 2, 1 => 4\n  | 2, 2 => 1\n  | 2, 3 => 0\n  | 2, 4 => 3\n  | 3, 0 => 3\n  | 3, 1 => 2\n  | 3, 2 => 4\n  | 3, 3 => 1\n  | 3, 4 => 0\n  | x, 0 => 4\n  | x, 1 => 0\n  | x, 2 => 3\n  | x, 3 => 2\n  | x, x_1 => 1;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n5NonGroup._proof_2\n  RyserTransversals.n5NonGroup._proof_3",
+      "value_typed": "let tbl := fun (r c : Fin 5) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 1, 0 => 1\n  | 1, 1 => 3\n  | 1, 2 => 0\n  | 1, 3 => 4\n  | 1, 4 => 2\n  | 2, 0 => 2\n  | 2, 1 => 4\n  | 2, 2 => 1\n  | 2, 3 => 0\n  | 2, 4 => 3\n  | 3, 0 => 3\n  | 3, 1 => 2\n  | 3, 2 => 4\n  | 3, 3 => 1\n  | 3, 4 => 0\n  | x, 0 => 4\n  | x, 1 => 0\n  | x, 2 => 3\n  | x, 3 => 2\n  | x, x_1 => 1;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n5NonGroup._proof_2\n  RyserTransversals.n5NonGroup._proof_3"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.n7EvenPos",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "RyserTransversals.turnIntercalate RyserTransversals.n7Flip1 RyserTransversals.n7Flip1Intercalate2"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.n7Flip1",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "RyserTransversals.turnIntercalate RyserTransversals.n7LS7mu RyserTransversals.n7LS7muIntercalate1"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.n7Flip1Intercalate2.eq_1",
+          "statement": "RyserTransversals.n7Flip1Intercalate2 = { r1 := 3, r2 := 4, c1 := 5, c2 := 6, hr := RyserTransversals.n7Flip1Intercalate2._proof_1, hc := RyserTransversals.n7Flip1Intercalate2._proof_2, hdiag := RyserTransversals.n7Flip1Intercalate2._proof_3, hanti := RyserTransversals.n7Flip1Intercalate2._proof_4 }"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.n7Flip1Intercalate2",
+      "type": "RyserTransversals.Intercalate RyserTransversals.n7Flip1",
+      "value": "{ r1 := 3, r2 := 4, c1 := 5, c2 := 6, hr := RyserTransversals.n7Flip1Intercalate2._proof_1,\n  hc := RyserTransversals.n7Flip1Intercalate2._proof_2, hdiag := RyserTransversals.n7Flip1Intercalate2._proof_3,\n  hanti := RyserTransversals.n7Flip1Intercalate2._proof_4 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.n7LS7mu.eq_1",
+          "statement": "RyserTransversals.n7LS7mu =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 7) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 0, 4 => 4\n      | 0, 5 => 5\n      | 0, 6 => 6\n      | 1, 0 => 1\n      | 1, 1 => 2\n      | 1, 2 => 0\n      | 1, 3 => 5\n      | 1, 4 => 6\n      | 1, 5 => 3\n      | 1, 6 => 4\n      | 2, 0 => 2\n      | 2, 1 => 0\n      | 2, 2 => 1\n      | 2, 3 => 4\n      | 2, 4 => 3\n      | 2, 5 => 6\n      | 2, 6 => 5\n      | 3, 0 => 3\n      | 3, 1 => 5\n      | 3, 2 => 4\n      | 3, 3 => 6\n      | 3, 4 => 1\n      | 3, 5 => 0\n      | 3, 6 => 2\n      | 4, 0 => 4\n      | 4, 1 => 6\n      | 4, 2 => 3\n      | 4, 3 => 1\n      | 4, 4 => 5\n      | 4, 5 => 2\n      | 4, 6 => 0\n      | 5, 0 => 5\n      | 5, 1 => 3\n      | 5, 2 => 6\n      | 5, 3 => 0\n      | 5, 4 => 2\n      | 5, 5 => 4\n      | 5, 6 => 1\n      | x, 0 => 6\n      | x, 1 => 4\n      | x, 2 => 5\n      | x, 3 => 2\n      | x, 4 => 0\n      | x, 5 => 1\n      | x, x_1 => 3)\n    RyserTransversals.n7LS7mu._proof_3 RyserTransversals.n7LS7mu._proof_4"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.n7LS7mu",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "let tbl := fun (r c : Fin 7) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 2\n  | 1, 2 => 0\n  | 1, 3 => 5\n  | 1, 4 => 6\n  | 1, 5 => 3\n  | 1, 6 => 4\n  | 2, 0 => 2\n  | 2, 1 => 0\n  | 2, 2 => 1\n  | 2, 3 => 4\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, 6 => 5\n  | 3, 0 => 3\n  | 3, 1 => 5\n  | 3, 2 => 4\n  | 3, 3 => 6\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 2\n  | 4, 0 => 4\n  | 4, 1 => 6\n  | 4, 2 => 3\n  | 4, 3 => 1\n  | 4, 4 => 5\n  | 4, 5 => 2\n  | 4, 6 => 0\n  | 5, 0 => 5\n  | 5, 1 => 3\n  | 5, 2 => 6\n  | 5, 3 => 0\n  | 5, 4 => 2\n  | 5, 5 => 4\n  | 5, 6 => 1\n  | x, 0 => 6\n  | x, 1 => 4\n  | x, 2 => 5\n  | x, 3 => 2\n  | x, 4 => 0\n  | x, 5 => 1\n  | x, x_1 => 3;\nlet rinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 5\n  | 1, 4 => 6\n  | 1, 5 => 3\n  | 1, x => 4\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 4\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, x => 5\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 2\n  | 3, 5 => 1\n  | 3, x => 3\n  | 4, 0 => 6\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 2\n  | 4, 4 => 0\n  | 4, 5 => 4\n  | 4, x => 1\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 2\n  | x, 0 => 4\n  | x, 1 => 5\n  | x, 2 => 3\n  | x, 3 => 6\n  | x, 4 => 1\n  | x, 5 => 2\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 5\n  | 1, 4 => 6\n  | 1, 5 => 3\n  | 1, x => 4\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 4\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, x => 5\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 2\n  | 3, 5 => 1\n  | 3, x => 3\n  | 4, 0 => 6\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 2\n  | 4, 4 => 0\n  | 4, 5 => 4\n  | 4, x => 1\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 2\n  | x, 0 => 4\n  | x, 1 => 5\n  | x, 2 => 3\n  | x, 3 => 6\n  | x, 4 => 1\n  | x, 5 => 2\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.n7LS7mu._proof_1;\nhave hcol := RyserTransversals.n7LS7mu._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n7LS7mu._proof_3 RyserTransversals.n7LS7mu._proof_4",
+      "value_typed": "let tbl := fun (r c : Fin 7) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 2\n  | 1, 2 => 0\n  | 1, 3 => 5\n  | 1, 4 => 6\n  | 1, 5 => 3\n  | 1, 6 => 4\n  | 2, 0 => 2\n  | 2, 1 => 0\n  | 2, 2 => 1\n  | 2, 3 => 4\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, 6 => 5\n  | 3, 0 => 3\n  | 3, 1 => 5\n  | 3, 2 => 4\n  | 3, 3 => 6\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 2\n  | 4, 0 => 4\n  | 4, 1 => 6\n  | 4, 2 => 3\n  | 4, 3 => 1\n  | 4, 4 => 5\n  | 4, 5 => 2\n  | 4, 6 => 0\n  | 5, 0 => 5\n  | 5, 1 => 3\n  | 5, 2 => 6\n  | 5, 3 => 0\n  | 5, 4 => 2\n  | 5, 5 => 4\n  | 5, 6 => 1\n  | x, 0 => 6\n  | x, 1 => 4\n  | x, 2 => 5\n  | x, 3 => 2\n  | x, 4 => 0\n  | x, 5 => 1\n  | x, x_1 => 3;\nlet rinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 5\n  | 1, 4 => 6\n  | 1, 5 => 3\n  | 1, x => 4\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 4\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, x => 5\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 2\n  | 3, 5 => 1\n  | 3, x => 3\n  | 4, 0 => 6\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 2\n  | 4, 4 => 0\n  | 4, 5 => 4\n  | 4, x => 1\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 2\n  | x, 0 => 4\n  | x, 1 => 5\n  | x, 2 => 3\n  | x, 3 => 6\n  | x, 4 => 1\n  | x, 5 => 2\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 5\n  | 1, 4 => 6\n  | 1, 5 => 3\n  | 1, x => 4\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 4\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, x => 5\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 6\n  | 3, 3 => 0\n  | 3, 4 => 2\n  | 3, 5 => 1\n  | 3, x => 3\n  | 4, 0 => 6\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 2\n  | 4, 4 => 0\n  | 4, 5 => 4\n  | 4, x => 1\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 2\n  | x, 0 => 4\n  | x, 1 => 5\n  | x, 2 => 3\n  | x, 3 => 6\n  | x, 4 => 1\n  | x, 5 => 2\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.n7LS7mu._proof_1;\nhave hcol := RyserTransversals.n7LS7mu._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n7LS7mu._proof_3 RyserTransversals.n7LS7mu._proof_4"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.n7LS7muIntercalate1.eq_1",
+          "statement": "RyserTransversals.n7LS7muIntercalate1 = { r1 := 1, r2 := 2, c1 := 3, c2 := 6, hr := RyserTransversals.n7LS7muIntercalate1._proof_1, hc := RyserTransversals.n7LS7muIntercalate1._proof_2, hdiag := RyserTransversals.n7LS7muIntercalate1._proof_3, hanti := RyserTransversals.n7LS7muIntercalate1._proof_4 }"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.n7LS7muIntercalate1",
+      "type": "RyserTransversals.Intercalate RyserTransversals.n7LS7mu",
+      "value": "{ r1 := 1, r2 := 2, c1 := 3, c2 := 6, hr := RyserTransversals.n7LS7muIntercalate1._proof_1,\n  hc := RyserTransversals.n7LS7muIntercalate1._proof_2, hdiag := RyserTransversals.n7LS7muIntercalate1._proof_3,\n  hanti := RyserTransversals.n7LS7muIntercalate1._proof_4 }"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.n7TotalNullWit16.eq_1",
+          "statement": "RyserTransversals.n7TotalNullWit16 =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 7) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 0, 4 => 4\n      | 0, 5 => 5\n      | 0, 6 => 6\n      | 1, 0 => 1\n      | 1, 1 => 2\n      | 1, 2 => 3\n      | 1, 3 => 4\n      | 1, 4 => 5\n      | 1, 5 => 6\n      | 1, 6 => 0\n      | 2, 0 => 2\n      | 2, 1 => 0\n      | 2, 2 => 1\n      | 2, 3 => 5\n      | 2, 4 => 6\n      | 2, 5 => 4\n      | 2, 6 => 3\n      | 3, 0 => 3\n      | 3, 1 => 5\n      | 3, 2 => 4\n      | 3, 3 => 6\n      | 3, 4 => 2\n      | 3, 5 => 0\n      | 3, 6 => 1\n      | 4, 0 => 4\n      | 4, 1 => 6\n      | 4, 2 => 0\n      | 4, 3 => 2\n      | 4, 4 => 3\n      | 4, 5 => 1\n      | 4, 6 => 5\n      | 5, 0 => 5\n      | 5, 1 => 4\n      | 5, 2 => 6\n      | 5, 3 => 0\n      | 5, 4 => 1\n      | 5, 5 => 3\n      | 5, 6 => 2\n      | x, 0 => 6\n      | x, 1 => 3\n      | x, 2 => 5\n      | x, 3 => 1\n      | x, 4 => 0\n      | x, 5 => 2\n      | x, x_1 => 4)\n    RyserTransversals.n7TotalNullWit16._proof_3 RyserTransversals.n7TotalNullWit16._proof_4"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.n7TotalNullWit16",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "let tbl := fun (r c : Fin 7) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 2\n  | 1, 2 => 3\n  | 1, 3 => 4\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 0\n  | 2, 0 => 2\n  | 2, 1 => 0\n  | 2, 2 => 1\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 4\n  | 2, 6 => 3\n  | 3, 0 => 3\n  | 3, 1 => 5\n  | 3, 2 => 4\n  | 3, 3 => 6\n  | 3, 4 => 2\n  | 3, 5 => 0\n  | 3, 6 => 1\n  | 4, 0 => 4\n  | 4, 1 => 6\n  | 4, 2 => 0\n  | 4, 3 => 2\n  | 4, 4 => 3\n  | 4, 5 => 1\n  | 4, 6 => 5\n  | 5, 0 => 5\n  | 5, 1 => 4\n  | 5, 2 => 6\n  | 5, 3 => 0\n  | 5, 4 => 1\n  | 5, 5 => 3\n  | 5, 6 => 2\n  | x, 0 => 6\n  | x, 1 => 3\n  | x, 2 => 5\n  | x, 3 => 1\n  | x, 4 => 0\n  | x, 5 => 2\n  | x, x_1 => 4;\nlet rinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 6\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 6\n  | 2, 4 => 5\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 5\n  | 3, 1 => 6\n  | 3, 2 => 4\n  | 3, 3 => 0\n  | 3, 4 => 2\n  | 3, 5 => 1\n  | 3, x => 3\n  | 4, 0 => 2\n  | 4, 1 => 5\n  | 4, 2 => 3\n  | 4, 3 => 4\n  | 4, 4 => 0\n  | 4, 5 => 6\n  | 4, x => 1\n  | 5, 0 => 3\n  | 5, 1 => 4\n  | 5, 2 => 6\n  | 5, 3 => 5\n  | 5, 4 => 1\n  | 5, 5 => 0\n  | 5, x => 2\n  | x, 0 => 4\n  | x, 1 => 3\n  | x, 2 => 5\n  | x, 3 => 1\n  | x, 4 => 6\n  | x, 5 => 2\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 6\n  | 1, 4 => 5\n  | 1, 5 => 3\n  | 1, x => 4\n  | 2, 0 => 4\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, x => 5\n  | 3, 0 => 5\n  | 3, 1 => 6\n  | 3, 2 => 4\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 6\n  | 4, 1 => 5\n  | 4, 2 => 3\n  | 4, 3 => 4\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 4\n  | 5, 2 => 6\n  | 5, 3 => 5\n  | 5, 4 => 2\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 1\n  | x, 1 => 3\n  | x, 2 => 5\n  | x, 3 => 2\n  | x, 4 => 6\n  | x, 5 => 4\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.n7TotalNullWit16._proof_1;\nhave hcol := RyserTransversals.n7TotalNullWit16._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n7TotalNullWit16._proof_3\n  RyserTransversals.n7TotalNullWit16._proof_4",
+      "value_typed": "let tbl := fun (r c : Fin 7) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 2\n  | 1, 2 => 3\n  | 1, 3 => 4\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 0\n  | 2, 0 => 2\n  | 2, 1 => 0\n  | 2, 2 => 1\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 4\n  | 2, 6 => 3\n  | 3, 0 => 3\n  | 3, 1 => 5\n  | 3, 2 => 4\n  | 3, 3 => 6\n  | 3, 4 => 2\n  | 3, 5 => 0\n  | 3, 6 => 1\n  | 4, 0 => 4\n  | 4, 1 => 6\n  | 4, 2 => 0\n  | 4, 3 => 2\n  | 4, 4 => 3\n  | 4, 5 => 1\n  | 4, 6 => 5\n  | 5, 0 => 5\n  | 5, 1 => 4\n  | 5, 2 => 6\n  | 5, 3 => 0\n  | 5, 4 => 1\n  | 5, 5 => 3\n  | 5, 6 => 2\n  | x, 0 => 6\n  | x, 1 => 3\n  | x, 2 => 5\n  | x, 3 => 1\n  | x, 4 => 0\n  | x, 5 => 2\n  | x, x_1 => 4;\nlet rinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 6\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 6\n  | 2, 4 => 5\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 5\n  | 3, 1 => 6\n  | 3, 2 => 4\n  | 3, 3 => 0\n  | 3, 4 => 2\n  | 3, 5 => 1\n  | 3, x => 3\n  | 4, 0 => 2\n  | 4, 1 => 5\n  | 4, 2 => 3\n  | 4, 3 => 4\n  | 4, 4 => 0\n  | 4, 5 => 6\n  | 4, x => 1\n  | 5, 0 => 3\n  | 5, 1 => 4\n  | 5, 2 => 6\n  | 5, 3 => 5\n  | 5, 4 => 1\n  | 5, 5 => 0\n  | 5, x => 2\n  | x, 0 => 4\n  | x, 1 => 3\n  | x, 2 => 5\n  | x, 3 => 1\n  | x, 4 => 6\n  | x, 5 => 2\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 6\n  | 1, 4 => 5\n  | 1, 5 => 3\n  | 1, x => 4\n  | 2, 0 => 4\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 3\n  | 2, 5 => 6\n  | 2, x => 5\n  | 3, 0 => 5\n  | 3, 1 => 6\n  | 3, 2 => 4\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 3\n  | 4, 0 => 6\n  | 4, 1 => 5\n  | 4, 2 => 3\n  | 4, 3 => 4\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 4\n  | 5, 2 => 6\n  | 5, 3 => 5\n  | 5, 4 => 2\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 1\n  | x, 1 => 3\n  | x, 2 => 5\n  | x, 3 => 2\n  | x, 4 => 6\n  | x, 5 => 4\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.n7TotalNullWit16._proof_1;\nhave hcol := RyserTransversals.n7TotalNullWit16._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n7TotalNullWit16._proof_3\n  RyserTransversals.n7TotalNullWit16._proof_4"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.n7TotalNullWit24.eq_1",
+          "statement": "RyserTransversals.n7TotalNullWit24 =\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (r c : Fin 7) =>\n      match (↑r : ℕ), (↑c : ℕ) with\n      | 0, 0 => 0\n      | 0, 1 => 1\n      | 0, 2 => 2\n      | 0, 3 => 3\n      | 0, 4 => 4\n      | 0, 5 => 5\n      | 0, 6 => 6\n      | 1, 0 => 1\n      | 1, 1 => 2\n      | 1, 2 => 3\n      | 1, 3 => 4\n      | 1, 4 => 5\n      | 1, 5 => 6\n      | 1, 6 => 0\n      | 2, 0 => 2\n      | 2, 1 => 0\n      | 2, 2 => 1\n      | 2, 3 => 5\n      | 2, 4 => 6\n      | 2, 5 => 3\n      | 2, 6 => 4\n      | 3, 0 => 3\n      | 3, 1 => 4\n      | 3, 2 => 6\n      | 3, 3 => 2\n      | 3, 4 => 1\n      | 3, 5 => 0\n      | 3, 6 => 5\n      | 4, 0 => 4\n      | 4, 1 => 6\n      | 4, 2 => 5\n      | 4, 3 => 1\n      | 4, 4 => 0\n      | 4, 5 => 2\n      | 4, 6 => 3\n      | 5, 0 => 5\n      | 5, 1 => 3\n      | 5, 2 => 0\n      | 5, 3 => 6\n      | 5, 4 => 2\n      | 5, 5 => 4\n      | 5, 6 => 1\n      | x, 0 => 6\n      | x, 1 => 5\n      | x, 2 => 4\n      | x, 3 => 0\n      | x, 4 => 3\n      | x, 5 => 1\n      | x, x_1 => 2)\n    RyserTransversals.n7TotalNullWit24._proof_3 RyserTransversals.n7TotalNullWit24._proof_4"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.n7TotalNullWit24",
+      "type": "RyserTransversals.LatinSquare 7",
+      "value": "let tbl := fun (r c : Fin 7) =>\n  match ↑r, ↑c with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 2\n  | 1, 2 => 3\n  | 1, 3 => 4\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 0\n  | 2, 0 => 2\n  | 2, 1 => 0\n  | 2, 2 => 1\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 3\n  | 2, 6 => 4\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 6\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 5\n  | 4, 0 => 4\n  | 4, 1 => 6\n  | 4, 2 => 5\n  | 4, 3 => 1\n  | 4, 4 => 0\n  | 4, 5 => 2\n  | 4, 6 => 3\n  | 5, 0 => 5\n  | 5, 1 => 3\n  | 5, 2 => 0\n  | 5, 3 => 6\n  | 5, 4 => 2\n  | 5, 5 => 4\n  | 5, 6 => 1\n  | x, 0 => 6\n  | x, 1 => 5\n  | x, 2 => 4\n  | x, 3 => 0\n  | x, 4 => 3\n  | x, 5 => 1\n  | x, x_1 => 2;\nlet rinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 6\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 6\n  | 3, x => 2\n  | 4, 0 => 4\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 2\n  | 4, x => 1\n  | 5, 0 => 2\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 3\n  | x, 0 => 3\n  | x, 1 => 5\n  | x, 2 => 6\n  | x, 3 => 4\n  | x, 4 => 2\n  | x, 5 => 1\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match ↑a, ↑b with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 5\n  | 1, 4 => 3\n  | 1, 5 => 6\n  | 1, x => 4\n  | 2, 0 => 5\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 6\n  | 2, 5 => 4\n  | 2, x => 3\n  | 3, 0 => 6\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 5\n  | 4, 0 => 4\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 2\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 1\n  | x, 1 => 5\n  | x, 2 => 6\n  | x, 3 => 4\n  | x, 4 => 2\n  | x, 5 => 3\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.n7TotalNullWit24._proof_1;\nhave hcol := RyserTransversals.n7TotalNullWit24._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n7TotalNullWit24._proof_3\n  RyserTransversals.n7TotalNullWit24._proof_4",
+      "value_typed": "let tbl := fun (r c : Fin 7) =>\n  match (↑r : ℕ), (↑c : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, 6 => 6\n  | 1, 0 => 1\n  | 1, 1 => 2\n  | 1, 2 => 3\n  | 1, 3 => 4\n  | 1, 4 => 5\n  | 1, 5 => 6\n  | 1, 6 => 0\n  | 2, 0 => 2\n  | 2, 1 => 0\n  | 2, 2 => 1\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 3\n  | 2, 6 => 4\n  | 3, 0 => 3\n  | 3, 1 => 4\n  | 3, 2 => 6\n  | 3, 3 => 2\n  | 3, 4 => 1\n  | 3, 5 => 0\n  | 3, 6 => 5\n  | 4, 0 => 4\n  | 4, 1 => 6\n  | 4, 2 => 5\n  | 4, 3 => 1\n  | 4, 4 => 0\n  | 4, 5 => 2\n  | 4, 6 => 3\n  | 5, 0 => 5\n  | 5, 1 => 3\n  | 5, 2 => 0\n  | 5, 3 => 6\n  | 5, 4 => 2\n  | 5, 5 => 4\n  | 5, 6 => 1\n  | x, 0 => 6\n  | x, 1 => 5\n  | x, 2 => 4\n  | x, 3 => 0\n  | x, 4 => 3\n  | x, 5 => 1\n  | x, x_1 => 2;\nlet rinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 6\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 2\n  | 1, 4 => 3\n  | 1, 5 => 4\n  | 1, x => 5\n  | 2, 0 => 1\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 5\n  | 2, 4 => 6\n  | 2, 5 => 3\n  | 2, x => 4\n  | 3, 0 => 5\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 6\n  | 3, x => 2\n  | 4, 0 => 4\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 2\n  | 4, x => 1\n  | 5, 0 => 2\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 1\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 3\n  | x, 0 => 3\n  | x, 1 => 5\n  | x, 2 => 6\n  | x, 3 => 4\n  | x, 4 => 2\n  | x, 5 => 1\n  | x, x_1 => 0;\nlet cinv := fun (a b : Fin 7) =>\n  match (↑a : ℕ), (↑b : ℕ) with\n  | 0, 0 => 0\n  | 0, 1 => 1\n  | 0, 2 => 2\n  | 0, 3 => 3\n  | 0, 4 => 4\n  | 0, 5 => 5\n  | 0, x => 6\n  | 1, 0 => 2\n  | 1, 1 => 0\n  | 1, 2 => 1\n  | 1, 3 => 5\n  | 1, 4 => 3\n  | 1, 5 => 6\n  | 1, x => 4\n  | 2, 0 => 5\n  | 2, 1 => 2\n  | 2, 2 => 0\n  | 2, 3 => 1\n  | 2, 4 => 6\n  | 2, 5 => 4\n  | 2, x => 3\n  | 3, 0 => 6\n  | 3, 1 => 4\n  | 3, 2 => 3\n  | 3, 3 => 0\n  | 3, 4 => 1\n  | 3, 5 => 2\n  | 3, x => 5\n  | 4, 0 => 4\n  | 4, 1 => 3\n  | 4, 2 => 5\n  | 4, 3 => 6\n  | 4, 4 => 0\n  | 4, 5 => 1\n  | 4, x => 2\n  | 5, 0 => 3\n  | 5, 1 => 6\n  | 5, 2 => 4\n  | 5, 3 => 2\n  | 5, 4 => 5\n  | 5, 5 => 0\n  | 5, x => 1\n  | x, 0 => 1\n  | x, 1 => 5\n  | x, 2 => 6\n  | x, 3 => 4\n  | x, 4 => 2\n  | x, 5 => 3\n  | x, x_1 => 0;\nhave hrow := RyserTransversals.n7TotalNullWit24._proof_1;\nhave hcol := RyserTransversals.n7TotalNullWit24._proof_2;\nRyserTransversals.LatinSquare.ofInjective tbl RyserTransversals.n7TotalNullWit24._proof_3\n  RyserTransversals.n7TotalNullWit24._proof_4"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.signedSumCS",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℤ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  ∑ σ ∈ RyserTransversals.transversalFinset L, ↑(Equiv.Perm.sign σ) * RyserTransversals.symSign L σ",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  ∑ σ ∈ RyserTransversals.transversalFinset L,\n    (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ) * RyserTransversals.symSign L σ"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.signedSumRC",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℤ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) => ∑ σ ∈ RyserTransversals.transversalFinset L, ↑(Equiv.Perm.sign σ)",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  ∑ σ ∈ RyserTransversals.transversalFinset L, (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ)"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.signedSumRS",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℤ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  ∑ σ ∈ RyserTransversals.transversalFinset L, RyserTransversals.symSign L σ"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.symSign",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Equiv.Perm (Fin n) → ℤ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (σ : Equiv.Perm (Fin n)) =>\n  if h : RyserTransversals.IsTransversal L σ then ↑(Equiv.Perm.sign h.symPerm) else 0",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (σ : Equiv.Perm (Fin n)) =>\n  if h : RyserTransversals.IsTransversal L σ then (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) h.symPerm) : ℤ) else 0"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.tMM",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L | ↑(Equiv.Perm.sign σ) = -1 ∧ RyserTransversals.symSign L σ = -1}.card",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L |\n      (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ) = -1 ∧ RyserTransversals.symSign L σ = -1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.tMP",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L | ↑(Equiv.Perm.sign σ) = -1 ∧ RyserTransversals.symSign L σ = 1}.card",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L |\n      (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ) = -1 ∧ RyserTransversals.symSign L σ = 1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.tPM",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L | ↑(Equiv.Perm.sign σ) = 1 ∧ RyserTransversals.symSign L σ = -1}.card",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L |\n      (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ) = 1 ∧ RyserTransversals.symSign L σ = -1}.card"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.tPP",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L | ↑(Equiv.Perm.sign σ) = 1 ∧ RyserTransversals.symSign L σ = 1}.card",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) =>\n  {σ ∈ RyserTransversals.transversalFinset L |\n      (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ) = 1 ∧ RyserTransversals.symSign L σ = 1}.card"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.translateCyclic.eq_1",
+          "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (r₀ c₀ : Fin n), RyserTransversals.translateCyclic L r₀ c₀ = RyserTransversals.LatinSquare.ofInjective (fun (i j : Fin n) => (Equiv.symm (RyserTransversals.cyclicShiftPerm n r₀) * Equiv.symm (RyserTransversals.cyclicShiftPerm n c₀) : Fin n → Fin n) (L.entry ((RyserTransversals.cyclicShiftPerm n r₀ : Fin n → Fin n) i) ((RyserTransversals.cyclicShiftPerm n c₀ : Fin n → Fin n) j))) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.translateCyclic",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Fin n → Fin n → RyserTransversals.LatinSquare n",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r₀ c₀ : Fin n) =>\n  let shR := RyserTransversals.cyclicShiftPerm n r₀;\n  let shC := RyserTransversals.cyclicShiftPerm n c₀;\n  let shS := Equiv.symm (RyserTransversals.cyclicShiftPerm n r₀) * Equiv.symm (RyserTransversals.cyclicShiftPerm n c₀);\n  RyserTransversals.LatinSquare.ofInjective (fun (i j : Fin n) => shS (L.entry (shR i) (shC j))) ⋯ ⋯",
+      "value_typed": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (r₀ c₀ : Fin n) =>\n  let shR := RyserTransversals.cyclicShiftPerm n r₀;\n  let shC := RyserTransversals.cyclicShiftPerm n c₀;\n  let shS := Equiv.symm (RyserTransversals.cyclicShiftPerm n r₀) * Equiv.symm (RyserTransversals.cyclicShiftPerm n c₀);\n  RyserTransversals.LatinSquare.ofInjective\n    (fun (i j : Fin n) => (shS : Fin n → Fin n) (L.entry ((shR : Fin n → Fin n) i) ((shC : Fin n → Fin n) j))) ⋯ ⋯"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.transversalCount",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) => (RyserTransversals.transversalFinset L).card"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.transversalFinset",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → Finset (Equiv.Perm (Fin n))",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) => {σ : Equiv.Perm (Fin n) | RyserTransversals.IsTransversal L σ}"
+    },
+    {
+      "equations": [
+        {
+          "name": "RyserTransversals.turnIntercalate.eq_1",
+          "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L), RyserTransversals.turnIntercalate L I = RyserTransversals.LatinSquare.ofInjective (fun (r c : Fin n) => if r = I.r1 ∧ c = I.c1 ∨ r = I.r2 ∧ c = I.c2 then L.entry I.r1 I.c2 else if r = I.r1 ∧ c = I.c2 ∨ r = I.r2 ∧ c = I.c1 then L.entry I.r1 I.c1 else L.entry r c) ⋯ ⋯"
+        }
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.turnIntercalate",
+      "type": "{n : ℕ} → (L : RyserTransversals.LatinSquare n) → RyserTransversals.Intercalate L → RyserTransversals.LatinSquare n",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L) =>\n  let s1 := L.entry I.r1 I.c1;\n  let s2 := L.entry I.r1 I.c2;\n  let f := fun (r c : Fin n) =>\n    if r = I.r1 ∧ c = I.c1 ∨ r = I.r2 ∧ c = I.c2 then s2\n    else if r = I.r1 ∧ c = I.c2 ∨ r = I.r2 ∧ c = I.c1 then s1 else L.entry r c;\n  RyserTransversals.LatinSquare.ofInjective f ⋯ ⋯"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "RyserTransversals.vandermonde",
+      "type": "ℕ → ℤ",
+      "value": "fun (n : ℕ) => ∏ p : Fin n × Fin n with p.1 < p.2, (↑↑p.2 - ↑↑p.1)",
+      "value_typed": "fun (n : ℕ) => ∏ p : Fin n × Fin n with p.1 < p.2, ((↑(↑p.2 : ℕ) : ℤ) - (↑(↑p.1 : ℕ) : ℤ))"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.z2DefectCount",
+      "type": "{n : ℕ} → RyserTransversals.LatinSquare n → (Fin n → ZMod 2) → (Fin n → ZMod 2) → (Fin n → ZMod 2) → ℕ",
+      "value": "fun {n : ℕ} (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → ZMod 2) =>\n  {p : Fin n × Fin n | α p.1 + β p.2 ≠ γ (L.entry p.1 p.2)}.card"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.z2TargetOdd",
+      "type": "{n : ℕ} → (Fin n → ZMod 2) → (Fin n → ZMod 2) → (Fin n → ZMod 2) → Prop",
+      "value": "fun {n : ℕ} (α β γ : Fin n → ZMod 2) => RyserTransversals.deltaTarget α β γ = 1"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.z4HalfWitness",
+      "type": "Fin 4 × Fin 4 → ℚ",
+      "value": "fun (p : Fin 4 × Fin 4) => if p ∈ {(0, 1), (0, 3), (1, 0), (1, 1), (3, 0), (3, 3)} then 1 / 2 else 0"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.z4LineCG1Weight",
+      "type": "Fin 4 × Fin 4 → ℤ",
+      "value": "fun (p : Fin 4 × Fin 4) => if p ∈ {(0, 0), (0, 1), (1, 0)} then 0 else if p = (3, 3) then 2 else 1"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.z4S9",
+      "type": "Finset (Fin 4 × Fin 4)",
+      "value": "{(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (2, 0), (3, 0), (3, 3)}"
+    },
+    {
+      "kind": "def",
+      "name": "RyserTransversals.z4S9CG1Witness",
+      "type": "Fin 4 × Fin 4 → ℚ",
+      "value": "fun (p : Fin 4 × Fin 4) =>\n  if p ∈ {(0, 1), (0, 3), (1, 0), (1, 1), (3, 0), (3, 3)} then 7 / 26\n  else if p ∈ {(0, 0), (0, 2), (2, 0)} then 2 / 13 else 0"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "RyserTransversals.IsOrthogonalMate.transversalCount_ge_sub_hammingDist",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RyserTransversals.LatinSquare.IsReduced",
+      "details": [
+        "IsReduced"
+      ],
+      "kind": "shadows_library_name"
+    },
+    {
+      "declaration": "RyserTransversals.cg1_pclique_z4_le_32_9",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.cg1_pline_z4_le_24_7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.clique_lp_collapse",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.cyclicShiftPerm",
+      "details": [
+        "HSub.hSub at Fin"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "RyserTransversals.cyclicSquare_even_partialTransversal_card_le",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RyserTransversals.defectQuad_max_lower_bound",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Int"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RyserTransversals.groupMateOfEquiv",
+      "details": [
+        "Inv.inv"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.minZ2Defect",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.minZ2Defect",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "RyserTransversals.odd_group_cayley_transversalCount_ge_sub_hamming",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RyserTransversals.s9_cg1_witness_separates",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.transversalCount_ge_sub_hammingDist_of_disjoint",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RyserTransversals.z4HalfWitness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.z4S9CG1Witness",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RyserTransversals.z4_cg1_hierarchy_strict_and_tight",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "RyserTransversals.F21_nonabelian",
+      "statement": "∃ (x : RyserTransversals.F21) (y : RyserTransversals.F21), x * y ≠ y * x",
+      "statement_sha256": "5a5fc235479acc95ce64b07289dfb36f1e65c98c5ca3594b4ea78c0fa79d3369"
+    },
+    {
+      "name": "RyserTransversals.IsOrthogonalMate.transversalCount_ge_sub_hammingDist",
+      "statement": "∀ {n : ℕ} {L M : RyserTransversals.LatinSquare n}, RyserTransversals.IsOrthogonalMate L M → ∀ (L' : RyserTransversals.LatinSquare n), n - L.hammingDist L' ≤ RyserTransversals.transversalCount L'",
+      "statement_sha256": "4dbd19815d843d03b8b6563f37523edcb08b56de2048771ef56531530e84d5a0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "RyserTransversals.best_wanless_4point_sums",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), ↑(RyserTransversals.transversalCount L) = ↑(RyserTransversals.tPP L) + ↑(RyserTransversals.tPM L) + ↑(RyserTransversals.tMP L) + ↑(RyserTransversals.tMM L) ∧ RyserTransversals.signedSumRC L = ↑(RyserTransversals.tPP L) + ↑(RyserTransversals.tPM L) - ↑(RyserTransversals.tMP L) - ↑(RyserTransversals.tMM L) ∧ RyserTransversals.signedSumRS L = ↑(RyserTransversals.tPP L) - ↑(RyserTransversals.tPM L) + ↑(RyserTransversals.tMP L) - ↑(RyserTransversals.tMM L) ∧ RyserTransversals.signedSumCS L = ↑(RyserTransversals.tPP L) - ↑(RyserTransversals.tPM L) - ↑(RyserTransversals.tMP L) + ↑(RyserTransversals.tMM L)",
+      "statement_sha256": "b81ee52cabcad16adec01803734fa9951d94a95ca4d50a3b84bce843ee67c5f1",
+      "statement_typed": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), (↑(RyserTransversals.transversalCount L) : ℤ) = (↑(RyserTransversals.tPP L) : ℤ) + (↑(RyserTransversals.tPM L) : ℤ) + (↑(RyserTransversals.tMP L) : ℤ) + (↑(RyserTransversals.tMM L) : ℤ) ∧ RyserTransversals.signedSumRC L = (↑(RyserTransversals.tPP L) : ℤ) + (↑(RyserTransversals.tPM L) : ℤ) - (↑(RyserTransversals.tMP L) : ℤ) - (↑(RyserTransversals.tMM L) : ℤ) ∧ RyserTransversals.signedSumRS L = (↑(RyserTransversals.tPP L) : ℤ) - (↑(RyserTransversals.tPM L) : ℤ) + (↑(RyserTransversals.tMP L) : ℤ) - (↑(RyserTransversals.tMM L) : ℤ) ∧ RyserTransversals.signedSumCS L = (↑(RyserTransversals.tPP L) : ℤ) - (↑(RyserTransversals.tPM L) : ℤ) - (↑(RyserTransversals.tMP L) : ℤ) + (↑(RyserTransversals.tMM L) : ℤ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "RyserTransversals.best_wanless_walsh_hadamard",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), 4 * ↑(RyserTransversals.tPP L) = ↑(RyserTransversals.transversalCount L) + RyserTransversals.signedSumRC L + RyserTransversals.signedSumRS L + RyserTransversals.signedSumCS L ∧ 4 * ↑(RyserTransversals.tPM L) = ↑(RyserTransversals.transversalCount L) + RyserTransversals.signedSumRC L - RyserTransversals.signedSumRS L - RyserTransversals.signedSumCS L ∧ 4 * ↑(RyserTransversals.tMP L) = ↑(RyserTransversals.transversalCount L) - RyserTransversals.signedSumRC L + RyserTransversals.signedSumRS L - RyserTransversals.signedSumCS L ∧ 4 * ↑(RyserTransversals.tMM L) = ↑(RyserTransversals.transversalCount L) - RyserTransversals.signedSumRC L - RyserTransversals.signedSumRS L + RyserTransversals.signedSumCS L",
+      "statement_sha256": "1932d558f24b851015f6fac83e9a4c2a22fd9817f67b2999c23062d40dcb1f57",
+      "statement_typed": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), 4 * (↑(RyserTransversals.tPP L) : ℤ) = (↑(RyserTransversals.transversalCount L) : ℤ) + RyserTransversals.signedSumRC L + RyserTransversals.signedSumRS L + RyserTransversals.signedSumCS L ∧ 4 * (↑(RyserTransversals.tPM L) : ℤ) = (↑(RyserTransversals.transversalCount L) : ℤ) + RyserTransversals.signedSumRC L - RyserTransversals.signedSumRS L - RyserTransversals.signedSumCS L ∧ 4 * (↑(RyserTransversals.tMP L) : ℤ) = (↑(RyserTransversals.transversalCount L) : ℤ) - RyserTransversals.signedSumRC L + RyserTransversals.signedSumRS L - RyserTransversals.signedSumCS L ∧ 4 * (↑(RyserTransversals.tMM L) : ℤ) = (↑(RyserTransversals.transversalCount L) : ℤ) - RyserTransversals.signedSumRC L - RyserTransversals.signedSumRS L + RyserTransversals.signedSumCS L"
+    },
+    {
+      "name": "RyserTransversals.card_F21",
+      "statement": "Fintype.card RyserTransversals.F21 = 21",
+      "statement_sha256": "d1ad857d6cbdfb6a294b2de0655f33c26fcdecd597369b79e8b51c0d3dc180c0"
+    },
+    {
+      "name": "RyserTransversals.cayleySquare_odd_has_orthogonalMate",
+      "statement": "∀ (G : Type u_1) [inst : Group G] [inst_1 : Fintype G], Odd (Fintype.card G) → ∃ (M : RyserTransversals.LatinSquare (Fintype.card G)), RyserTransversals.IsOrthogonalMate (RyserTransversals.cayleySquare G) M",
+      "statement_sha256": "f2d0b89f0c3db7db9ec543ed4b6589381a0c09b08c3e0d08cca832c036275be2"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "name": "RyserTransversals.cg1_cut_sound",
+      "statement": "∀ {E : Type u_1} [inst : Fintype E] {P : (E → ℚ) → Prop} (a : E → ℤ) (b : ℚ), (∀ (y : E → ℚ), P y → ∑ e : E, ↑(a e) * y e ≤ b) → ∀ {x : E → ℚ}, P x → RyserTransversals.IsIntegerPoint x → ∑ e : E, ↑(a e) * x e ≤ ↑⌊b⌋",
+      "statement_sha256": "da671544a03446885cf3b2a5f95dbadc3b62bff9d8b58acd286c215e09ef6d32",
+      "statement_typed": "∀ {E : Type u_1} [inst : Fintype E] {P : (E → ℚ) → Prop} (a : E → ℤ) (b : ℚ), (∀ (y : E → ℚ), P y → ∑ e : E, (↑(a e) : ℚ) * y e ≤ b) → ∀ {x : E → ℚ}, P x → RyserTransversals.IsIntegerPoint x → ∑ e : E, (↑(a e) : ℚ) * x e ≤ (↑⌊b⌋ : ℚ)"
+    },
+    {
+      "name": "RyserTransversals.cg1_pclique_z4_le_32_9",
+      "statement": "∀ {x : Fin 4 × Fin 4 → ℚ}, RyserTransversals.InCG1 (RyserTransversals.InPClique (RyserTransversals.cyclicSquare 4)) x → ∑ p : Fin 4 × Fin 4, x p ≤ 32 / 9",
+      "statement_sha256": "b9705e869dea2fa6c8a0781f09bdfc85227ecbfdc9ba8b018f8ab6a9c576a612"
+    },
+    {
+      "name": "RyserTransversals.cg1_pline_z4_le_24_7",
+      "statement": "∀ {x : Fin 4 × Fin 4 → ℚ}, RyserTransversals.InCG1 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x → ∑ p : Fin 4 × Fin 4, x p ≤ 24 / 7",
+      "statement_sha256": "9576eecc63b8cfc626680fa8b3acfd9162c6235ea50ffe9d29f7b07279d57f65"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "RyserTransversals.clique_lp_collapse",
+      "statement": "∀ {n : ℕ}, 4 ≤ n → ∀ (L : RyserTransversals.LatinSquare n), (∀ (x : Fin n × Fin n → ℚ), RyserTransversals.InPLine L x → ∑ p : Fin n × Fin n, x p ≤ ↑n) ∧ (∀ (x : Fin n × Fin n → ℚ), RyserTransversals.InPClique L x → ∑ p : Fin n × Fin n, x p ≤ ↑n) ∧ (RyserTransversals.InPClique L fun (x : Fin n × Fin n) => 1 / ↑n) ∧ ∑ _p : Fin n × Fin n, 1 / ↑n = ↑n",
+      "statement_sha256": "7362bff033a373db7235c37c1edad869268a48bd89741ff2ec4d9167e559a58f",
+      "statement_typed": "∀ {n : ℕ}, 4 ≤ n → ∀ (L : RyserTransversals.LatinSquare n), (∀ (x : Fin n × Fin n → ℚ), RyserTransversals.InPLine L x → ∑ p : Fin n × Fin n, x p ≤ (↑n : ℚ)) ∧ (∀ (x : Fin n × Fin n → ℚ), RyserTransversals.InPClique L x → ∑ p : Fin n × Fin n, x p ≤ (↑n : ℚ)) ∧ (RyserTransversals.InPClique L fun (x : Fin n × Fin n) => 1 / (↑n : ℚ)) ∧ ∑ _p : Fin n × Fin n, 1 / (↑n : ℚ) = (↑n : ℚ)"
+    },
+    {
+      "name": "RyserTransversals.cofactorCS_translateCyclic_eq",
+      "statement": "∀ {n : ℕ} [inst : NeZero n], Odd n → ∀ (L : RyserTransversals.LatinSquare n) (r₀ c₀ : Fin n), RyserTransversals.cofactorCS (RyserTransversals.translateCyclic L r₀ c₀) 0 0 = RyserTransversals.cofactorCS L r₀ c₀",
+      "statement_sha256": "151bdad684834cfd988c487945c1fce17b806bb9d7da62cf772e6776d2e3b452"
+    },
+    {
+      "name": "RyserTransversals.conflict_clique_card_le_max_four",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (Q : Finset (Fin n × Fin n)), RyserTransversals.IsConflictClique L Q → Q.card ≤ max n 4",
+      "statement_sha256": "ac32309188bca69833faa1a71901d91da27a688e185de67a3d2d6271484a40ca"
+    },
+    {
+      "name": "RyserTransversals.cyclicSquare8_nu_eq_seven",
+      "statement": "RyserTransversals.transversalCount (RyserTransversals.cyclicSquare 8) = 0 ∧ (∃ (S : Finset (Fin 8 × Fin 8)), RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 8) S ∧ S.card = 7) ∧ ∀ (S : Finset (Fin 8 × Fin 8)), RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 8) S → S.card ≤ 7",
+      "statement_sha256": "6adf58cff6f99888667cc2313ba5c8b631a4ea176b596bba8e538a5ca87de894"
+    },
+    {
+      "name": "RyserTransversals.cyclicSquare_even_no_transversal",
+      "statement": "∀ (k : ℕ), 1 ≤ k → RyserTransversals.transversalCount (RyserTransversals.cyclicSquare (2 * k)) = 0",
+      "statement_sha256": "1119fe8458ce7eb2ffd3313bfce86902209c731d9eb885e568ffd0300d4f34f8"
+    },
+    {
+      "name": "RyserTransversals.cyclicSquare_even_partialTransversal_card_le",
+      "statement": "∀ (k : ℕ), 1 ≤ k → ∀ (S : Finset (Fin (2 * k) × Fin (2 * k))), RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare (2 * k)) S → S.card ≤ 2 * k - 1",
+      "statement_sha256": "d3cc0cd9adc5ac541d6d90bc0eb9fb0dbd3ddd5ba391d7506946749445d241b3"
+    },
+    {
+      "name": "RyserTransversals.cyclicSquare_odd_has_transversal",
+      "statement": "∀ (k : ℕ), RyserTransversals.HasTransversal (RyserTransversals.cyclicSquare (2 * k + 1))",
+      "statement_sha256": "9ea0d7dd85455209972e7b37cc8751dcc1aee2cc1965944f39922cac6ba54378"
+    },
+    {
+      "name": "RyserTransversals.cyclicSquare_odd_transversalCount_pos",
+      "statement": "∀ (k : ℕ), 0 < RyserTransversals.transversalCount (RyserTransversals.cyclicSquare (2 * k + 1))",
+      "statement_sha256": "7764ca49c31ce0a8d36e23b16534a6a72e693ac43cc5b7e4dbead526384559eb"
+    },
+    {
+      "name": "RyserTransversals.defectQuad_max_lower_bound",
+      "statement": "∀ {n U V W M : ℤ}, 3 ≤ n → n % 2 = 1 → U % 2 = 1 → V % 2 = 1 → W % 2 = 1 → |U| ≤ n → |V| ≤ n → |W| ≤ n → (U + V + W) % 4 = (3 * n - 2) % 4 → RyserTransversals.defectQuad n U V W ≤ M → RyserTransversals.defectQuad n (-U) (-V) W ≤ M → RyserTransversals.defectQuad n (-U) V (-W) ≤ M → RyserTransversals.defectQuad n U (-V) (-W) ≤ M → (if n % 4 = 1 then n + 1 else 2 * n) ≤ M",
+      "statement_sha256": "99546897db1e8cb51fb0d59927257e71c95309ada44aa4c733d33396f4dbf5a5"
+    },
+    {
+      "name": "RyserTransversals.delta_lemma_obstruction",
+      "statement": "∀ {n : ℕ} {A : Type u_1} [inst : AddCommGroup A] (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → A), RyserTransversals.IsZeroDefectDelta L α β γ → RyserTransversals.deltaTarget α β γ ≠ 0 → RyserTransversals.transversalCount L = 0",
+      "statement_sha256": "dff5ea277c197362cb5650b2bb40927b3d46e642812e503d72973f0682abf57c"
+    },
+    {
+      "name": "RyserTransversals.delta_zero_defect_odd_no_go",
+      "statement": "∀ {n : ℕ} {A : Type u_1} [inst : AddCommGroup A], Odd n → ∀ (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → A), RyserTransversals.IsZeroDefectDelta L α β γ → RyserTransversals.deltaTarget α β γ = 0",
+      "statement_sha256": "c00077e80865fc3662b97b7ca891c3a4e7101b880be0faa680edfa65c8390e0f"
+    },
+    {
+      "name": "RyserTransversals.exists_unchanged_row_and_col_of_hamming_lt_two_mul",
+      "statement": "∀ {n : ℕ} (L L' : RyserTransversals.LatinSquare n), L.hammingDist L' < 2 * n → (∃ (r₀ : Fin n), ∀ (c : Fin n), L'.entry r₀ c = L.entry r₀ c) ∧ ∃ (c₀ : Fin n), ∀ (r : Fin n), L'.entry r c₀ = L.entry r c₀",
+      "statement_sha256": "fb1f66d07305a0b465d5cfdd45f515cc85885c6cc93cca27c37bc6932fb61afe"
+    },
+    {
+      "name": "RyserTransversals.f21_orthogonalMate_and_no_intercalate",
+      "statement": "RyserTransversals.IsOrthogonalMate (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv) (RyserTransversals.groupMateOfEquiv RyserTransversals.f21Equiv) ∧ ∀ (r₁ r₂ c₁ c₂ : Fin 21), r₁ ≠ r₂ → c₁ ≠ c₂ → (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₁ c₁ = (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₂ c₂ → (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₁ c₂ = (RyserTransversals.cayleySquareOfEquiv RyserTransversals.f21Equiv).entry r₂ c₁ → False",
+      "statement_sha256": "7ab208c6046274dd94c32be1e936c87cd509e428deb344dd1ec087f28b7fe8c1"
+    },
+    {
+      "name": "RyserTransversals.finite_witnesses_le7_certified",
+      "statement": "RyserTransversals.transversalCount RyserTransversals.kleinFourSquare = 8 ∧ RyserTransversals.bachelorCellCount RyserTransversals.n5NonGroup = 12 ∧ RyserTransversals.transversalCount RyserTransversals.n7LS7mu = 3 ∧ RyserTransversals.bachelorCellCount RyserTransversals.n7LS7mu = 36 ∧ RyserTransversals.transversalCount RyserTransversals.n7Flip1 = 21 ∧ RyserTransversals.transversalCount RyserTransversals.n7EvenPos = 30",
+      "statement_sha256": "4c4b1c5ecc6f3b62db79bcc318ade4aa3c1db8d87cd97e808ee5f9a5ad54bd97"
+    },
+    {
+      "name": "RyserTransversals.hetero15Witness_transversalCount_ge_405",
+      "statement": "405 ≤ RyserTransversals.transversalCount RyserTransversals.hetero15Witness",
+      "statement_sha256": "1dc63d8c8b247fbe483a377a7c8a486b0ae29b986211cfec029ba04efe13b319"
+    },
+    {
+      "name": "RyserTransversals.heteroExt_transversalCount_ge",
+      "statement": "∀ {m k : ℕ}, 0 < k → ∀ (A : RyserTransversals.LatinSquare m) (B : Fin m → Fin m → RyserTransversals.LatinSquare k), ∑ σA ∈ RyserTransversals.transversalFinset A, ∏ i : Fin m, RyserTransversals.transversalCount (B i (σA i)) ≤ RyserTransversals.transversalCount (RyserTransversals.heteroExt A B)",
+      "statement_sha256": "780ad80601c346b3e9b6b3eebd524513339a3989570f6511b74fc9c0c5fc16f2",
+      "statement_typed": "∀ {m k : ℕ}, 0 < k → ∀ (A : RyserTransversals.LatinSquare m) (B : Fin m → Fin m → RyserTransversals.LatinSquare k), ∑ σA ∈ RyserTransversals.transversalFinset A, ∏ i : Fin m, RyserTransversals.transversalCount (B i ((σA : Fin m → Fin m) i)) ≤ RyserTransversals.transversalCount (RyserTransversals.heteroExt A B)"
+    },
+    {
+      "name": "RyserTransversals.inPClique_imp_inPLine",
+      "statement": "∀ {n : ℕ} {L : RyserTransversals.LatinSquare n} {x : Fin n × Fin n → ℚ}, RyserTransversals.InPClique L x → RyserTransversals.InPLine L x",
+      "statement_sha256": "a833839ee4d5a4139c24371aff963dde3c244fcfebf4ab8efb97de8d8b46cede"
+    },
+    {
+      "name": "RyserTransversals.intPoint_mem_inCG1",
+      "statement": "∀ {E : Type u_1} [inst : Fintype E] {P : (E → ℚ) → Prop} {x : E → ℚ}, P x → RyserTransversals.IsIntegerPoint x → RyserTransversals.InCG1 P x",
+      "statement_sha256": "75ea25df69f7b5225e4180f41f4daf07541e2763dcdf34911b9c209802b390f7"
+    },
+    {
+      "name": "RyserTransversals.intercalateCount_cyclic_even",
+      "statement": "∀ (m : ℕ), RyserTransversals.intercalateCount (RyserTransversals.cyclicSquare (2 * m)) = m * m",
+      "statement_sha256": "564a739c5fef4acb4b24e2442a2cb52d70125cf729edbc6d49661af04976fef8"
+    },
+    {
+      "name": "RyserTransversals.intercalate_k2_empty",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L) (σ : Equiv.Perm (Fin n)), RyserTransversals.IsTransversal L σ → ¬((σ I.r1 = I.c1 ∨ σ I.r1 = I.c2) ∧ (σ I.r2 = I.c1 ∨ σ I.r2 = I.c2))",
+      "statement_sha256": "30b356f49f959f097d969b109bba396df10f94f9e6771b9d7f62806488d47649",
+      "statement_typed": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L) (σ : Equiv.Perm (Fin n)), RyserTransversals.IsTransversal L σ → ¬(((σ : Fin n → Fin n) I.r1 = I.c1 ∨ (σ : Fin n → Fin n) I.r1 = I.c2) ∧ ((σ : Fin n → Fin n) I.r2 = I.c1 ∨ (σ : Fin n → Fin n) I.r2 = I.c2))"
+    },
+    {
+      "name": "RyserTransversals.isotopy_preserves_transversalCount_and_abs_sums",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (πr πc πs : Equiv.Perm (Fin n)),\n  have L' := RyserTransversals.applyIsotopy L πr πc πs;\n  RyserTransversals.transversalCount L' = RyserTransversals.transversalCount L ∧ |RyserTransversals.signedSumRC L'| = |RyserTransversals.signedSumRC L| ∧ |RyserTransversals.signedSumRS L'| = |RyserTransversals.signedSumRS L| ∧ |RyserTransversals.signedSumCS L'| = |RyserTransversals.signedSumCS L|",
+      "statement_sha256": "c9d30460c70c48711dbbad94d2cf9195a34fe2b7e6e1aca0180bd30ad792ab4e"
+    },
+    {
+      "name": "RyserTransversals.ls9FewTrans_transversalCount_eq_68",
+      "statement": "RyserTransversals.transversalCount RyserTransversals.ls9FewTrans = 68",
+      "statement_sha256": "629652611f34a6617705bf2849981bcc60f576734f1d040151ad563a7063c37c"
+    },
+    {
+      "name": "RyserTransversals.minZ2Defect_values_le_21",
+      "statement": "List.map RyserTransversals.minZ2Defect [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21] = [1, 3, 3, 7, 5, 11, 7, 15, 9, 19, 11]",
+      "statement_sha256": "9c4993224bad33e40a8c6e134443980af9c48162a4a93436bfd17f126b7268d8"
+    },
+    {
+      "name": "RyserTransversals.n7TotalNullWit16_certified",
+      "statement": "RyserTransversals.transversalCount RyserTransversals.n7TotalNullWit16 = 16 ∧ RyserTransversals.signedSumRC RyserTransversals.n7TotalNullWit16 = 0 ∧ RyserTransversals.signedSumRS RyserTransversals.n7TotalNullWit16 = 0 ∧ RyserTransversals.signedSumCS RyserTransversals.n7TotalNullWit16 = 0 ∧ RyserTransversals.tPP RyserTransversals.n7TotalNullWit16 = 4 ∧ RyserTransversals.tPM RyserTransversals.n7TotalNullWit16 = 4 ∧ RyserTransversals.tMP RyserTransversals.n7TotalNullWit16 = 4 ∧ RyserTransversals.tMM RyserTransversals.n7TotalNullWit16 = 4 ∧ RyserTransversals.bachelorCellCount RyserTransversals.n7TotalNullWit16 = 3 ∧ RyserTransversals.intercalateCount RyserTransversals.n7TotalNullWit16 = 16",
+      "statement_sha256": "8a835b3bb3de210caf4f4c8768e73aa49169a4a25aaca34a59391bbf2aee7b33"
+    },
+    {
+      "name": "RyserTransversals.n7TotalNullWit24_certified",
+      "statement": "RyserTransversals.transversalCount RyserTransversals.n7TotalNullWit24 = 24 ∧ RyserTransversals.signedSumRC RyserTransversals.n7TotalNullWit24 = 0 ∧ RyserTransversals.signedSumRS RyserTransversals.n7TotalNullWit24 = 0 ∧ RyserTransversals.signedSumCS RyserTransversals.n7TotalNullWit24 = 0 ∧ RyserTransversals.tPP RyserTransversals.n7TotalNullWit24 = 6 ∧ RyserTransversals.tPM RyserTransversals.n7TotalNullWit24 = 6 ∧ RyserTransversals.tMP RyserTransversals.n7TotalNullWit24 = 6 ∧ RyserTransversals.tMM RyserTransversals.n7TotalNullWit24 = 6 ∧ RyserTransversals.bachelorCellCount RyserTransversals.n7TotalNullWit24 = 0 ∧ RyserTransversals.intercalateCount RyserTransversals.n7TotalNullWit24 = 15",
+      "statement_sha256": "91d0ada8069d9118dfc7223e7cf7f54999eb0d118c6d3e18525240840195dc5b"
+    },
+    {
+      "name": "RyserTransversals.nonline_conflict_clique_card_le_four",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (Q : Finset (Fin n × Fin n)), RyserTransversals.IsConflictClique L Q → ¬RyserTransversals.IsLineSubset L Q → Q.card ≤ 4",
+      "statement_sha256": "03f5f6371eb77c5d27a209efd476b3b2753b23dc5c417dafb9a9dd3996d1fa80"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "RyserTransversals.odd_cyclic_dvd_signedSumCS",
+      "statement": "∀ {n : ℕ}, Odd n → ↑n ∣ RyserTransversals.signedSumCS (RyserTransversals.cyclicSquare n)",
+      "statement_sha256": "958a6fcfd82e1b0062cb8c91c3d0b756b50dd5a5aee568d0aa909156c0ed116c",
+      "statement_typed": "∀ {n : ℕ}, Odd n → (↑n : ℤ) ∣ RyserTransversals.signedSumCS (RyserTransversals.cyclicSquare n)"
+    },
+    {
+      "name": "RyserTransversals.odd_group_cayley_no_intercalate",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {n : ℕ}, Odd (Fintype.card G) → ∀ (e : Fin n ≃ G) (r₁ r₂ c₁ c₂ : Fin n), r₁ ≠ r₂ → c₁ ≠ c₂ → (RyserTransversals.cayleySquareOfEquiv e).entry r₁ c₁ = (RyserTransversals.cayleySquareOfEquiv e).entry r₂ c₂ → (RyserTransversals.cayleySquareOfEquiv e).entry r₁ c₂ = (RyserTransversals.cayleySquareOfEquiv e).entry r₂ c₁ → False",
+      "statement_sha256": "58e3e257f063e9797ad83fa418227a0ebdbb0bacbd6eed91ea69360e4513027b"
+    },
+    {
+      "name": "RyserTransversals.odd_group_cayley_orthogonalMate",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {n : ℕ}, Odd (Fintype.card G) → ∀ (e : Fin n ≃ G), RyserTransversals.IsOrthogonalMate (RyserTransversals.cayleySquareOfEquiv e) (RyserTransversals.groupMateOfEquiv e)",
+      "statement_sha256": "f12a237cd3831dcf7698e3c947b39caad976ac69052427864d4dfa49db5d8294"
+    },
+    {
+      "name": "RyserTransversals.odd_group_cayley_transversalCount_ge_sub_hamming",
+      "statement": "∀ {G : Type u_1} [inst : Group G] [inst_1 : Fintype G] {n : ℕ}, Odd (Fintype.card G) → ∀ (e : Fin n ≃ G) (L' : RyserTransversals.LatinSquare n), n - (RyserTransversals.cayleySquareOfEquiv e).hammingDist L' ≤ RyserTransversals.transversalCount L'",
+      "statement_sha256": "bdf5f90be22a77b85de4e832f8239a0ad85df6a1fafcabee78c2aaaec0eb6d39"
+    },
+    {
+      "name": "RyserTransversals.odd_group_sq_bijective",
+      "statement": "∀ (G : Type u_1) [inst : Group G] [inst_1 : Fintype G], Odd (Fintype.card G) → Function.Bijective fun (g : G) => g * g",
+      "statement_sha256": "6c87db78570a6e0ea5ff150c242d85a17f7b3c01822a43d3aa91083863c16ccf"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "name": "RyserTransversals.pline_obj_le_n",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) {x : Fin n × Fin n → ℚ}, RyserTransversals.InPLine L x → ∑ p : Fin n × Fin n, x p ≤ ↑n",
+      "statement_sha256": "9d89a7331251b8de37afcdd890f0f7c39fd8123f4152a6340876c43ec066e005",
+      "statement_typed": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) {x : Fin n × Fin n → ℚ}, RyserTransversals.InPLine L x → ∑ p : Fin n × Fin n, x p ≤ (↑n : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "RyserTransversals.prime_not_dvd_vandermonde",
+      "statement": "∀ {p : ℕ}, Nat.Prime p → ¬↑p ∣ RyserTransversals.vandermonde p",
+      "statement_sha256": "c205159eadef4b97e4c737c6e3ac39865954d4fd5a855bee6ea660179e1e8540",
+      "statement_typed": "∀ {p : ℕ}, Nat.Prime p → ¬(↑p : ℤ) ∣ RyserTransversals.vandermonde p"
+    },
+    {
+      "name": "RyserTransversals.rowSymConj_preserves_transversalCount_and_swaps_sums",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), RyserTransversals.transversalCount L.rowSymConj = RyserTransversals.transversalCount L ∧ RyserTransversals.signedSumRC L.rowSymConj = RyserTransversals.signedSumCS L ∧ RyserTransversals.signedSumRS L.rowSymConj = RyserTransversals.signedSumRS L ∧ RyserTransversals.signedSumCS L.rowSymConj = RyserTransversals.signedSumRC L",
+      "statement_sha256": "187157e0e1985481625976f3be09179848235f065f252faf80456286c359f837"
+    },
+    {
+      "name": "RyserTransversals.s9_cg1_witness_separates",
+      "statement": "RyserTransversals.InCG1 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) RyserTransversals.z4S9CG1Witness ∧ ∑ p ∈ RyserTransversals.z4S9, RyserTransversals.z4S9CG1Witness p = 27 / 13 ∧ 2 < ∑ p ∈ RyserTransversals.z4S9, RyserTransversals.z4S9CG1Witness p",
+      "statement_sha256": "f61a7422d36b823c73083831aaafb0e253a0a030b4b3c09592172ca09ec47a34"
+    },
+    {
+      "name": "RyserTransversals.s9_exact_cg_rank_two_over_pline_z4",
+      "statement": "(∃ (x : Fin 4 × Fin 4 → ℚ), RyserTransversals.InCG1 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x ∧ 2 < ∑ p ∈ RyserTransversals.z4S9, x p) ∧ ∀ (x : Fin 4 × Fin 4 → ℚ), RyserTransversals.InCG2 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x → ∑ p ∈ RyserTransversals.z4S9, x p ≤ 2",
+      "statement_sha256": "e91e30fd147acc436876c4eb0fede46384e7869998ccc8d6fa8cee0f3f2ba1d7"
+    },
+    {
+      "name": "RyserTransversals.s9_in_cg2_over_pline_z4",
+      "statement": "∀ {x : Fin 4 × Fin 4 → ℚ}, RyserTransversals.InCG2 (RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4)) x → ∑ p ∈ RyserTransversals.z4S9, x p ≤ 2",
+      "statement_sha256": "0c833466d209ba99ff88a7df369c42aceeebb5dab10e9dcaee5d6547234bd793"
+    },
+    {
+      "name": "RyserTransversals.s9_not_cg1_over_pline_z4",
+      "statement": "RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4) RyserTransversals.z4HalfWitness ∧ ∑ p ∈ RyserTransversals.z4S9, RyserTransversals.z4HalfWitness p = 3 ∧ ¬∃ (b : ℚ), (∀ (y : Fin 4 × Fin 4 → ℚ), RyserTransversals.InPLine (RyserTransversals.cyclicSquare 4) y → ∑ p ∈ RyserTransversals.z4S9, y p ≤ b) ∧ ⌊b⌋ ≤ 2",
+      "statement_sha256": "15fd2bc95a068367d5b83687e07377d40e3f6fabe6208924837f33dea0379679"
+    },
+    {
+      "name": "RyserTransversals.total_sign_null_dvd_four",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), RyserTransversals.signedSumRC L = 0 → RyserTransversals.signedSumRS L = 0 → RyserTransversals.signedSumCS L = 0 → RyserTransversals.tPP L = RyserTransversals.tPM L ∧ RyserTransversals.tPM L = RyserTransversals.tMP L ∧ RyserTransversals.tMP L = RyserTransversals.tMM L ∧ RyserTransversals.transversalCount L = 4 * RyserTransversals.tPP L ∧ 4 ∣ RyserTransversals.transversalCount L",
+      "statement_sha256": "b75dc9828e4b1c3208fb7257290f81f1f5646177b0f1245dd92762a632c9b814"
+    },
+    {
+      "name": "RyserTransversals.transpose_preserves_transversalCount_and_swaps_sums",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), RyserTransversals.transversalCount L.transpose = RyserTransversals.transversalCount L ∧ RyserTransversals.signedSumRC L.transpose = RyserTransversals.signedSumRC L ∧ RyserTransversals.signedSumRS L.transpose = RyserTransversals.signedSumCS L ∧ RyserTransversals.signedSumCS L.transpose = RyserTransversals.signedSumRS L",
+      "statement_sha256": "6953d4195b8c044dc25170c8db7c275ecbf025ec871e1ddb196fc739021de0bf"
+    },
+    {
+      "name": "RyserTransversals.transversalCount_cyclic3",
+      "statement": "RyserTransversals.transversalCount (RyserTransversals.cyclicSquare 3) = 3",
+      "statement_sha256": "bf294005fc5b095fe3be0f32b4d0147614b2710b89da3e16947c880d62184a82"
+    },
+    {
+      "name": "RyserTransversals.transversalCount_cyclic5",
+      "statement": "RyserTransversals.transversalCount (RyserTransversals.cyclicSquare 5) = 15",
+      "statement_sha256": "460518e15a5f42daa1be3ea229a3747c919b88548285fbf2fd30b31dbeb84822"
+    },
+    {
+      "name": "RyserTransversals.transversalCount_ge_sub_hammingDist_of_disjoint",
+      "statement": "∀ {n : ℕ} (L L' : RyserTransversals.LatinSquare n) (T : Fin n → Equiv.Perm (Fin n)), (∀ (a : Fin n), RyserTransversals.IsTransversal L (T a)) → (∀ (a b : Fin n), a ≠ b → ∀ (r : Fin n), (T a) r ≠ (T b) r) → n - L.hammingDist L' ≤ RyserTransversals.transversalCount L'",
+      "statement_sha256": "b6167f16daad931ac84fdb2c9b57e736425bda2143309d743194e3bcde357e1e",
+      "statement_typed": "∀ {n : ℕ} (L L' : RyserTransversals.LatinSquare n) (T : Fin n → Equiv.Perm (Fin n)), (∀ (a : Fin n), RyserTransversals.IsTransversal L (T a)) → (∀ (a b : Fin n), a ≠ b → ∀ (r : Fin n), (T a : Fin n → Fin n) r ≠ (T b : Fin n → Fin n) r) → n - L.hammingDist L' ≤ RyserTransversals.transversalCount L'"
+    },
+    {
+      "name": "RyserTransversals.transversalCount_intercalate_partition",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L), RyserTransversals.transversalCount L = (RyserTransversals.k0Transversals L I).card + (RyserTransversals.k1Transversals L I).card",
+      "statement_sha256": "4b6abef8069672b910b9eaae028cc9502bd5df519c79e758b0588b5809dba9c3"
+    },
+    {
+      "name": "RyserTransversals.transversalCount_n5NonGroup",
+      "statement": "RyserTransversals.transversalCount RyserTransversals.n5NonGroup = 3",
+      "statement_sha256": "c8c0ab20ef8d05a3632f861bedbf705ef768c4db98f98c15e68a1602aa508377"
+    },
+    {
+      "name": "RyserTransversals.turnIntercalate_hammingDist",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L), L.hammingDist (RyserTransversals.turnIntercalate L I) = 4",
+      "statement_sha256": "93540568c25843a079190b78a8a926c899939b390dbdee232c65fad0b50417cf"
+    },
+    {
+      "name": "RyserTransversals.turnIntercalate_involutive",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L), RyserTransversals.turnIntercalate (RyserTransversals.turnIntercalate L I) I.switched = L",
+      "statement_sha256": "ca0bdfb2a3b4989031e0338dcb06c08a3721552799b2685c2772b81291e20b7a"
+    },
+    {
+      "name": "RyserTransversals.turnIntercalate_k0Transversals_eq",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L), RyserTransversals.k0Transversals (RyserTransversals.turnIntercalate L I) I.switched = RyserTransversals.k0Transversals L I",
+      "statement_sha256": "234a64314bdd8467279f0adae036278e96a471ffab9bb94733ed58c3a3433011"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "RyserTransversals.turnIntercalate_transversalCount_change",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L), ↑(RyserTransversals.transversalCount (RyserTransversals.turnIntercalate L I)) - ↑(RyserTransversals.transversalCount L) = ↑(RyserTransversals.k1Transversals (RyserTransversals.turnIntercalate L I) I.switched).card - ↑(RyserTransversals.k1Transversals L I).card ∧ (RyserTransversals.k0Transversals L I).card ≤ RyserTransversals.transversalCount (RyserTransversals.turnIntercalate L I)",
+      "statement_sha256": "e7e9eb70b6705d6660dc268c8f1c12acbd302e35338dd64d1d92f9d09bb767cc",
+      "statement_typed": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n) (I : RyserTransversals.Intercalate L), (↑(RyserTransversals.transversalCount (RyserTransversals.turnIntercalate L I)) : ℤ) - (↑(RyserTransversals.transversalCount L) : ℤ) = (↑(RyserTransversals.k1Transversals (RyserTransversals.turnIntercalate L I) I.switched).card : ℤ) - (↑(RyserTransversals.k1Transversals L I).card : ℤ) ∧ (RyserTransversals.k0Transversals L I).card ≤ RyserTransversals.transversalCount (RyserTransversals.turnIntercalate L I)"
+    },
+    {
+      "name": "RyserTransversals.unreduced_to_reduced_of_hamming_lt_two_mul",
+      "statement": "∀ {n : ℕ} [inst : NeZero n] (L : RyserTransversals.LatinSquare n), L.hammingDist (RyserTransversals.cyclicSquare n) < 2 * n → ∃ (Lred : RyserTransversals.LatinSquare n), Lred.IsReduced ∧ Lred.hammingDist (RyserTransversals.cyclicSquare n) = L.hammingDist (RyserTransversals.cyclicSquare n)",
+      "statement_sha256": "d58351e9ee24a008ec69f2400382915aa3c101f28e3232b0e9dd0b5f473a8b5c"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "name": "RyserTransversals.valid_of_nonneg_multipliers",
+      "statement": "∀ {E : Type u_1} {ι : Type u_2} [inst : Fintype E] [inst_1 : Fintype ι] {P : (E → ℚ) → Prop}, (∀ (y : E → ℚ), P y → ∀ (e : E), 0 ≤ y e) → ∀ (A : ι → E → ℚ) (b u : ι → ℚ), (∀ (i : ι), 0 ≤ u i) → (∀ (y : E → ℚ), P y → ∀ (i : ι), ∑ e : E, A i e * y e ≤ b i) → ∀ (a : E → ℤ), (∀ (e : E), ↑(a e) ≤ ∑ i : ι, u i * A i e) → ∀ {x : E → ℚ}, RyserTransversals.InCG1 P x → ∑ e : E, ↑(a e) * x e ≤ ↑⌊∑ i : ι, u i * b i⌋",
+      "statement_sha256": "f1fa3d88f71a85b4bd9ed30e06a782633e55453b46312042904a8b78a99896d3",
+      "statement_typed": "∀ {E : Type u_1} {ι : Type u_2} [inst : Fintype E] [inst_1 : Fintype ι] {P : (E → ℚ) → Prop}, (∀ (y : E → ℚ), P y → ∀ (e : E), 0 ≤ y e) → ∀ (A : ι → E → ℚ) (b u : ι → ℚ), (∀ (i : ι), 0 ≤ u i) → (∀ (y : E → ℚ), P y → ∀ (i : ι), ∑ e : E, A i e * y e ≤ b i) → ∀ (a : E → ℤ), (∀ (e : E), (↑(a e) : ℚ) ≤ ∑ i : ι, u i * A i e) → ∀ {x : E → ℚ}, RyserTransversals.InCG1 P x → ∑ e : E, (↑(a e) : ℚ) * x e ≤ (↑⌊∑ i : ι, u i * b i⌋ : ℚ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "name": "RyserTransversals.vandermonde_mul_signedSumCS",
+      "statement": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), ∑ σ : Equiv.Perm (Fin n), ↑(Equiv.Perm.sign σ) * ∏ p : Fin n × Fin n with p.1 < p.2, (↑↑(L.entry p.2 (σ p.2)) - ↑↑(L.entry p.1 (σ p.1))) = RyserTransversals.vandermonde n * RyserTransversals.signedSumCS L",
+      "statement_sha256": "f1b54893b86c07cc48eeb8cb860070cffa2da1154929ccf3293a6998e7fe9d29",
+      "statement_typed": "∀ {n : ℕ} (L : RyserTransversals.LatinSquare n), ∑ σ : Equiv.Perm (Fin n), (↑((Equiv.Perm.sign : Equiv.Perm (Fin n) → ℤˣ) σ) : ℤ) * ∏ p : Fin n × Fin n with p.1 < p.2, ((↑(↑(L.entry p.2 ((σ : Fin n → Fin n) p.2)) : ℕ) : ℤ) - (↑(↑(L.entry p.1 ((σ : Fin n → Fin n) p.1)) : ℕ) : ℤ)) = RyserTransversals.vandermonde n * RyserTransversals.signedSumCS L"
+    },
+    {
+      "name": "RyserTransversals.z2_defect_lower_bound",
+      "statement": "∀ {n : ℕ}, Odd n → ∀ (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → ZMod 2), RyserTransversals.z2TargetOdd α β γ → RyserTransversals.minZ2Defect n ≤ RyserTransversals.z2DefectCount L α β γ",
+      "statement_sha256": "4e28b3f46b4cdf81cfef9515e463bf8c2ce1c275be2fd186762775025f9ce915"
+    },
+    {
+      "name": "RyserTransversals.z2_defect_tight",
+      "statement": "∀ {n : ℕ}, Odd n → ∃ (L : RyserTransversals.LatinSquare n) (α : Fin n → ZMod 2) (β : Fin n → ZMod 2) (γ : Fin n → ZMod 2), RyserTransversals.z2TargetOdd α β γ ∧ RyserTransversals.z2DefectCount L α β γ = RyserTransversals.minZ2Defect n",
+      "statement_sha256": "cbdd76b5a098270aede35c55e60efb8ec40e75630af38798658dbb528788637d"
+    },
+    {
+      "name": "RyserTransversals.z2_min_defect_dichotomy",
+      "statement": "∀ {n : ℕ}, Odd n → (∀ (L : RyserTransversals.LatinSquare n) (α β γ : Fin n → ZMod 2), RyserTransversals.z2TargetOdd α β γ → RyserTransversals.minZ2Defect n ≤ RyserTransversals.z2DefectCount L α β γ) ∧ ∃ (L : RyserTransversals.LatinSquare n) (α : Fin n → ZMod 2) (β : Fin n → ZMod 2) (γ : Fin n → ZMod 2), RyserTransversals.z2TargetOdd α β γ ∧ RyserTransversals.z2DefectCount L α β γ = RyserTransversals.minZ2Defect n",
+      "statement_sha256": "d39aaacd8bf833acfcfa94b0ddf31677cedea25853ade1aca3640d7cf92b42c3"
+    },
+    {
+      "name": "RyserTransversals.z4S9_card_and_nu_le_two",
+      "statement": "RyserTransversals.z4S9.card = 9 ∧ ∀ T ⊆ RyserTransversals.z4S9, RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 4) T → T.card ≤ 2",
+      "statement_sha256": "9a4bf02668b4b41ecebc7e7d404b9f1375e8a48846ef504cf97f4ad147a0c384"
+    },
+    {
+      "cast_targets": [
+        "Int.cast : ℤ → ℚ"
+      ],
+      "name": "RyserTransversals.z4_cg1_hierarchy_strict_and_tight",
+      "statement": "(24 / 7 < 32 / 9 ∧ 32 / 9 < 4) ∧ ∑ _p : Fin 4 × Fin 4, 3 / 14 = 24 / 7 ∧ ∑ p : Fin 4 × Fin 4, ↑(RyserTransversals.z4LineCG1Weight p) * (3 / 14) = 3",
+      "statement_sha256": "1c14084a460ce01a74f07f2ba05aa0f32fdd2685c7cc76ea36bf0d41b3882827",
+      "statement_typed": "(24 / 7 < 32 / 9 ∧ 32 / 9 < 4) ∧ ∑ _p : Fin 4 × Fin 4, 3 / 14 = 24 / 7 ∧ ∑ p : Fin 4 × Fin 4, (↑(RyserTransversals.z4LineCG1Weight p) : ℚ) * (3 / 14) = 3"
+    },
+    {
+      "name": "RyserTransversals.z4_no_le8_01_cut",
+      "statement": "∀ (S : Finset (Fin 4 × Fin 4)), 5 ≤ S.card → ∃ T ⊆ S, RyserTransversals.IsPartialTransversal (RyserTransversals.cyclicSquare 4) T ∧ T.card = 2",
+      "statement_sha256": "470bcb50e7492256b3b922b3b88e23fc733ebcd1eddd9134cf58d02b6d47581e"
+    },
+    {
+      "name": "RyserTransversals.z5_perturbation_and_cofactor_radius",
+      "statement": "(∀ (L : RyserTransversals.LatinSquare 5), L ≠ RyserTransversals.cyclicSquare 5 → 8 ≤ L.hammingDist (RyserTransversals.cyclicSquare 5)) ∧ RyserTransversals.L5_d8.IsReduced ∧ RyserTransversals.L5_d8.hammingDist (RyserTransversals.cyclicSquare 5) = 8 ∧ RyserTransversals.transversalCount RyserTransversals.L5_d8 = 3 ∧ RyserTransversals.cofactorCS RyserTransversals.L5_d8 0 0 = 0",
+      "statement_sha256": "a074376bf1ce43969d1a9cd4d26119c70dd21830b7c3f4b47f051f6c99cec662"
+    },
+    {
+      "name": "RyserTransversals.z7_d9_all_t19_and_internal_cofactor_zero",
+      "statement": "∀ (L : RyserTransversals.LatinSquare 7), L.hammingDist (RyserTransversals.cyclicSquare 7) = 9 → RyserTransversals.transversalCount L = 19 ∧ ∃ (r : Fin 7) (c : Fin 7), L.entry r c ≠ (RyserTransversals.cyclicSquare 7).entry r c ∧ RyserTransversals.cofactorCS L r c = 0 ∧ 7 ∣ RyserTransversals.cofactorCS L r c",
+      "statement_sha256": "2eb4e09b7cd6d00f2d15ae79d1713b4cc08c62e5f587429c5eecf2fe28d492be"
+    },
+    {
+      "name": "RyserTransversals.z7_perturbation_and_cofactor_radii",
+      "statement": "(∀ (L : RyserTransversals.LatinSquare 7), L ≠ RyserTransversals.cyclicSquare 7 → 9 ≤ L.hammingDist (RyserTransversals.cyclicSquare 7)) ∧ (∀ (L : RyserTransversals.LatinSquare 7), L.IsReduced → L ≠ RyserTransversals.cyclicSquare 7 → 7 ∣ RyserTransversals.cofactorCS L 0 0 → 10 ≤ L.hammingDist (RyserTransversals.cyclicSquare 7)) ∧ (RyserTransversals.L7_d9_red.IsReduced ∧ RyserTransversals.L7_d9_red.hammingDist (RyserTransversals.cyclicSquare 7) = 9 ∧ RyserTransversals.transversalCount RyserTransversals.L7_d9_red = 19 ∧ RyserTransversals.cofactorCS RyserTransversals.L7_d9_red 0 0 = -2 ∧ RyserTransversals.cofactorCS RyserTransversals.L7_d9_red 1 1 = 0) ∧ (RyserTransversals.L7_d9_unred.hammingDist (RyserTransversals.cyclicSquare 7) = 9 ∧ RyserTransversals.L7_d9_unred.entry 0 0 ≠ 0 ∧ RyserTransversals.cofactorCS RyserTransversals.L7_d9_unred 0 0 = 0) ∧ RyserTransversals.L7_d10_red.IsReduced ∧ RyserTransversals.L7_d10_red.hammingDist (RyserTransversals.cyclicSquare 7) = 10 ∧ RyserTransversals.transversalCount RyserTransversals.L7_d10_red = 23 ∧ RyserTransversals.cofactorCS RyserTransversals.L7_d10_red 0 0 = 0",
+      "statement_sha256": "987f0a3796c7bdbc690b0963b6cdda9ac40a788cda0c19f58b292637912113bb"
+    }
+  ]
+}
