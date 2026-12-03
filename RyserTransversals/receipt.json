@@ -1,6 +1,5 @@
 {
   "status": "PASS",
-  "pure_init_fast_path": false,
   "verify_file": "RyserTransversals/Verify.lean",
   "declarations_verified": 246,
   "axioms_stdout_sha256": "f22e07f432d587372caabb7f9980c6212a642c7797ea9ef40156e1b92dbf77de",
@@ -4500,8 +4499,7 @@
         "name": "RyserTransversals.Sanity.z4S9CG1Witness_neg",
         "statement": "RyserTransversals.z4S9CG1Witness (1, 2) ≠ 7 / 26"
       }
-    ],
-    "bridges": []
+    ]
   },
   "target": "RyserTransversals",
   "spec_file": "Challenge.lean",
