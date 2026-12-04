@@ -2,7 +2,7 @@
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
-All **5 of 5** structural theorem families in `sources/claims.md`
+All **5 of 5** structural theorem families in the companion claim ledger (`https://mathdiscoveries.org/results/ryser-latin-transversals`)
 (universal odd-order $\Delta$-lemma no-go and mod-4 $\mathbb{Z}_2$-defect dichotomy; odd-order
 group orthogonal mates and heterogeneous block extensions; intercalate turn law and exact
 $\mathbb{Z}_5$/$\mathbb{Z}_7$ trade and cofactor radii; Best–Wanless Walsh–Hadamard
@@ -36,8 +36,8 @@ under an irreducible barrier class:
 
 ## 2. `external_compute_scale`: Exhaustive Computational Censuses
 
-Verified in audited zero-float integer/rational Python (`m1_verify.py`, deterministic receipt
-`m1_receipt.json` SHA-256
+Verified in audited zero-float integer/rational Python in the companion archive (`https://mathdiscoveries.org/results/ryser-latin-transversals`, deterministic receipt
+SHA-256
 `8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`):
 
 1. **Complete $1 \le n \le 7$ orbit–stabilizer enumeration (`Census 1`):**
@@ -57,7 +57,7 @@ Verified in audited zero-float integer/rational Python (`m1_verify.py`, determin
      automorphism stabilizers and full transversal spectra is a large finite enumeration workload
      not implemented in this Lean package (no pure-kernel order-7 full-space generator/canonizer
      or decomposed certificate has been built or benchmarked here), so Census 1 remains verified
-     externally in exact zero-float integer/rational Python (`m1_verify.py`).
+     externally in exact zero-float integer/rational Python in the companion archive.
 
 2. **Uniqueness across all 147 order-7 main classes for total sign-nullity (`Census 2`):**
    - Exhaustive sweep over all `147` order-7 main-class representatives proving that exactly `2`
@@ -73,7 +73,7 @@ Verified in audited zero-float integer/rational Python (`m1_verify.py`, determin
      signed-transversal evaluation over `7! = 5,040` column permutations per representative
      (`740,880` permutations total). Because no complete `147`-class kernel enumeration or
      decomposed uniqueness certificate is implemented in this package, Census 2 remains verified
-     externally in `m1_verify.py`.
+     externally in the companion Python verifier.
 
 3. **Large-order Meet-in-the-Middle DP certifications at $n = 11, 13$ (`Census 3`):**
    - Exact MITM DP transversal counts for the order-11 witness `LS11fewtrans` ($n = 11$, $T = 778$;
@@ -105,4 +105,4 @@ Verified in audited zero-float integer/rational Python (`m1_verify.py`, determin
      `C70`) has not been scaled or replaced by a verified MITM/decomposed pure-kernel certificate
      at $n = 11$ or $n = 13$ (no kernel resource benchmark for a decomposed $n = 11$ or $n = 13$
      certificate has been run here), so these two larger counts remain verified externally by
-     exact integer MITM DP in `m1_verify.py`.
+     exact integer MITM DP in the companion Python verifier.
