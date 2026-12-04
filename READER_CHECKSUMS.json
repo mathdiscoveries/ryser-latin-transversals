@@ -22,9 +22,9 @@
       "path": "RyserTransversals/receipt.json",
       "source_sha256": "97a31c73a705d6e8b4e2e36cf3edd48cb2d4ddece2af5209cba82e17e5942e5a",
       "source_lines": 6085,
-      "reader_sha256": "845b7c3544e255d34b1cd1f2dfa374293d938530176f594de3f1df2c79459b80",
-      "reader_lines": 6070,
-      "summary": "12 internal workflow fields removed"
+      "reader_sha256": "52c9b0154da77c55423fd923d7a13210b93af4be31d63562afb57763127b322f",
+      "reader_lines": 6068,
+      "summary": "14 internal workflow fields removed"
     }
   ]
 }
