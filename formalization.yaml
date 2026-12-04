@@ -31,7 +31,7 @@ classification:
   msc2020: ["05B15", "05C70", "90C10", "20D60"]
 
 sources:
-  - title: "Ryser's Odd-Order Latin Transversals: Mod-4 Z_2-Defect Dichotomy, Non-Abelian Group Mates, Order-7 Total-Sign-Nullity Wall, and Chvatal-Gomory LP Bound"
+  - title: "Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvatal-Gomory Bounds"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/ryser-latin-transversals"
@@ -39,7 +39,7 @@ sources:
     location: "https://mathdiscoveries.org/results/ryser-latin-transversals"
     relationship: formalizes
     author_endorsement: participated
-    note: "Planned companion write-up and catalog page at mathdiscoveries.org/results/ryser-latin-transversals (not yet published; no standalone manuscript PDF is bundled in this snapshot). Canonical theorem statements are recorded in sources/claims.md and all compared proofs reside in the Lean 4 library. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint and catalog page (https://mathdiscoveries.org/results/ryser-latin-transversals). It states and proves in writing the compared statements formalized in this Lean 4 + Mathlib package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Neuere Probleme der Kombinatorik"
     authors:
       - "Herbert J. Ryser"

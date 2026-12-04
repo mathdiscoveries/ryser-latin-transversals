@@ -4,7 +4,7 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
 - **Author / Maintainer:** Tyler B. Hughes
 - **Companion page:** https://mathdiscoveries.org/results/ryser-latin-transversals
-- **Planned Palomar repository (not yet published):** https://github.com/mathdiscoveries/ryser-latin-transversals
+- **Repository:** https://github.com/mathdiscoveries/ryser-latin-transversals
 - **License:** Apache-2.0
 
 ## Build and Check
