@@ -4,12 +4,6 @@
   "spec_module": "Challenge",
   "sources_sha256": "2c8d9efc30453c138dbe5e47d997b4234f9f658371bcbfc53221d2d64aba23a7",
   "verdict": "PASS",
-  "auditors": [
-    {
-      "verdict": "PASS",
-      "blocking_reds": 0
-    }
-  ],
   "scope": {
     "claims_total": 73,
     "claims_exact_in_lean": 70,

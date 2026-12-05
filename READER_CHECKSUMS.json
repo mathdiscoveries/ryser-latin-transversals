@@ -14,17 +14,17 @@
       "path": "RyserTransversals/fidelity.json",
       "source_sha256": "1f317783536dce569afcf59f39bfd68546116e98b7b0a73d33053060c385c2d7",
       "source_lines": 1048,
-      "reader_sha256": "e2f93e14528bb038746ee84223f71743c9cb8c4b6dfa43e5ae8fca4194f5d01f",
-      "reader_lines": 954,
-      "summary": "16 internal workflow fields removed"
+      "reader_sha256": "b7da71b64c075eaf1502eaf1a4ea2e8a8bb6df765090345614a946a8460f227f",
+      "reader_lines": 948,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "RyserTransversals/receipt.json",
       "source_sha256": "97a31c73a705d6e8b4e2e36cf3edd48cb2d4ddece2af5209cba82e17e5942e5a",
       "source_lines": 6085,
-      "reader_sha256": "52c9b0154da77c55423fd923d7a13210b93af4be31d63562afb57763127b322f",
-      "reader_lines": 6068,
-      "summary": "14 internal workflow fields removed"
+      "reader_sha256": "07e7f32e53129605d4c3f5b0bd66c335dbc385f62f1bf6e976f534bb3e5b71b1",
+      "reader_lines": 6067,
+      "summary": "standalone reader metadata export"
     }
   ]
 }
