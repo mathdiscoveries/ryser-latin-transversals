@@ -145,8 +145,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity review)"
+  notes: "Checked via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. A separate automated statement-fidelity review recorded in RyserTransversals/fidelity.json independently inspected the 70 formal Lean theorem statements and shared definitions separately from proof generation, comparing each formal statement against its informal mathematical statement and checking non-vacuity witnesses and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "RyserTransversals"
