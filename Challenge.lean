@@ -20,7 +20,7 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Perm.Sign
 public import Mathlib.Logic.Equiv.Fin.Basic
 /-!
-# Palomar Challenge: Structural Theorems and Barriers on Ryser's Odd-Order Latin Transversal Conjecture Standalone specification and Palomar Comparator target (`comparator.json`) for `RyserTransversals`. Contains exact tactic-free definitions and all 70 compared theorem statements (foundational cyclic parity, $\nu(\mathbb{Z}_8) = 7$, and orthogonal-mate bounds; odd-order $\Delta$-lemma no-go and mod-4 $\mathbb{Z}_2$-defect dichotomy; odd-order group mates and heterogeneous block extensions; intercalate turn laws and exact $\mathbb{Z}_5$/$\mathbb{Z}_7$ trade and cofactor radii including all $d = 9$ $\mathbb{Z}_7$ trades; Best–Wanless Walsh–Hadamard sign-nullity wall; conflict-clique LP collapse and exact $\mathbb{Z}_4$ Chvátal–Gomory hierarchy including exact Chvátal rank 2 over $P_{\mathrm{line}}(\mathbb{Z}_4)$; and the order-9 extremal witness `ls9FewTrans` with $T = 68$) with `sorry` proofs; `Solution.lean` re-exports the complete pure-kernel proofs from `RyserTransversals` (`0` `sorry`, `0` `native_decide`, standard axioms only). Generated and checked by AI systems.
+# Palomar Challenge: Structural Theorems and Barriers on Ryser's Odd-Order Latin Transversal Conjecture Standalone specification and Palomar Comparator target (`comparator.json`) for `RyserTransversals`. Contains exact tactic-free definitions and all 70 compared theorem statements (foundational cyclic parity, $\nu(\mathbb{Z}_8) = 7$, and orthogonal-mate bounds; odd-order $\Delta$-lemma no-go and mod-4 $\mathbb{Z}_2$-defect dichotomy; odd-order group mates and heterogeneous block extensions; intercalate turn laws and exact $\mathbb{Z}_5$/$\mathbb{Z}_7$ trade and cofactor radii including all $d = 9$ $\mathbb{Z}_7$ trades; Best–Wanless Walsh–Hadamard sign-nullity wall; conflict-clique LP collapse and exact $\mathbb{Z}_4$ Chvátal–Gomory hierarchy including exact Chvátal rank 2 over $P_{\mathrm{line}}(\mathbb{Z}_4)$; and the concrete order-9 witness `ls9FewTrans` with exact count $T = 68$) with `sorry` proofs; `Solution.lean` re-exports the complete pure-kernel proofs from `RyserTransversals` (`0` `sorry`, `0` `native_decide`, standard axioms only). Generated and checked by AI systems.
 -/
 @[expose] public section
 namespace RyserTransversals
@@ -931,8 +931,8 @@ def z4LineCG1Weight (p : Fin 4 × Fin 4) : ℤ :=
 theorem cg1_pline_z4_le_24_7 {x : Fin 4 × Fin 4 → ℚ} (hx : InCG1 (InPLine (cyclicSquare 4)) x) : ∑ p : Fin 4 × Fin 4, x p ≤ (24 : ℚ) / 7 := by sorry
 /-- Strict Chvátal–Gomory hierarchy ordering $\frac{24}{7} < \frac{32}{9} < 4$ and primal tightness of the translated `z4LineCG1Weight` cut system at $x = \frac{3}{14}\mathbf{1}$. -/
 theorem z4_cg1_hierarchy_strict_and_tight : ((24 : ℚ) / 7 < 32 / 9 ∧ (32 : ℚ) / 9 < 4) ∧ (∑ _p : Fin 4 × Fin 4, ((3 : ℚ) / 14) = 24 / 7) ∧ (∑ p : Fin 4 × Fin 4, (z4LineCG1Weight p : ℚ) * ((3 : ℚ) / 14) = 3) := by sorry
-/-! ## Order-9 Extremal Few-Transversal Witness (`LS9fewtrans`, $T = 68$) -/
-/-- Wanless's order-9 extremal few-transversal Latin square `LS9fewtrans` (`T = 68`). -/
+/-! ## Concrete Order-9 Few-Transversal Witness (`LS9fewtrans`, $T = 68$) -/
+/-- Wanless's concrete order-9 few-transversal Latin square `LS9fewtrans` (exact count `T = 68`; class-wide order-9 minimality cited from McKay–McLeod–Wanless 2006, not proved in Lean). -/
 def ls9FewTrans : LatinSquare 9 :=
   let tbl : Fin 9 → Fin 9 → Fin 9 := fun r c =>
     match r.val, c.val with
@@ -970,6 +970,6 @@ def ls9FewTrans : LatinSquare 9 :=
   LatinSquare.ofInjective tbl
     (fun r c₁ c₂ h => (hrow r c₁).symm.trans ((congrArg (rinv r) h).trans (hrow r c₂)))
     (fun c r₁ r₂ h => (hcol c r₁).symm.trans ((congrArg (cinv c) h).trans (hcol c r₂)))
-/-- Pure-kernel certification of Wanless's order-9 extremal few-transversal witness `LS9fewtrans`: `transversalCount ls9FewTrans = 68`. -/
+/-- Pure-kernel exact transversal count for Wanless's concrete order-9 few-transversal witness `LS9fewtrans`: `transversalCount ls9FewTrans = 68` (class-wide order-9 minimality is cited from McKay–McLeod–Wanless 2006 and not proved in Lean). -/
 theorem ls9FewTrans_transversalCount_eq_68 : transversalCount ls9FewTrans = 68 := by sorry
 end RyserTransversals

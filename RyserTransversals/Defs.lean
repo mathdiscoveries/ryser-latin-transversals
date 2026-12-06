@@ -981,9 +981,9 @@ def z4LineCG1Weight (p : Fin 4 × Fin 4) : ℤ :=
   else if p = (3, 3) then 2
   else 1
 
-/-! ## Order-9 Extremal Few-Transversal Witness (`LS9fewtrans`, $T = 68$) -/
+/-! ## Concrete Order-9 Few-Transversal Witness (`LS9fewtrans`, $T = 68$) -/
 
-/-- Wanless's order-9 extremal few-transversal Latin square `LS9fewtrans` (`T = 68`). -/
+/-- Wanless's concrete order-9 few-transversal Latin square `LS9fewtrans` (exact count `T = 68`; class-wide order-9 minimality cited from McKay–McLeod–Wanless 2006, not proved in Lean). -/
 def ls9FewTrans : LatinSquare 9 :=
   let tbl : Fin 9 → Fin 9 → Fin 9 := fun r c =>
     match r.val, c.val with

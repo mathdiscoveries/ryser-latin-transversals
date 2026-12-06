@@ -11,8 +11,8 @@ together with foundational cyclic parity, $\nu(\mathbb{Z}_8) = 7$, all distance-
 trades ($T = 19$ with an internal zero-cofactor cell, backed by pure-kernel pairwise distinctness
 of all 66 reduced distance-9 trade grids), exact Chvátal rank $2$ of $\sum_{S_9} x \le 2$ over
 $P_{\mathrm{line}}(\mathbb{Z}_4)$ (violated at $27/13 > 2$ on full $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$
-and valid on $\mathrm{CG}_2(P_{\mathrm{line}}(\mathbb{Z}_4))$), the order-$9$ extremal witness
-`LS9fewtrans` ($T = 68$, McKay–McLeod–Wanless 2006), and orthogonal-mate Hamming bounds are
+and valid on $\mathrm{CG}_2(P_{\mathrm{line}}(\mathbb{Z}_4))$), the concrete order-$9$ witness
+`LS9fewtrans` (exact count $T = 68$; class-wide minimality cited from McKay–McLeod–Wanless 2006, not proved in Lean), and orthogonal-mate Hamming bounds are
 completely proved in pure-kernel Lean 4 (`0` `sorry`, `0` `admit`, `0` `native_decide`,
 standard axioms `{propext, Classical.choice, Quot.sound}` only) and exposed in
 `Challenge.lean` / `comparator.json` (**70 compared theorems**, `70/73` total claims, all unconditional).
@@ -81,8 +81,8 @@ SHA-256
      McKay–McLeod–Wanless transversal-data archive) and R. Bean's order-13 square ($n = 13$,
      $T = 11{,}744$, OEIS A091323, Sep 2026).
    - **What IS in pure-kernel Lean 4:** All three previously bundled smaller items are now proved
-     unconditionally in pure-kernel Lean 4: (a) the order-9 extremal witness `LS9fewtrans`
-     ($T = 68$, McKay–McLeod–Wanless 2006; compared theorem `ls9FewTrans_transversalCount_eq_68`,
+     unconditionally in pure-kernel Lean 4: (a) the concrete order-9 witness `LS9fewtrans`
+     (exact count $T = 68$; class-wide minimality cited from McKay–McLeod–Wanless 2006, not proved in Lean; compared theorem `ls9FewTrans_transversalCount_eq_68`,
      proved via depth-2 sharded backtracking under default kernel limits with zero `set_option`),
      (b) for every $k \ge 1$,
      $T(\mathbb{Z}_{2k}) = 0$, $\nu(\mathbb{Z}_{2k}) \le 2k - 1$, and exact $\nu(\mathbb{Z}_8) = 7$

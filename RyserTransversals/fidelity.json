@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "RyserTransversals",
   "spec_module": "Challenge",
-  "sources_sha256": "2c8d9efc30453c138dbe5e47d997b4234f9f658371bcbfc53221d2d64aba23a7",
+  "sources_sha256": "e6d457952a3e53c82215dfb4e8a050f157bffd271f2fd7f05419e9a5739658e3",
   "verdict": "PASS",
   "scope": {
     "claims_total": 73,
@@ -780,7 +780,7 @@
     },
     {
       "claim_id": "C70",
-      "informal_statement": "Closed (zero-binder) pure-kernel certification of Wanless's order-9 extremal few-transversal Latin square `LS9fewtrans`: `transversalCount ls9FewTrans = 68`.",
+      "informal_statement": "Closed (zero-binder) pure-kernel exact transversal count for Wanless's concrete order-9 few-transversal Latin square `LS9fewtrans`: `transversalCount ls9FewTrans = 68` (class-wide order-9 minimality is cited from McKay–McLeod–Wanless 2006 and not proved in Lean).",
       "lean_theorem": "RyserTransversals.ls9FewTrans_transversalCount_eq_68",
       "lean_statement_sha256": "629652611f34a6617705bf2849981bcc60f576734f1d040151ad563a7063c37c",
       "nonvacuous_witness": "",
@@ -813,7 +813,7 @@
     },
     {
       "claim_id": "E3",
-      "informal_statement": "Exact bitmask Meet-in-the-Middle DP transversal counts for the order-11 witness `LS11fewtrans` ($n = 11$, $T = 778$; upper bound recorded by R. Bean on OEIS A091323, Sep 2026, alongside the McKay–McLeod–Wanless transversal-data archive; brute-force $11! = 39{,}916{,}800$ permutations, or a `5`/`6`-row split with up to `55,440` and `332,640` ordered partial column choices before symbol pruning) and R. Bean's Sep 2026 order-13 square ($T = 11{,}744$, OEIS A091323; brute-force $13! = 6{,}227{,}020{,}800$ permutations, or a `6`-row boundary with up to $\\binom{13}{6}^2 = 2{,}944{,}656$ column/symbol mask pairs) are verified in `m1_verify.py` (`m1_receipt.json` SHA-256 `8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`); this package's direct backtracking counter (`enumTransAux` / `countTransFn`, sharded at depth 2 for $n = 9$ in `C70`) has not been scaled or replaced with a verified MITM/decomposed kernel certificate at $n = 11$ or $n = 13$ (no kernel resource benchmark for a decomposed $n = 11$ or $n = 13$ certificate has been run here). Pure-kernel Lean 4 now unconditionally proves all three previously bundled smaller items: (1) the order-9 extremal witness `LS9fewtrans` ($T = 68$, McKay–McLeod–Wanless 2006; `transversalCount ls9FewTrans = 68`, `C70`, via depth-2 sharded backtracking under default kernel limits), (2) for every $k \\ge 1$, $T(\\mathbb{Z}_{2k}) = 0$, $\\nu(\\mathbb{Z}_{2k}) \\le 2k - 1$, and exact $\\nu(\\mathbb{Z}_8) = 7$ (`C03`, `C06`, `C07`), and (3) $T(L) = 19$ together with an internal changed zero-cofactor cell $S_{cs}^{(r,c)}(L) = 0$ for every distance-9 order-7 Latin square $L$ (`C42`, `C43`, backed by verified internal library theorem `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` certifying all `66` pairwise distinct reduced distance-9 trade grids (`((enumReducedTrades 7 9).map (applyTrade 7)).Nodup`) and $7 \\nmid S_{cs}^{(0,0)}$ on every entry directly in pure kernel).",
+      "informal_statement": "Exact bitmask Meet-in-the-Middle DP transversal counts for the order-11 witness `LS11fewtrans` ($n = 11$, $T = 778$; upper bound recorded by R. Bean on OEIS A091323, Sep 2026, alongside the McKay–McLeod–Wanless transversal-data archive; brute-force $11! = 39{,}916{,}800$ permutations, or a `5`/`6`-row split with up to `55,440` and `332,640` ordered partial column choices before symbol pruning) and R. Bean's Sep 2026 order-13 square ($T = 11{,}744$, OEIS A091323; brute-force $13! = 6{,}227{,}020{,}800$ permutations, or a `6`-row boundary with up to $\\binom{13}{6}^2 = 2{,}944{,}656$ column/symbol mask pairs) are verified in `m1_verify.py` (`m1_receipt.json` SHA-256 `8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`); this package's direct backtracking counter (`enumTransAux` / `countTransFn`, sharded at depth 2 for $n = 9$ in `C70`) has not been scaled or replaced with a verified MITM/decomposed kernel certificate at $n = 11$ or $n = 13$ (no kernel resource benchmark for a decomposed $n = 11$ or $n = 13$ certificate has been run here). Pure-kernel Lean 4 now unconditionally proves all three previously bundled smaller items: (1) the exact transversal count for the concrete order-9 witness `LS9fewtrans` ($T = 68$; class-wide order-9 minimality cited from McKay–McLeod–Wanless 2006, not proved in Lean; `transversalCount ls9FewTrans = 68`, `C70`, via depth-2 sharded backtracking under default kernel limits), (2) for every $k \\ge 1$, $T(\\mathbb{Z}_{2k}) = 0$, $\\nu(\\mathbb{Z}_{2k}) \\le 2k - 1$, and exact $\\nu(\\mathbb{Z}_8) = 7$ (`C03`, `C06`, `C07`), and (3) $T(L) = 19$ together with an internal changed zero-cofactor cell $S_{cs}^{(r,c)}(L) = 0$ for every distance-9 order-7 Latin square $L$ (`C42`, `C43`, backed by verified internal library theorem `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` certifying all `66` pairwise distinct reduced distance-9 trade grids (`((enumReducedTrades 7 9).map (applyTrade 7)).Nodup`) and $7 \\nmid S_{cs}^{(0,0)}$ on every entry directly in pure kernel).",
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
@@ -944,5 +944,6 @@
       "declaration": "RyserTransversals.cyclicShiftPerm",
       "justification": "Subtraction in Fin n is modular (wrap-around), so i -> i - s is the exact inverse of i -> i + s, as the left_inv and right_inv fields require; for n = 0 the type is empty."
     }
-  ]
+  ],
+  "shipped_source_files": 9
 }

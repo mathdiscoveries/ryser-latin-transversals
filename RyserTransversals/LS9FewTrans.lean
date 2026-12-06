@@ -11,10 +11,11 @@ public import RyserTransversals.Basic
 import Mathlib.Tactic
 
 /-!
-# Pure-Kernel Order-9 Extremal Witness (`LS9fewtrans`, $T = 68$)
+# Pure-Kernel Concrete Order-9 Witness (`LS9fewtrans`, $T = 68$)
 
-Pure-kernel certification of Wanless's order-$9$ extremal few-transversal Latin square
-`ls9FewTrans` (`LS9fewtrans`, `transversalCount ls9FewTrans = 68`).
+Pure-kernel exact transversal count for Wanless's concrete order-$9$ few-transversal Latin square
+`ls9FewTrans` (`LS9fewtrans`, `transversalCount ls9FewTrans = 68`; class-wide order-9 minimality
+is cited from McKay–McLeod–Wanless 2006 and not proved in Lean).
 
 The backtracking counter `countTransFn` is proven equal to `(enumTransAux L.toGrid ...).length`
 and evaluated by depth-2 sharding across all 63 valid `(row 0, row 1)` column pairs
@@ -524,8 +525,9 @@ private theorem ls9_count_eq_68 :
   refine sumBy_cons_eq 9 0 (fn_branch_eq ls9EntryNat 8 0 8 3 [0, 1, 2, 3, 4, 5, 6, 7, 8] [0, 1, 2, 3, 4, 5, 6, 7] [] 9 rfl rfl rfl ls9_c0_8) rfl ?_
   rfl
 
-/-- Pure-kernel certification of Wanless's order-9 extremal few-transversal witness `LS9fewtrans`:
-`transversalCount ls9FewTrans = 68`. -/
+/-- Pure-kernel exact transversal count for Wanless's concrete order-9 few-transversal witness `LS9fewtrans`:
+`transversalCount ls9FewTrans = 68` (class-wide order-9 minimality is cited from McKay–McLeod–Wanless 2006
+and not proved in Lean). -/
 theorem ls9FewTrans_transversalCount_eq_68 :
     transversalCount ls9FewTrans = 68 := by
   rw [transversalCount_eq_enumTransversals_length, enumTransversals]
