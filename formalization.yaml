@@ -115,7 +115,7 @@ sources:
     type: paper
     relationship: background
     author_endorsement: n/a
-    note: "Conflict-graph clique bounds and 3-index assignment / Latin-square transversal polyhedra extended here with exact rational Chvatal-Gomory multiplier certificates on Z_4."
+    note: "Contextual background on conflict-graph clique bounds and 3-index assignment / Latin-square transversal polyhedra; motivated our independent rational Chvatal-Gomory multiplier certificates on Z_4 (which do not adapt the cited proofs)."
 
 related_formalizations: []
 
