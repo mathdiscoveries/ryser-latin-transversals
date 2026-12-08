@@ -31,8 +31,9 @@ Pure-kernel formalization of intercalate dynamics, Vandermonde divisibility, and
   `unreduced_to_reduced_of_hamming_lt_two_mul`, and exact odd-order cofactor invariance
   `cofactorCS_translateCyclic_eq`.
 - **Pure-Kernel Verified Trade-Propagation Search & Exact $\mathbb{Z}_5$ / $\mathbb{Z}_7$ Radii:**
-  `enumReducedTrades` with complete soundness/completeness proof `fullTrade_mem_enumReducedTrades`,
-  certifying in pure kernel (zero `native_decide`):
+  `enumReducedTrades` with completeness proof `fullTrade_mem_enumReducedTrades` (showing every
+  qualifying Latin square's canonical trade occurs in the enumeration; finite-instance witness
+  validity is certified separately), certifying in pure kernel (zero `native_decide`):
   - $d_{\min}(\mathbb{Z}_5) = 8$ over all order-$5$ Latin squares, with reduced $d = 8$ witness
     `L5_d8` satisfying $5 \mid S_{cs}^{(0,0)}(L_{5,8})$.
   - $d_{\min}(\mathbb{Z}_7) = 9$ over all order-$7$ Latin squares, with all $66$ reduced $d = 9$

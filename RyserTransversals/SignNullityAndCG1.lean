@@ -1803,8 +1803,9 @@ theorem cg1_pline_z4_le_24_7 {x : Fin 4 × Fin 4 → ℚ}
         omega
   linarith
 
-/-- Strict Chvátal–Gomory hierarchy ordering $\frac{24}{7} < \frac{32}{9} < 4$ and primal
-tightness of the translated `z4LineCG1Weight` cut system at $x = \frac{3}{14}\mathbf{1}$. -/
+/-- Numerical ordering $\frac{24}{7} < \frac{32}{9} < 4$ of the certified upper bounds and primal
+saturation of the translated `z4LineCG1Weight` cut system at $x = \frac{3}{14}\mathbf{1}$
+(does not claim exact optima over full $\mathrm{CG}_1(P_{\mathrm{line}})$ or $\mathrm{CG}_1(P_{\mathrm{clique}})$). -/
 theorem z4_cg1_hierarchy_strict_and_tight :
     ((24 : ℚ) / 7 < 32 / 9 ∧ (32 : ℚ) / 9 < 4) ∧
     (∑ _p : Fin 4 × Fin 4, ((3 : ℚ) / 14) = 24 / 7) ∧

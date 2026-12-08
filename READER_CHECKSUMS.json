@@ -3,6 +3,14 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "db94c18fa38eff672f3ab985d715fb768c2e99562f2c834c4e66dc56d4503ee5",
+      "source_lines": 82,
+      "reader_sha256": "70ec295f1be82a74fa1a0ade203ff48c6407b799a7d9e1d2858c1f6bd5d449cd",
+      "reader_lines": 87,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CITATION.cff",
       "source_sha256": "c4093c293c0c2e48a686407d6d94caab2c1ab9687a2cb7089b23b1e2334cb368",
       "source_lines": 10,
@@ -12,25 +20,25 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "a84d90612cf70e973c936416425920d52c77e0e57c62e51cec42917c84bee06a",
-      "source_lines": 35,
-      "reader_sha256": "6e9747d479a09d99a5720eb488435c979ae9bddb3d33dd5f66c273410ac1295e",
-      "reader_lines": 37,
+      "source_sha256": "1255ab2fe1481bd37cd439b808a44fd5307c53d5b2bf86dde33e181f447d3b90",
+      "source_lines": 36,
+      "reader_sha256": "dc5d6e7dda7be567457ac531bb321ee8d898acd58295c4f5f53419bbe1348479",
+      "reader_lines": 38,
       "summary": "reader checksum note added"
     },
     {
       "path": "RyserTransversals/fidelity.json",
-      "source_sha256": "f78b3ae400f31c45f285860fa6f0b0fe2f42c5a751356ab8434b557561d542a1",
+      "source_sha256": "adb7da3fce922295c9c5e8a771c34a0a10358c8c62c3b8379b5af630fc3c5bb6",
       "source_lines": 1048,
-      "reader_sha256": "433dfafb0f4872b388bae9fe2aa9f39a96a63aed5b9be7858013bb3833a6ee95",
+      "reader_sha256": "12f66fef8eb22fed08aaab26162221c6c8745369269cbb7426268c856157645a",
       "reader_lines": 949,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "RyserTransversals/receipt.json",
-      "source_sha256": "36be29274404941bbcb8e70305a34be96d256cf7be618f96ec762a79e2e0f345",
-      "source_lines": 6097,
-      "reader_sha256": "3cc21f7eb0255fcdb7a79b3d6628d2f8d2c49c527d7c0145b9e451c1c5919bec",
+      "source_sha256": "49318320db745830eff4a6f22d3a86b348bb7c408019d9e68055ed95a7fb08ce",
+      "source_lines": 6098,
+      "reader_sha256": "86113b499ea82c29c2b68fa6771fb1f37f162b7098dfb185a294fc378d041bbd",
       "reader_lines": 6068,
       "summary": "standalone reader metadata export"
     }

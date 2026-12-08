@@ -76,6 +76,11 @@
       "identifier": "https://doi.org/10.1016/j.dam.2005.09.014",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.2140/pjm.1955.5.541",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems."

@@ -8,12 +8,13 @@ module
 public import RyserTransversals
 
 /-!
-# Exhaustive Pure-Kernel Audit for `RyserTransversals`
+# Six-Module Implementation Audit for `RyserTransversals`
 
-Audits 100% of public declarations (246 of 246: structures,
-definitions, instances, and theorems) across all 6 implementation modules (`Defs.lean`
-plus all 5 proof modules) of `RyserTransversals` via `#check` and `#print axioms`,
-including all 70 compared theorems declared in `Challenge.lean`.
+Audits the 246 explicitly listed declarations (structures, definitions, instances,
+and theorems) across the 6 implementation modules (`Defs.lean` plus the 5 proof
+modules; excluding `Sanity.lean`, whose separate public declarations are not queried
+here) of `RyserTransversals` via `#check` and `#print axioms`, including all 70
+compared theorems declared in `Challenge.lean`.
 Generated and checked by AI systems.
 -/
 

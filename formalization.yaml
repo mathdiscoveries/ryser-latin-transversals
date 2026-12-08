@@ -189,6 +189,16 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Preprint (Nov 2026). Contextual background on partial transversal counts in Latin squares via regular hypergraph matching statistics."
+  - title: "Complete mappings of finite groups"
+    authors:
+      - "Marshall Hall Jr."
+      - "Lowell J. Paige"
+    id: "doi:10.2140/pjm.1955.5.541"
+    type: paper
+    location: "https://doi.org/10.2140/pjm.1955.5.541"
+    relationship: background
+    author_endorsement: n/a
+    note: "Pacific Journal of Mathematics 5 (1955), 541-549. Foundational theory of complete mappings (orthogonal mates) of finite groups, establishing that every odd-order group (including non-abelian odd-order groups) admits a complete mapping and posing the Hall-Paige conjecture (later resolved by Wilcox 2009, Evans 2009, and Bray-Cai-Cameron-Spiga-Zhang 2019); our formalization independently re-proves the odd-order group mate theorem in Lean and builds constructive heterogeneous block-extension and Frobenius-group witnesses on top of it."
 
 related_formalizations: []
 
@@ -568,7 +578,7 @@ alignment:
       lean: "RyserTransversals.z4_cg1_hierarchy_strict_and_tight"
       module: "Challenge"
       status: proved
-      note: "Strict rational ordering and primal cut saturation: `24/7 < 32/9 < 4` with primal tightness of the translated `z4LineCG1Weight` cut system at `(3/14) · 1`."
+      note: "Numerical ordering `24/7 < 32/9 < 4` of the certified upper bounds and primal saturation of the translated `z4LineCG1Weight` cut system at `(3/14) · 1` (does not claim exact optima over full `CG_1(P_line)` or `CG_1(P_clique)`)."
     - source: "C70 (Challenge.lean)"
       lean: "RyserTransversals.ls9FewTrans_transversalCount_eq_68"
       module: "Challenge"
