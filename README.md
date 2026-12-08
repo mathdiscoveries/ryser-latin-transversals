@@ -27,6 +27,8 @@ lake build
 - **Darcy Best and Ian M. Wanless**, *"Parity of transversals of Latin squares"* (`doi:10.5802/alco.103`, Algebraic Combinatorics 3(2) (2020), 539-557; arXiv:1912.11230) — Established the 4-type parity partition, the 4-point Walsh-Hadamard parastrophy signed-sum identity, and the 4 | T(L) total sign-nullity criterion, independently proved in pure-kernel Lean 4 here.
 - **Richard H. Bruck**, *"Finite nets. II. Uniqueness and imbedding"* (`doi:10.2140/pjm.1963.13.421`, Pacific J. Math. 13 (1963), 421-457) — Conflict-structure bounds for partial transversals and finite nets.
 - **Egon Balas and Matthew J. Saltzman**, *"Facets of the three-index assignment polytope"* (`doi:10.1016/0166-218x(89)90014-0`, Discrete Applied Mathematics 23 (1989), 201-229) and **George Appa, Dimitris Magos, and Ioannis Mourtos**, *"A new class of facets for the Latin square polytope"* (`doi:10.1016/j.dam.2005.09.014`, Discrete Applied Mathematics 154 (2006), 900-911) — Contextual polyhedral background motivating our independent rational Chvatal-Gomory multiplier certificates on Z_4.
+- **Jon Lee**, *"The dimension of multi-index assignment polytopes and Latin-square transversal polytopes, via association schemes"* (`arXiv:2611.12780`, Nov 2026) — Contextual background on the dimension and affine tightness of multi-index assignment and Latin-square transversal polytopes.
+- **Hyunwoo Lee**, *"Matching statistics in regular hypergraphs and applications"* (`arXiv:2611.17197`, Nov 2026) — Contextual background on partial transversal counts in Latin squares via regular hypergraph matching statistics.
 
 ## Provenance and Review Status
 

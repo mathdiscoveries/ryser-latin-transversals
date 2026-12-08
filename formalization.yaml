@@ -171,11 +171,29 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Discrete Applied Mathematics 154 (2006), 900-911. Contextual background on facets of the Latin square and transversal polytopes motivating our independent rational Chvatal-Gomory multiplier certificates on Z_4."
+  - title: "The dimension of multi-index assignment polytopes and Latin-square transversal polytopes, via association schemes"
+    authors:
+      - "Jon Lee"
+    id: "arXiv:2611.12780"
+    type: paper
+    location: "https://arxiv.org/abs/2611.12780"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Preprint (Nov 2026). Contextual background on the dimension and affine tightness of multi-index assignment and Latin-square transversal polytopes."
+  - title: "Matching statistics in regular hypergraphs and applications"
+    authors:
+      - "Hyunwoo Lee"
+    id: "arXiv:2611.17197"
+    type: paper
+    location: "https://arxiv.org/abs/2611.17197"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Preprint (Nov 2026). Contextual background on partial transversal counts in Latin squares via regular hypergraph matching statistics."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Proves all 5 of 5 structural theorem families unconditionally in pure-kernel Lean 4 (odd-order Delta-lemma no-go and mod-4 Z_2-defect dichotomy; odd-order group mates and heterogeneous block extensions; intercalate turn law and Z_5/Z_7 trade and cofactor radii including pairwise distinctness of all 66 reduced distance-9 Z_7 trade grids and T = 19 with an internal zero-cofactor cell across all distance-9 Z_7 trades; Best-Wanless Walsh-Hadamard sign-nullity wall; and conflict-clique LP collapse plus exact Chvatal rank 2 of S_9 over P_line(Z_4) violated at 27/13 on CG_1 and valid on CG_2, alongside foundational cyclic parity, exact nu(Z_8) = 7, the concrete order-9 witness LS9fewtrans with exact transversal count T = 68 (order-9 minimality is cited from McKay-McLeod-Wanless 2006 and not proved in Lean), and orthogonal-mate bounds; 70 compared theorems total; 70/73 claims in pure-kernel Lean 4; 246/246 library declarations verified). Three exhaustive computational censuses (1 <= n <= 7 orbit-stabilizer classification of 166 main / 593 isotopy classes including 147 main / 564 isotopy classes and 16,942,080 reduced squares at n = 7, order-7 total-null uniqueness across all 147 main classes, and large-order n = 11, 13 MITM DP counts) remain external exact Python certificates as documented in BARRIERS.md. Ryser's Conjecture for general odd orders remains open."
+  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Proves all 5 of 5 structural theorem families unconditionally in pure-kernel Lean 4 (odd-order Delta-lemma no-go and mod-4 Z_2-defect dichotomy; odd-order group mates and heterogeneous block extensions; intercalate turn law and Z_5/Z_7 trade and cofactor radii including pairwise distinctness of all 66 reduced distance-9 Z_7 trade grids and T = 19 with an internal zero-cofactor cell across all distance-9 Z_7 trades; Best-Wanless Walsh-Hadamard sign-nullity wall; and conflict-clique LP collapse plus exact Chvatal rank 2 of S_9 over P_line(Z_4) violated at 27/13 on CG_1 and valid on CG_2, alongside foundational cyclic parity, exact nu(Z_8) = 7, the concrete order-9 witness LS9fewtrans with exact transversal count T = 68 (order-9 minimality is cited from McKay-McLeod-Wanless 2006 and not proved in Lean), and orthogonal-mate bounds; 70 compared theorems total; 70/73 claims in pure-kernel Lean 4; 246 explicitly listed declarations audited in Verify.lean). Three exhaustive computational censuses (1 <= n <= 7 orbit-stabilizer classification of 166 main / 593 isotopy classes including 147 main / 564 isotopy classes and 16,942,080 reduced squares at n = 7, order-7 total-null uniqueness across all 147 main classes, and large-order n = 11, 13 MITM DP counts) are reported in the companion materials outside Lean as documented in BARRIERS.md. Ryser's Conjecture for general odd orders remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -185,14 +203,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build, Verify.lean) and packaged for Palomar Comparator comparison; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "All 5 of 5 structural theorem families and 70 of 70 compared theorems (70/73 total claims) are proved unconditionally in pure-kernel Lean 4, including the concrete order-9 witness LS9fewtrans with certified exact count T = 68 (class-wide order-9 minimality is cited from McKay-McLeod-Wanless 2006 and not proved in Lean). Three large-scale finite computational censuses (complete 1 <= n <= 7 orbit-stabilizer enumeration of 166 main / 593 isotopy classes across orders 1..7, including 16,942,080 reduced / 147 main classes at n = 7; uniqueness of the 2 total-null classes across all 147 order-7 main classes; and large-order MITM DP counts at n = 11, 13) remain external zero-float Python certificates as documented in BARRIERS.md. Ryser's Conjecture for general odd orders remains open."
@@ -201,7 +219,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. An automated statement-fidelity assessment recorded in RyserTransversals/fidelity.json documents the 70 formal Lean theorem statements mapped against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs (verdict PASS, 0 blocking issues). No human mathematician has yet refereed the proof."
+  notes: "Checked locally via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (246 explicitly listed declarations in Verify.lean; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in RyserTransversals/fidelity.json maps the 70 formal Lean theorem statements against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "RyserTransversals"
