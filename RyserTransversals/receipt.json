@@ -1,15 +1,16 @@
 {
   "status": "PASS",
   "verify_file": "RyserTransversals/Verify.lean",
-  "print_axioms_statements": 246,
+  "declarations_verified": 246,
+  "axioms_stdout_sha256": "f22e07f432d587372caabb7f9980c6212a642c7797ea9ef40156e1b92dbf77de",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 137,
+      "line": 87,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.IsOrthogonalMate.transversalCount_ge_sub_hammingDist",
-      "snippet": "n - LatinSquare.hammingDist L L' ≤ transversalCount L'",
+      "snippet": "theorem transversalCount_ge_sub_hammingDist {n : ℕ} {L M : LatinSquare n} (h : IsOrthogonalMate L M) (L' : LatinSquare n) : n - LatinSquare.",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -33,10 +34,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 985,
+      "line": 646,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.best_wanless_4point_sums",
-      "snippet": "signedSumRC L = (tPP L : ℤ) + tPM L - tMP L - tMM L ∧",
+      "snippet": "theorem best_wanless_4point_sums {n : ℕ} (L : LatinSquare n) : (transversalCount L : ℤ) = (tPP L : ℤ) + tPM L + tMP L + tMM L ∧ signedSumRC ",
       "details": [],
       "sources": [
         "static"
@@ -44,10 +45,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 995,
+      "line": 649,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.best_wanless_walsh_hadamard",
-      "snippet": "4 * (tPM L : ℤ) = (transversalCount L : ℤ) + signedSumRC L - signedSumRS L - signedSumCS L ∧",
+      "snippet": "theorem best_wanless_walsh_hadamard {n : ℕ} (L : LatinSquare n) : 4 * (tPP L : ℤ) = (transversalCount L : ℤ) + signedSumRC L + signedSumRS L",
       "details": [],
       "sources": [
         "static"
@@ -55,10 +56,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1420,
+      "line": 902,
       "kind": "division_operator",
       "declaration": "RyserTransversals.cg1_pclique_z4_le_32_9",
-      "snippet": "∑ p : Fin 4 × Fin 4, x p ≤ (32 : ℚ) / 9",
+      "snippet": "theorem cg1_pclique_z4_le_32_9 {x : Fin 4 × Fin 4 → ℚ} (hx : InCG1 (InPClique (cyclicSquare 4)) x) : ∑ p : Fin 4 × Fin 4, x p ≤ (32 : ℚ) / 9",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -70,10 +71,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1493,
+      "line": 931,
       "kind": "division_operator",
       "declaration": "RyserTransversals.cg1_pline_z4_le_24_7",
-      "snippet": "∑ p : Fin 4 × Fin 4, x p ≤ (24 : ℚ) / 7",
+      "snippet": "theorem cg1_pline_z4_le_24_7 {x : Fin 4 × Fin 4 → ℚ} (hx : InCG1 (InPLine (cyclicSquare 4)) x) : ∑ p : Fin 4 × Fin 4, x p ≤ (24 : ℚ) / 7",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -85,10 +86,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1355,
+      "line": 876,
       "kind": "division_operator",
       "declaration": "RyserTransversals.clique_lp_collapse",
-      "snippet": "InPClique L (fun _ => (1 : ℚ) / n) ∧",
+      "snippet": "theorem clique_lp_collapse {n : ℕ} (hn : 4 ≤ n) (L : LatinSquare n) : (∀ x, InPLine L x → ∑ p : Fin n × Fin n, x p ≤ (n : ℚ)) ∧ (∀ x, InPCli",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -100,7 +101,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 740,
+      "line": 510,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.cyclicShiftPerm",
       "snippet": "invFun i := i - s",
@@ -124,10 +125,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 184,
+      "line": 118,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.cyclicSquare_even_partialTransversal_card_le",
-      "snippet": "S.card ≤ 2 * k - 1",
+      "snippet": "theorem cyclicSquare_even_partialTransversal_card_le (k : ℕ) (hk : 1 ≤ k) (S : Finset (Fin (2 * k) × Fin (2 * k))) (hS : IsPartialTransversa",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -152,7 +153,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 201,
+      "line": 125,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.deltaTarget",
       "snippet": "(∑ r : Fin n, α r) + (∑ c : Fin n, β c) - (∑ s : Fin n, γ s)",
@@ -176,7 +177,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 235,
+      "line": 142,
       "kind": "division_operator",
       "declaration": "RyserTransversals.minZ2Defect",
       "snippet": "if n % 4 = 1 then (n + 1) / 2 else n",
@@ -205,10 +206,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 312,
+      "line": 171,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.odd_group_cayley_transversalCount_ge_sub_hamming",
-      "snippet": "n - LatinSquare.hammingDist (cayleySquareOfEquiv e) L' ≤ transversalCount L'",
+      "snippet": "theorem odd_group_cayley_transversalCount_ge_sub_hamming {G : Type*} [Group G] [Fintype G] {n : ℕ} (hodd : Odd (Fintype.card G)) (e : Fin n ",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -219,10 +220,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1464,
+      "line": 921,
       "kind": "division_operator",
       "declaration": "RyserTransversals.s9_cg1_witness_separates",
-      "snippet": "∑ p ∈ z4S9, z4S9CG1Witness p = (27 : ℚ) / 13 ∧",
+      "snippet": "theorem s9_cg1_witness_separates : InCG1 (InPLine (cyclicSquare 4)) z4S9CG1Witness ∧ ∑ p ∈ z4S9, z4S9CG1Witness p = (27 : ℚ) / 13 ∧ (2 : ℚ) ",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -234,10 +235,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 130,
+      "line": 84,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.transversalCount_ge_sub_hammingDist_of_disjoint",
-      "snippet": "n - LatinSquare.hammingDist L L' ≤ transversalCount L'",
+      "snippet": "theorem transversalCount_ge_sub_hammingDist_of_disjoint {n : ℕ} (L L' : LatinSquare n) (T : Fin n → Equiv.Perm (Fin n)) (hT : ∀ a, IsTransve",
       "details": [
         "HSub.hSub at Nat"
       ],
@@ -248,10 +249,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 680,
+      "line": 473,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.turnIntercalate_transversalCount_change",
-      "snippet": "(transversalCount (turnIntercalate L I) : ℤ) - (transversalCount L : ℤ) =",
+      "snippet": "theorem turnIntercalate_transversalCount_change {n : ℕ} (L : LatinSquare n) (I : Intercalate L) : (transversalCount (turnIntercalate L I) : ",
       "details": [],
       "sources": [
         "static"
@@ -259,7 +260,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 721,
+      "line": 501,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.vandermonde",
       "snippet": "((p.2.val : ℤ) - (p.1.val : ℤ))",
@@ -270,10 +271,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 730,
+      "line": 503,
       "kind": "nat_truncating_sub",
       "declaration": "RyserTransversals.vandermonde_mul_signedSumCS",
-      "snippet": "(((L.entry p.2 (σ p.2)).val : ℤ) - ((L.entry p.1 (σ p.1)).val : ℤ)) =",
+      "snippet": "theorem vandermonde_mul_signedSumCS {n : ℕ} (L : LatinSquare n) : ∑ σ : Equiv.Perm (Fin n), (Equiv.Perm.sign σ : ℤ) * ∏ p ∈ (Finset.univ : F",
       "details": [],
       "sources": [
         "static"
@@ -281,7 +282,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1425,
+      "line": 906,
       "kind": "division_operator",
       "declaration": "RyserTransversals.z4HalfWitness",
       "snippet": "(1 : ℚ) / 2",
@@ -296,7 +297,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1434,
+      "line": 911,
       "kind": "division_operator",
       "declaration": "RyserTransversals.z4S9CG1Witness",
       "snippet": "(7 : ℚ) / 26",
@@ -311,10 +312,10 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 1498,
+      "line": 933,
       "kind": "division_operator",
       "declaration": "RyserTransversals.z4_cg1_hierarchy_strict_and_tight",
-      "snippet": "((24 : ℚ) / 7 < 32 / 9 ∧ (32 : ℚ) / 9 < 4) ∧",
+      "snippet": "theorem z4_cg1_hierarchy_strict_and_tight : ((24 : ℚ) / 7 < 32 / 9 ∧ (32 : ℚ) / 9 < 4) ∧ (∑ _p : Fin 4 × Fin 4, ((3 : ℚ) / 14) = 24 / 7) ∧ (",
       "details": [
         "HDiv.hDiv",
         "HDiv.hDiv at Rat"
@@ -362,1572 +363,6 @@
       }
     ]
   },
-  "target": "RyserTransversals",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "RyserTransversals/Sanity.lean",
-  "source_files": 9,
-  "sources_sha256": "ef4f6a71c1fcc52245380ce015c3d227b3ec41146f149498489091a75ad016af",
-  "per_file_sha256": {
-    "RyserTransversals.lean": "2f5120de25556e98042505593be57ef030a4129b47272e532ae31d7890167481",
-    "RyserTransversals/Basic.lean": "056723f8bdf1ae736030fdb67c11f969c3ea2d1c674cfa07fa1c39f46814328f",
-    "RyserTransversals/Defs.lean": "03851aeb06525d06471eed572eba56260d7723e229f42cdbdb235462424efb6e",
-    "RyserTransversals/DeltaAndGroupMates.lean": "b124d03a292c08ec498b5726266cd657fb07fa0ed960eebe36adc437a4db0bb3",
-    "RyserTransversals/IntercalatesAndRadii.lean": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
-    "RyserTransversals/LS9FewTrans.lean": "0efe60de26b9a400df9c3be8fe0cb65928da4757452fb4a8c7dda27d56b9c162",
-    "RyserTransversals/Sanity.lean": "bc4859eb82e67ea627a2a09c44eb6585af61ba850d9be60858b6573d8765aa41",
-    "RyserTransversals/SignNullityAndCG1.lean": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
-    "RyserTransversals/Verify.lean": "cb1732ccbb93300e706c538d70026d81061908c8238322300d111b447888a711"
-  },
-  "inputs_sha256": {
-    "RyserTransversals/Verify.lean": "cb1732ccbb93300e706c538d70026d81061908c8238322300d111b447888a711",
-    "RyserTransversals.lean": "2f5120de25556e98042505593be57ef030a4129b47272e532ae31d7890167481",
-    "RyserTransversals/Basic.lean": "056723f8bdf1ae736030fdb67c11f969c3ea2d1c674cfa07fa1c39f46814328f",
-    "RyserTransversals/Defs.lean": "03851aeb06525d06471eed572eba56260d7723e229f42cdbdb235462424efb6e",
-    "RyserTransversals/DeltaAndGroupMates.lean": "b124d03a292c08ec498b5726266cd657fb07fa0ed960eebe36adc437a4db0bb3",
-    "RyserTransversals/IntercalatesAndRadii.lean": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
-    "RyserTransversals/LS9FewTrans.lean": "0efe60de26b9a400df9c3be8fe0cb65928da4757452fb4a8c7dda27d56b9c162",
-    "RyserTransversals/SignNullityAndCG1.lean": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "9bbbc113b2179e5845805ac11c010ed417979ab9052b2afb49b5c6005ffde526"
-  },
-  "per_file_code_signatures": {
-    "RyserTransversals.lean": {
-      "code_sha256": "7709bac8303be7c7f95785a631e5e85983cf6176b32a55a9f6656fcceac87886",
-      "code_lines": 7,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/Basic.lean": {
-      "code_sha256": "46bf2d12aba97bb9b6a8fc993dbf32a18783283d816672b103a52cb84331d58a",
-      "code_lines": 992,
-      "doc_slots": [
-        [
-          13,
-          false,
-          "mod_doc"
-        ],
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "mod_doc"
-        ],
-        [
-          82,
-          false,
-          "mod_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          121,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          198,
-          false,
-          "mod_doc"
-        ],
-        [
-          218,
-          false,
-          "mod_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          230,
-          false,
-          "decl_doc"
-        ],
-        [
-          274,
-          false,
-          "decl_doc"
-        ],
-        [
-          292,
-          false,
-          "decl_doc"
-        ],
-        [
-          298,
-          false,
-          "decl_doc"
-        ],
-        [
-          352,
-          false,
-          "decl_doc"
-        ],
-        [
-          366,
-          false,
-          "mod_doc"
-        ],
-        [
-          366,
-          false,
-          "decl_doc"
-        ],
-        [
-          373,
-          false,
-          "decl_doc"
-        ],
-        [
-          508,
-          false,
-          "decl_doc"
-        ],
-        [
-          520,
-          false,
-          "decl_doc"
-        ],
-        [
-          523,
-          false,
-          "decl_doc"
-        ],
-        [
-          525,
-          false,
-          "decl_doc"
-        ],
-        [
-          630,
-          false,
-          "mod_doc"
-        ],
-        [
-          630,
-          false,
-          "decl_doc"
-        ],
-        [
-          638,
-          false,
-          "decl_doc"
-        ],
-        [
-          640,
-          false,
-          "decl_doc"
-        ],
-        [
-          646,
-          false,
-          "decl_doc"
-        ],
-        [
-          674,
-          false,
-          "decl_doc"
-        ],
-        [
-          795,
-          false,
-          "decl_doc"
-        ],
-        [
-          804,
-          false,
-          "decl_doc"
-        ],
-        [
-          862,
-          false,
-          "decl_doc"
-        ],
-        [
-          876,
-          false,
-          "decl_doc"
-        ],
-        [
-          891,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/Defs.lean": {
-      "code_sha256": "9a331224aecfbf61bc0f78bc060c72d097750682dcf3a22bdea86cc9bfdeb141",
-      "code_lines": 842,
-      "doc_slots": [
-        [
-          16,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "mod_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          47,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          58,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          63,
-          false,
-          "decl_doc"
-        ],
-        [
-          67,
-          false,
-          "decl_doc"
-        ],
-        [
-          70,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "mod_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          85,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "decl_doc"
-        ],
-        [
-          197,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "mod_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ],
-        [
-          213,
-          false,
-          "decl_doc"
-        ],
-        [
-          343,
-          false,
-          "decl_doc"
-        ],
-        [
-          364,
-          false,
-          "decl_doc"
-        ],
-        [
-          368,
-          false,
-          "decl_doc"
-        ],
-        [
-          371,
-          false,
-          "decl_doc"
-        ],
-        [
-          374,
-          false,
-          "decl_doc"
-        ],
-        [
-          379,
-          false,
-          "decl_doc"
-        ],
-        [
-          381,
-          false,
-          "decl_doc"
-        ],
-        [
-          383,
-          false,
-          "decl_doc"
-        ],
-        [
-          385,
-          false,
-          "decl_doc"
-        ],
-        [
-          387,
-          false,
-          "decl_doc"
-        ],
-        [
-          390,
-          false,
-          "decl_doc"
-        ],
-        [
-          393,
-          false,
-          "decl_doc"
-        ],
-        [
-          402,
-          false,
-          "decl_doc"
-        ],
-        [
-          409,
-          false,
-          "decl_doc"
-        ],
-        [
-          422,
-          false,
-          "decl_doc"
-        ],
-        [
-          473,
-          false,
-          "decl_doc"
-        ],
-        [
-          475,
-          false,
-          "decl_doc"
-        ],
-        [
-          526,
-          false,
-          "mod_doc"
-        ],
-        [
-          526,
-          false,
-          "decl_doc"
-        ],
-        [
-          528,
-          false,
-          "decl_doc"
-        ],
-        [
-          530,
-          false,
-          "decl_doc"
-        ],
-        [
-          532,
-          false,
-          "decl_doc"
-        ],
-        [
-          534,
-          false,
-          "decl_doc"
-        ],
-        [
-          538,
-          false,
-          "decl_doc"
-        ],
-        [
-          542,
-          false,
-          "decl_doc"
-        ],
-        [
-          550,
-          false,
-          "decl_doc"
-        ],
-        [
-          552,
-          false,
-          "decl_doc"
-        ],
-        [
-          603,
-          false,
-          "decl_doc"
-        ],
-        [
-          654,
-          false,
-          "decl_doc"
-        ],
-        [
-          666,
-          false,
-          "decl_doc"
-        ],
-        [
-          717,
-          false,
-          "decl_doc"
-        ],
-        [
-          726,
-          false,
-          "decl_doc"
-        ],
-        [
-          727,
-          false,
-          "decl_doc"
-        ],
-        [
-          736,
-          false,
-          "decl_doc"
-        ],
-        [
-          737,
-          false,
-          "decl_doc"
-        ],
-        [
-          742,
-          false,
-          "decl_doc"
-        ],
-        [
-          744,
-          false,
-          "decl_doc"
-        ],
-        [
-          748,
-          false,
-          "decl_doc"
-        ],
-        [
-          753,
-          false,
-          "decl_doc"
-        ],
-        [
-          756,
-          false,
-          "decl_doc"
-        ],
-        [
-          758,
-          false,
-          "decl_doc"
-        ],
-        [
-          762,
-          false,
-          "decl_doc"
-        ],
-        [
-          764,
-          false,
-          "decl_doc"
-        ],
-        [
-          766,
-          false,
-          "decl_doc"
-        ],
-        [
-          770,
-          false,
-          "decl_doc"
-        ],
-        [
-          776,
-          false,
-          "decl_doc"
-        ],
-        [
-          780,
-          false,
-          "mod_doc"
-        ],
-        [
-          780,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/DeltaAndGroupMates.lean": {
-      "code_sha256": "c38d7c03404e3cd9800fae19d7587815d1a71a9886135cfb38e1fcdc73d71355",
-      "code_lines": 1356,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "decl_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          289,
-          false,
-          "mod_doc"
-        ],
-        [
-          295,
-          false,
-          "decl_doc"
-        ],
-        [
-          326,
-          false,
-          "decl_doc"
-        ],
-        [
-          369,
-          false,
-          "decl_doc"
-        ],
-        [
-          504,
-          false,
-          "decl_doc"
-        ],
-        [
-          769,
-          false,
-          "mod_doc"
-        ],
-        [
-          769,
-          false,
-          "decl_doc"
-        ],
-        [
-          788,
-          false,
-          "decl_doc"
-        ],
-        [
-          799,
-          false,
-          "decl_doc"
-        ],
-        [
-          811,
-          false,
-          "decl_doc"
-        ],
-        [
-          816,
-          false,
-          "decl_doc"
-        ],
-        [
-          824,
-          false,
-          "decl_doc"
-        ],
-        [
-          843,
-          false,
-          "decl_doc"
-        ],
-        [
-          964,
-          false,
-          "decl_doc"
-        ],
-        [
-          1128,
-          false,
-          "decl_doc"
-        ],
-        [
-          1134,
-          false,
-          "decl_doc"
-        ],
-        [
-          1138,
-          false,
-          "mod_doc"
-        ],
-        [
-          1138,
-          false,
-          "decl_doc"
-        ],
-        [
-          1158,
-          false,
-          "decl_doc"
-        ],
-        [
-          1175,
-          false,
-          "decl_doc"
-        ],
-        [
-          1179,
-          false,
-          "decl_doc"
-        ],
-        [
-          1183,
-          false,
-          "decl_doc"
-        ],
-        [
-          1214,
-          false,
-          "mod_doc"
-        ],
-        [
-          1225,
-          false,
-          "decl_doc"
-        ],
-        [
-          1234,
-          false,
-          "mod_doc"
-        ],
-        [
-          1234,
-          false,
-          "decl_doc"
-        ],
-        [
-          1265,
-          false,
-          "decl_doc"
-        ],
-        [
-          1314,
-          false,
-          "mod_doc"
-        ],
-        [
-          1323,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/IntercalatesAndRadii.lean": {
-      "code_sha256": "3c944d9a1c151671c5204b5c4e3d229499b80854c0d3feb98cba087bd90ad07d",
-      "code_lines": 2107,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          9,
-          false,
-          "mod_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "mod_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          223,
-          false,
-          "decl_doc"
-        ],
-        [
-          245,
-          false,
-          "decl_doc"
-        ],
-        [
-          306,
-          false,
-          "decl_doc"
-        ],
-        [
-          336,
-          false,
-          "decl_doc"
-        ],
-        [
-          378,
-          false,
-          "decl_doc"
-        ],
-        [
-          468,
-          false,
-          "mod_doc"
-        ],
-        [
-          468,
-          false,
-          "decl_doc"
-        ],
-        [
-          484,
-          false,
-          "decl_doc"
-        ],
-        [
-          611,
-          false,
-          "decl_doc"
-        ],
-        [
-          622,
-          false,
-          "decl_doc"
-        ],
-        [
-          693,
-          false,
-          "mod_doc"
-        ],
-        [
-          693,
-          false,
-          "decl_doc"
-        ],
-        [
-          745,
-          false,
-          "decl_doc"
-        ],
-        [
-          758,
-          false,
-          "decl_doc"
-        ],
-        [
-          775,
-          false,
-          "decl_doc"
-        ],
-        [
-          777,
-          false,
-          "decl_doc"
-        ],
-        [
-          781,
-          false,
-          "decl_doc"
-        ],
-        [
-          783,
-          false,
-          "decl_doc"
-        ],
-        [
-          788,
-          false,
-          "decl_doc"
-        ],
-        [
-          791,
-          false,
-          "decl_doc"
-        ],
-        [
-          793,
-          false,
-          "decl_doc"
-        ],
-        [
-          950,
-          false,
-          "decl_doc"
-        ],
-        [
-          1071,
-          false,
-          "decl_doc"
-        ],
-        [
-          1276,
-          false,
-          "decl_doc"
-        ],
-        [
-          1323,
-          false,
-          "mod_doc"
-        ],
-        [
-          1323,
-          false,
-          "decl_doc"
-        ],
-        [
-          1325,
-          false,
-          "decl_doc"
-        ],
-        [
-          1347,
-          false,
-          "decl_doc"
-        ],
-        [
-          1585,
-          false,
-          "decl_doc"
-        ],
-        [
-          1596,
-          false,
-          "decl_doc"
-        ],
-        [
-          1647,
-          false,
-          "mod_doc"
-        ],
-        [
-          2075,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/LS9FewTrans.lean": {
-      "code_sha256": "b57880776eeac9de62f3172a2caf06d35151919732a1d12c2314d57053c1b4a0",
-      "code_lines": 418,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "decl_doc"
-        ],
-        [
-          161,
-          false,
-          "mod_doc"
-        ],
-        [
-          287,
-          false,
-          "mod_doc"
-        ],
-        [
-          408,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/Sanity.lean": {
-      "code_sha256": "173fd46b31e5afe72397d6c1c4652cb3c88fc6ed166ff9a10ba7adda43a6dbc8",
-      "code_lines": 678,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          74,
-          false,
-          "mod_doc"
-        ],
-        [
-          468,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/SignNullityAndCG1.lean": {
-      "code_sha256": "95559fe301d15844c7f23f5a010943eb1073ebeddd9c943cfdfebb4ebb65b57e",
-      "code_lines": 1621,
-      "doc_slots": [
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          138,
-          false,
-          "decl_doc"
-        ],
-        [
-          145,
-          false,
-          "mod_doc"
-        ],
-        [
-          145,
-          false,
-          "decl_doc"
-        ],
-        [
-          248,
-          false,
-          "decl_doc"
-        ],
-        [
-          317,
-          false,
-          "decl_doc"
-        ],
-        [
-          452,
-          false,
-          "mod_doc"
-        ],
-        [
-          452,
-          false,
-          "decl_doc"
-        ],
-        [
-          454,
-          false,
-          "decl_doc"
-        ],
-        [
-          456,
-          false,
-          "decl_doc"
-        ],
-        [
-          481,
-          false,
-          "decl_doc"
-        ],
-        [
-          510,
-          false,
-          "mod_doc"
-        ],
-        [
-          528,
-          false,
-          "decl_doc"
-        ],
-        [
-          548,
-          false,
-          "decl_doc"
-        ],
-        [
-          568,
-          false,
-          "decl_doc"
-        ],
-        [
-          582,
-          false,
-          "mod_doc"
-        ],
-        [
-          582,
-          false,
-          "decl_doc"
-        ],
-        [
-          737,
-          false,
-          "decl_doc"
-        ],
-        [
-          769,
-          false,
-          "decl_doc"
-        ],
-        [
-          800,
-          false,
-          "decl_doc"
-        ],
-        [
-          828,
-          false,
-          "decl_doc"
-        ],
-        [
-          846,
-          false,
-          "mod_doc"
-        ],
-        [
-          846,
-          false,
-          "decl_doc"
-        ],
-        [
-          862,
-          false,
-          "decl_doc"
-        ],
-        [
-          886,
-          false,
-          "mod_doc"
-        ],
-        [
-          886,
-          false,
-          "decl_doc"
-        ],
-        [
-          943,
-          false,
-          "decl_doc"
-        ],
-        [
-          969,
-          false,
-          "decl_doc"
-        ],
-        [
-          1112,
-          false,
-          "decl_doc"
-        ],
-        [
-          1131,
-          false,
-          "decl_doc"
-        ],
-        [
-          1247,
-          false,
-          "decl_doc"
-        ],
-        [
-          1489,
-          false,
-          "decl_doc"
-        ],
-        [
-          1496,
-          false,
-          "decl_doc"
-        ],
-        [
-          1612,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "RyserTransversals/Verify.lean": {
-      "code_sha256": "aa8f86982f8f90e0c5b486bb893895f108ed50e83eddd386b3bdbd6590591ffe",
-      "code_lines": 494,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          152,
-          false,
-          "mod_doc"
-        ],
-        [
-          234,
-          false,
-          "mod_doc"
-        ],
-        [
-          362,
-          false,
-          "mod_doc"
-        ],
-        [
-          490,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "9bbbc113b2179e5845805ac11c010ed417979ab9052b2afb49b5c6005ffde526",
-    "lakefile.toml": "b0652cf379fb48aad72b22bdba15b128ba2ee03527c56310280192c0ba4dc56d"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "RyserTransversals.Sanity.kleinFourPerm_isTransversal",
-      "RyserTransversals.Sanity.odd_card_F21",
-      "RyserTransversals.Sanity.zero_mem_inPClique",
-      "RyserTransversals.Sanity.zero_mem_inPLine",
-      "RyserTransversals.Sanity.zero_isIntegerPoint",
-      "RyserTransversals.Sanity.zero_mem_inCG1_pclique_z4",
-      "RyserTransversals.Sanity.zero_mem_inCG1_pline_z4",
-      "RyserTransversals.Sanity.zero_mem_inCG2_pline_z4",
-      "RyserTransversals.Sanity.latinSquare_pos",
-      "RyserTransversals.Sanity.latinSquare_neg",
-      "RyserTransversals.Sanity.ofInjective_pos",
-      "RyserTransversals.Sanity.ofInjective_neg",
-      "RyserTransversals.Sanity.colEquiv_pos",
-      "RyserTransversals.Sanity.colEquiv_neg",
-      "RyserTransversals.Sanity.isReduced_pos",
-      "RyserTransversals.Sanity.isReduced_neg",
-      "RyserTransversals.Sanity.hammingDist_pos",
-      "RyserTransversals.Sanity.hammingDist_neg",
-      "RyserTransversals.Sanity.isTransversal_pos",
-      "RyserTransversals.Sanity.isTransversal_neg",
-      "RyserTransversals.Sanity.symPerm_pos",
-      "RyserTransversals.Sanity.symPerm_neg",
-      "RyserTransversals.Sanity.transversalFinset_pos",
-      "RyserTransversals.Sanity.transversalFinset_neg",
-      "RyserTransversals.Sanity.transversalCount_pos",
-      "RyserTransversals.Sanity.transversalCount_neg",
-      "RyserTransversals.Sanity.hasTransversal_pos",
-      "RyserTransversals.Sanity.hasTransversal_neg",
-      "RyserTransversals.Sanity.isBachelorCell_pos",
-      "RyserTransversals.Sanity.isBachelorCell_neg",
-      "RyserTransversals.Sanity.isPartialTransversal_pos",
-      "RyserTransversals.Sanity.isPartialTransversal_neg",
-      "RyserTransversals.Sanity.isOrthogonalMate_pos",
-      "RyserTransversals.Sanity.isOrthogonalMate_neg",
-      "RyserTransversals.Sanity.cayleySquareOfEquiv_pos",
-      "RyserTransversals.Sanity.cayleySquareOfEquiv_neg",
-      "RyserTransversals.Sanity.cayleySquare_pos",
-      "RyserTransversals.Sanity.cayleySquare_neg",
-      "RyserTransversals.Sanity.cyclicSquare_pos",
-      "RyserTransversals.Sanity.cyclicSquare_neg",
-      "RyserTransversals.Sanity.deltaTarget_pos",
-      "RyserTransversals.Sanity.deltaTarget_neg",
-      "RyserTransversals.Sanity.isZeroDefectDelta_pos",
-      "RyserTransversals.Sanity.isZeroDefectDelta_neg",
-      "RyserTransversals.Sanity.z2DefectCount_pos",
-      "RyserTransversals.Sanity.z2DefectCount_neg",
-      "RyserTransversals.Sanity.z2TargetOdd_pos",
-      "RyserTransversals.Sanity.z2TargetOdd_neg",
-      "RyserTransversals.Sanity.minZ2Defect_pos",
-      "RyserTransversals.Sanity.minZ2Defect_neg",
-      "RyserTransversals.Sanity.defectQuad_pos",
-      "RyserTransversals.Sanity.defectQuad_neg",
-      "RyserTransversals.Sanity.groupMateOfEquiv_pos",
-      "RyserTransversals.Sanity.groupMateOfEquiv_neg",
-      "RyserTransversals.Sanity.f21_pos",
-      "RyserTransversals.Sanity.f21_neg",
-      "RyserTransversals.Sanity.f21Scale_pos",
-      "RyserTransversals.Sanity.f21Scale_neg",
-      "RyserTransversals.Sanity.f21Equiv_pos",
-      "RyserTransversals.Sanity.f21Equiv_neg",
-      "RyserTransversals.Sanity.heteroExt_pos",
-      "RyserTransversals.Sanity.heteroExt_neg",
-      "RyserTransversals.Sanity.n5NonGroup_pos",
-      "RyserTransversals.Sanity.n5NonGroup_neg",
-      "RyserTransversals.Sanity.hetero15Blocks_pos",
-      "RyserTransversals.Sanity.hetero15Blocks_neg",
-      "RyserTransversals.Sanity.hetero15Witness_pos",
-      "RyserTransversals.Sanity.hetero15Witness_neg",
-      "RyserTransversals.Sanity.intercalate_pos",
-      "RyserTransversals.Sanity.intercalate_neg",
-      "RyserTransversals.Sanity.turnIntercalate_pos",
-      "RyserTransversals.Sanity.turnIntercalate_neg",
-      "RyserTransversals.Sanity.switched_pos",
-      "RyserTransversals.Sanity.switched_neg",
-      "RyserTransversals.Sanity.intercalateHitCount_pos",
-      "RyserTransversals.Sanity.intercalateHitCount_neg",
-      "RyserTransversals.Sanity.k0Transversals_pos",
-      "RyserTransversals.Sanity.k0Transversals_neg",
-      "RyserTransversals.Sanity.k1Transversals_pos",
-      "RyserTransversals.Sanity.k1Transversals_neg",
-      "RyserTransversals.Sanity.intercalateCount_pos",
-      "RyserTransversals.Sanity.intercalateCount_neg",
-      "RyserTransversals.Sanity.symSign_pos",
-      "RyserTransversals.Sanity.symSign_neg",
-      "RyserTransversals.Sanity.signedSumRC_pos",
-      "RyserTransversals.Sanity.signedSumRC_neg",
-      "RyserTransversals.Sanity.signedSumRS_pos",
-      "RyserTransversals.Sanity.signedSumRS_neg",
-      "RyserTransversals.Sanity.signedSumCS_pos",
-      "RyserTransversals.Sanity.signedSumCS_neg",
-      "RyserTransversals.Sanity.cofactorCS_pos",
-      "RyserTransversals.Sanity.cofactorCS_neg",
-      "RyserTransversals.Sanity.vandermonde_pos",
-      "RyserTransversals.Sanity.vandermonde_neg",
-      "RyserTransversals.Sanity.cyclicShiftPerm_pos",
-      "RyserTransversals.Sanity.cyclicShiftPerm_neg",
-      "RyserTransversals.Sanity.translateCyclic_pos",
-      "RyserTransversals.Sanity.translateCyclic_neg",
-      "RyserTransversals.Sanity.l5_d8_pos",
-      "RyserTransversals.Sanity.l5_d8_neg",
-      "RyserTransversals.Sanity.l7_d9_red_pos",
-      "RyserTransversals.Sanity.l7_d9_red_neg",
-      "RyserTransversals.Sanity.l7_d9_unred_pos",
-      "RyserTransversals.Sanity.l7_d9_unred_neg",
-      "RyserTransversals.Sanity.l7_d10_red_pos",
-      "RyserTransversals.Sanity.l7_d10_red_neg",
-      "RyserTransversals.Sanity.tPP_pos",
-      "RyserTransversals.Sanity.tPP_neg",
-      "RyserTransversals.Sanity.tPM_pos",
-      "RyserTransversals.Sanity.tPM_neg",
-      "RyserTransversals.Sanity.tMP_pos",
-      "RyserTransversals.Sanity.tMP_neg",
-      "RyserTransversals.Sanity.tMM_pos",
-      "RyserTransversals.Sanity.tMM_neg",
-      "RyserTransversals.Sanity.applyIsotopy_pos",
-      "RyserTransversals.Sanity.applyIsotopy_neg",
-      "RyserTransversals.Sanity.transpose_pos",
-      "RyserTransversals.Sanity.transpose_neg",
-      "RyserTransversals.Sanity.rowSymConj_pos",
-      "RyserTransversals.Sanity.rowSymConj_neg",
-      "RyserTransversals.Sanity.bachelorCellCount_pos",
-      "RyserTransversals.Sanity.bachelorCellCount_neg",
-      "RyserTransversals.Sanity.n7TotalNullWit24_pos",
-      "RyserTransversals.Sanity.n7TotalNullWit24_neg",
-      "RyserTransversals.Sanity.n7TotalNullWit16_pos",
-      "RyserTransversals.Sanity.n7TotalNullWit16_neg",
-      "RyserTransversals.Sanity.kleinFourSquare_pos",
-      "RyserTransversals.Sanity.kleinFourSquare_neg",
-      "RyserTransversals.Sanity.n7LS7mu_pos",
-      "RyserTransversals.Sanity.n7LS7mu_neg",
-      "RyserTransversals.Sanity.n7LS7muIntercalate1_pos",
-      "RyserTransversals.Sanity.n7LS7muIntercalate1_neg",
-      "RyserTransversals.Sanity.n7Flip1_pos",
-      "RyserTransversals.Sanity.n7Flip1_neg",
-      "RyserTransversals.Sanity.n7Flip1Intercalate2_pos",
-      "RyserTransversals.Sanity.n7Flip1Intercalate2_neg",
-      "RyserTransversals.Sanity.n7EvenPos_pos",
-      "RyserTransversals.Sanity.n7EvenPos_neg",
-      "RyserTransversals.Sanity.conflicts_pos",
-      "RyserTransversals.Sanity.conflicts_neg",
-      "RyserTransversals.Sanity.isConflictClique_pos",
-      "RyserTransversals.Sanity.isConflictClique_neg",
-      "RyserTransversals.Sanity.isLineSubset_pos",
-      "RyserTransversals.Sanity.isLineSubset_neg",
-      "RyserTransversals.Sanity.inPLine_pos",
-      "RyserTransversals.Sanity.inPLine_neg",
-      "RyserTransversals.Sanity.inPClique_pos",
-      "RyserTransversals.Sanity.inPClique_neg",
-      "RyserTransversals.Sanity.isIntegerPoint_pos",
-      "RyserTransversals.Sanity.isIntegerPoint_neg",
-      "RyserTransversals.Sanity.inCG1_pos",
-      "RyserTransversals.Sanity.inCG1_neg",
-      "RyserTransversals.Sanity.inCG2_pos",
-      "RyserTransversals.Sanity.inCG2_neg",
-      "RyserTransversals.Sanity.z4S9_pos",
-      "RyserTransversals.Sanity.z4S9_neg",
-      "RyserTransversals.Sanity.z4HalfWitness_pos",
-      "RyserTransversals.Sanity.z4HalfWitness_neg",
-      "RyserTransversals.Sanity.z4S9CG1Witness_pos",
-      "RyserTransversals.Sanity.z4S9CG1Witness_neg",
-      "RyserTransversals.Sanity.z4LineCG1Weight_pos",
-      "RyserTransversals.Sanity.z4LineCG1Weight_neg",
-      "RyserTransversals.Sanity.ls9FewTrans_pos",
-      "RyserTransversals.Sanity.ls9FewTrans_neg",
-      "RyserTransversals.Sanity.transversalCount_ge_sub_hammingDist_of_disjoint_nonvacuous",
-      "RyserTransversals.Sanity.transversalCount_ge_sub_hammingDist_nonvacuous",
-      "RyserTransversals.Sanity.cyclicSquare_even_no_transversal_nonvacuous",
-      "RyserTransversals.Sanity.cyclicSquare_odd_has_transversal_nonvacuous",
-      "RyserTransversals.Sanity.cyclicSquare_odd_transversalCount_pos_nonvacuous",
-      "RyserTransversals.Sanity.cyclicSquare_even_partialTransversal_card_le_nonvacuous",
-      "RyserTransversals.Sanity.delta_lemma_obstruction_nonvacuous",
-      "RyserTransversals.Sanity.delta_zero_defect_odd_no_go_nonvacuous",
-      "RyserTransversals.Sanity.defectQuad_max_lower_bound_nonvacuous",
-      "RyserTransversals.Sanity.z2_defect_lower_bound_nonvacuous",
-      "RyserTransversals.Sanity.z2_defect_tight_nonvacuous",
-      "RyserTransversals.Sanity.z2_min_defect_dichotomy_nonvacuous",
-      "RyserTransversals.Sanity.odd_group_sq_bijective_nonvacuous",
-      "RyserTransversals.Sanity.odd_group_cayley_orthogonalMate_nonvacuous",
-      "RyserTransversals.Sanity.cayleySquare_odd_has_orthogonalMate_nonvacuous",
-      "RyserTransversals.Sanity.odd_group_cayley_transversalCount_ge_sub_hamming_nonvacuous",
-      "RyserTransversals.Sanity.odd_group_cayley_no_intercalate_nonvacuous",
-      "RyserTransversals.Sanity.heteroExt_transversalCount_ge_nonvacuous",
-      "RyserTransversals.Sanity.turnIntercalate_involutive_nonvacuous",
-      "RyserTransversals.Sanity.turnIntercalate_hammingDist_nonvacuous",
-      "RyserTransversals.Sanity.intercalate_k2_empty_nonvacuous",
-      "RyserTransversals.Sanity.transversalCount_intercalate_partition_nonvacuous",
-      "RyserTransversals.Sanity.turnIntercalate_k0Transversals_eq_nonvacuous",
-      "RyserTransversals.Sanity.turnIntercalate_transversalCount_change_nonvacuous",
-      "RyserTransversals.Sanity.intercalateCount_cyclic_even_nonvacuous",
-      "RyserTransversals.Sanity.vandermonde_mul_signedSumCS_nonvacuous",
-      "RyserTransversals.Sanity.prime_not_dvd_vandermonde_nonvacuous",
-      "RyserTransversals.Sanity.odd_cyclic_dvd_signedSumCS_nonvacuous",
-      "RyserTransversals.Sanity.exists_unchanged_row_and_col_of_hamming_lt_two_mul_nonvacuous",
-      "RyserTransversals.Sanity.unreduced_to_reduced_of_hamming_lt_two_mul_nonvacuous",
-      "RyserTransversals.Sanity.cofactorCS_translateCyclic_eq_nonvacuous",
-      "RyserTransversals.Sanity.z7_d9_all_t19_and_internal_cofactor_zero_nonvacuous",
-      "RyserTransversals.Sanity.best_wanless_4point_sums_nonvacuous",
-      "RyserTransversals.Sanity.best_wanless_walsh_hadamard_nonvacuous",
-      "RyserTransversals.Sanity.total_sign_null_dvd_four_nonvacuous",
-      "RyserTransversals.Sanity.isotopy_preserves_transversalCount_and_abs_sums_nonvacuous",
-      "RyserTransversals.Sanity.transpose_preserves_transversalCount_and_swaps_sums_nonvacuous",
-      "RyserTransversals.Sanity.rowSymConj_preserves_transversalCount_and_swaps_sums_nonvacuous",
-      "RyserTransversals.Sanity.nonline_conflict_clique_card_le_four_nonvacuous",
-      "RyserTransversals.Sanity.conflict_clique_card_le_max_four_nonvacuous",
-      "RyserTransversals.Sanity.inPClique_imp_inPLine_nonvacuous",
-      "RyserTransversals.Sanity.pline_obj_le_n_nonvacuous",
-      "RyserTransversals.Sanity.clique_lp_collapse_nonvacuous",
-      "RyserTransversals.Sanity.cg1_cut_sound_nonvacuous",
-      "RyserTransversals.Sanity.intPoint_mem_inCG1_nonvacuous",
-      "RyserTransversals.Sanity.valid_of_nonneg_multipliers_nonvacuous",
-      "RyserTransversals.Sanity.z4_no_le8_01_cut_nonvacuous",
-      "RyserTransversals.Sanity.cg1_pclique_z4_le_32_9_nonvacuous",
-      "RyserTransversals.Sanity.s9_in_cg2_over_pline_z4_nonvacuous",
-      "RyserTransversals.Sanity.cg1_pline_z4_le_24_7_nonvacuous"
-    ],
-    "nonvacuous_witnesses": 50,
-    "positive_tests": 88,
-    "negative_tests": 76,
-    "errors": []
-  },
-  "declarations_verified": 246,
-  "axioms_stdout_sha256": "f22e07f432d587372caabb7f9980c6212a642c7797ea9ef40156e1b92dbf77de",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -6064,5 +4499,1569 @@
         "statement": "RyserTransversals.z4S9CG1Witness (1, 2) ≠ 7 / 26"
       }
     ]
+  },
+  "target": "RyserTransversals",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "RyserTransversals/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "24b80131ddb5de59aa53b7b176bc570c59b0e69991f09ca6fe536aca2b6581c8",
+  "per_file_sha256": {
+    "RyserTransversals.lean": "2f5120de25556e98042505593be57ef030a4129b47272e532ae31d7890167481",
+    "RyserTransversals/Basic.lean": "056723f8bdf1ae736030fdb67c11f969c3ea2d1c674cfa07fa1c39f46814328f",
+    "RyserTransversals/Defs.lean": "03851aeb06525d06471eed572eba56260d7723e229f42cdbdb235462424efb6e",
+    "RyserTransversals/DeltaAndGroupMates.lean": "b124d03a292c08ec498b5726266cd657fb07fa0ed960eebe36adc437a4db0bb3",
+    "RyserTransversals/IntercalatesAndRadii.lean": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
+    "RyserTransversals/LS9FewTrans.lean": "0efe60de26b9a400df9c3be8fe0cb65928da4757452fb4a8c7dda27d56b9c162",
+    "RyserTransversals/Sanity.lean": "bc4859eb82e67ea627a2a09c44eb6585af61ba850d9be60858b6573d8765aa41",
+    "RyserTransversals/SignNullityAndCG1.lean": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
+    "RyserTransversals/Verify.lean": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860"
+  },
+  "inputs_sha256": {
+    "RyserTransversals/Verify.lean": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860",
+    "RyserTransversals.lean": "2f5120de25556e98042505593be57ef030a4129b47272e532ae31d7890167481",
+    "RyserTransversals/Basic.lean": "056723f8bdf1ae736030fdb67c11f969c3ea2d1c674cfa07fa1c39f46814328f",
+    "RyserTransversals/Defs.lean": "03851aeb06525d06471eed572eba56260d7723e229f42cdbdb235462424efb6e",
+    "RyserTransversals/DeltaAndGroupMates.lean": "b124d03a292c08ec498b5726266cd657fb07fa0ed960eebe36adc437a4db0bb3",
+    "RyserTransversals/IntercalatesAndRadii.lean": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
+    "RyserTransversals/LS9FewTrans.lean": "0efe60de26b9a400df9c3be8fe0cb65928da4757452fb4a8c7dda27d56b9c162",
+    "RyserTransversals/SignNullityAndCG1.lean": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "9bbbc113b2179e5845805ac11c010ed417979ab9052b2afb49b5c6005ffde526"
+  },
+  "per_file_code_signatures": {
+    "RyserTransversals.lean": {
+      "code_sha256": "7709bac8303be7c7f95785a631e5e85983cf6176b32a55a9f6656fcceac87886",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/Basic.lean": {
+      "code_sha256": "46bf2d12aba97bb9b6a8fc993dbf32a18783283d816672b103a52cb84331d58a",
+      "code_lines": 992,
+      "doc_slots": [
+        [
+          13,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "mod_doc"
+        ],
+        [
+          82,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          230,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          292,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          352,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "mod_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ],
+        [
+          508,
+          false,
+          "decl_doc"
+        ],
+        [
+          520,
+          false,
+          "decl_doc"
+        ],
+        [
+          523,
+          false,
+          "decl_doc"
+        ],
+        [
+          525,
+          false,
+          "decl_doc"
+        ],
+        [
+          630,
+          false,
+          "mod_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          638,
+          false,
+          "decl_doc"
+        ],
+        [
+          640,
+          false,
+          "decl_doc"
+        ],
+        [
+          646,
+          false,
+          "decl_doc"
+        ],
+        [
+          674,
+          false,
+          "decl_doc"
+        ],
+        [
+          795,
+          false,
+          "decl_doc"
+        ],
+        [
+          804,
+          false,
+          "decl_doc"
+        ],
+        [
+          862,
+          false,
+          "decl_doc"
+        ],
+        [
+          876,
+          false,
+          "decl_doc"
+        ],
+        [
+          891,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/Defs.lean": {
+      "code_sha256": "9a331224aecfbf61bc0f78bc060c72d097750682dcf3a22bdea86cc9bfdeb141",
+      "code_lines": 842,
+      "doc_slots": [
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "mod_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "mod_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "mod_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          213,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ],
+        [
+          368,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          374,
+          false,
+          "decl_doc"
+        ],
+        [
+          379,
+          false,
+          "decl_doc"
+        ],
+        [
+          381,
+          false,
+          "decl_doc"
+        ],
+        [
+          383,
+          false,
+          "decl_doc"
+        ],
+        [
+          385,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          390,
+          false,
+          "decl_doc"
+        ],
+        [
+          393,
+          false,
+          "decl_doc"
+        ],
+        [
+          402,
+          false,
+          "decl_doc"
+        ],
+        [
+          409,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          473,
+          false,
+          "decl_doc"
+        ],
+        [
+          475,
+          false,
+          "decl_doc"
+        ],
+        [
+          526,
+          false,
+          "mod_doc"
+        ],
+        [
+          526,
+          false,
+          "decl_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ],
+        [
+          530,
+          false,
+          "decl_doc"
+        ],
+        [
+          532,
+          false,
+          "decl_doc"
+        ],
+        [
+          534,
+          false,
+          "decl_doc"
+        ],
+        [
+          538,
+          false,
+          "decl_doc"
+        ],
+        [
+          542,
+          false,
+          "decl_doc"
+        ],
+        [
+          550,
+          false,
+          "decl_doc"
+        ],
+        [
+          552,
+          false,
+          "decl_doc"
+        ],
+        [
+          603,
+          false,
+          "decl_doc"
+        ],
+        [
+          654,
+          false,
+          "decl_doc"
+        ],
+        [
+          666,
+          false,
+          "decl_doc"
+        ],
+        [
+          717,
+          false,
+          "decl_doc"
+        ],
+        [
+          726,
+          false,
+          "decl_doc"
+        ],
+        [
+          727,
+          false,
+          "decl_doc"
+        ],
+        [
+          736,
+          false,
+          "decl_doc"
+        ],
+        [
+          737,
+          false,
+          "decl_doc"
+        ],
+        [
+          742,
+          false,
+          "decl_doc"
+        ],
+        [
+          744,
+          false,
+          "decl_doc"
+        ],
+        [
+          748,
+          false,
+          "decl_doc"
+        ],
+        [
+          753,
+          false,
+          "decl_doc"
+        ],
+        [
+          756,
+          false,
+          "decl_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          762,
+          false,
+          "decl_doc"
+        ],
+        [
+          764,
+          false,
+          "decl_doc"
+        ],
+        [
+          766,
+          false,
+          "decl_doc"
+        ],
+        [
+          770,
+          false,
+          "decl_doc"
+        ],
+        [
+          776,
+          false,
+          "decl_doc"
+        ],
+        [
+          780,
+          false,
+          "mod_doc"
+        ],
+        [
+          780,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/DeltaAndGroupMates.lean": {
+      "code_sha256": "c38d7c03404e3cd9800fae19d7587815d1a71a9886135cfb38e1fcdc73d71355",
+      "code_lines": 1356,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          289,
+          false,
+          "mod_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          326,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          504,
+          false,
+          "decl_doc"
+        ],
+        [
+          769,
+          false,
+          "mod_doc"
+        ],
+        [
+          769,
+          false,
+          "decl_doc"
+        ],
+        [
+          788,
+          false,
+          "decl_doc"
+        ],
+        [
+          799,
+          false,
+          "decl_doc"
+        ],
+        [
+          811,
+          false,
+          "decl_doc"
+        ],
+        [
+          816,
+          false,
+          "decl_doc"
+        ],
+        [
+          824,
+          false,
+          "decl_doc"
+        ],
+        [
+          843,
+          false,
+          "decl_doc"
+        ],
+        [
+          964,
+          false,
+          "decl_doc"
+        ],
+        [
+          1128,
+          false,
+          "decl_doc"
+        ],
+        [
+          1134,
+          false,
+          "decl_doc"
+        ],
+        [
+          1138,
+          false,
+          "mod_doc"
+        ],
+        [
+          1138,
+          false,
+          "decl_doc"
+        ],
+        [
+          1158,
+          false,
+          "decl_doc"
+        ],
+        [
+          1175,
+          false,
+          "decl_doc"
+        ],
+        [
+          1179,
+          false,
+          "decl_doc"
+        ],
+        [
+          1183,
+          false,
+          "decl_doc"
+        ],
+        [
+          1214,
+          false,
+          "mod_doc"
+        ],
+        [
+          1225,
+          false,
+          "decl_doc"
+        ],
+        [
+          1234,
+          false,
+          "mod_doc"
+        ],
+        [
+          1234,
+          false,
+          "decl_doc"
+        ],
+        [
+          1265,
+          false,
+          "decl_doc"
+        ],
+        [
+          1314,
+          false,
+          "mod_doc"
+        ],
+        [
+          1323,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/IntercalatesAndRadii.lean": {
+      "code_sha256": "3c944d9a1c151671c5204b5c4e3d229499b80854c0d3feb98cba087bd90ad07d",
+      "code_lines": 2107,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "mod_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          223,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          306,
+          false,
+          "decl_doc"
+        ],
+        [
+          336,
+          false,
+          "decl_doc"
+        ],
+        [
+          378,
+          false,
+          "decl_doc"
+        ],
+        [
+          468,
+          false,
+          "mod_doc"
+        ],
+        [
+          468,
+          false,
+          "decl_doc"
+        ],
+        [
+          484,
+          false,
+          "decl_doc"
+        ],
+        [
+          611,
+          false,
+          "decl_doc"
+        ],
+        [
+          622,
+          false,
+          "decl_doc"
+        ],
+        [
+          693,
+          false,
+          "mod_doc"
+        ],
+        [
+          693,
+          false,
+          "decl_doc"
+        ],
+        [
+          745,
+          false,
+          "decl_doc"
+        ],
+        [
+          758,
+          false,
+          "decl_doc"
+        ],
+        [
+          775,
+          false,
+          "decl_doc"
+        ],
+        [
+          777,
+          false,
+          "decl_doc"
+        ],
+        [
+          781,
+          false,
+          "decl_doc"
+        ],
+        [
+          783,
+          false,
+          "decl_doc"
+        ],
+        [
+          788,
+          false,
+          "decl_doc"
+        ],
+        [
+          791,
+          false,
+          "decl_doc"
+        ],
+        [
+          793,
+          false,
+          "decl_doc"
+        ],
+        [
+          950,
+          false,
+          "decl_doc"
+        ],
+        [
+          1071,
+          false,
+          "decl_doc"
+        ],
+        [
+          1276,
+          false,
+          "decl_doc"
+        ],
+        [
+          1323,
+          false,
+          "mod_doc"
+        ],
+        [
+          1323,
+          false,
+          "decl_doc"
+        ],
+        [
+          1325,
+          false,
+          "decl_doc"
+        ],
+        [
+          1347,
+          false,
+          "decl_doc"
+        ],
+        [
+          1585,
+          false,
+          "decl_doc"
+        ],
+        [
+          1596,
+          false,
+          "decl_doc"
+        ],
+        [
+          1647,
+          false,
+          "mod_doc"
+        ],
+        [
+          2075,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/LS9FewTrans.lean": {
+      "code_sha256": "b57880776eeac9de62f3172a2caf06d35151919732a1d12c2314d57053c1b4a0",
+      "code_lines": 418,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "mod_doc"
+        ],
+        [
+          287,
+          false,
+          "mod_doc"
+        ],
+        [
+          408,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/Sanity.lean": {
+      "code_sha256": "173fd46b31e5afe72397d6c1c4652cb3c88fc6ed166ff9a10ba7adda43a6dbc8",
+      "code_lines": 678,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          74,
+          false,
+          "mod_doc"
+        ],
+        [
+          468,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/SignNullityAndCG1.lean": {
+      "code_sha256": "95559fe301d15844c7f23f5a010943eb1073ebeddd9c943cfdfebb4ebb65b57e",
+      "code_lines": 1621,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          145,
+          false,
+          "mod_doc"
+        ],
+        [
+          145,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          317,
+          false,
+          "decl_doc"
+        ],
+        [
+          452,
+          false,
+          "mod_doc"
+        ],
+        [
+          452,
+          false,
+          "decl_doc"
+        ],
+        [
+          454,
+          false,
+          "decl_doc"
+        ],
+        [
+          456,
+          false,
+          "decl_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          510,
+          false,
+          "mod_doc"
+        ],
+        [
+          528,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
+          false,
+          "decl_doc"
+        ],
+        [
+          568,
+          false,
+          "decl_doc"
+        ],
+        [
+          582,
+          false,
+          "mod_doc"
+        ],
+        [
+          582,
+          false,
+          "decl_doc"
+        ],
+        [
+          737,
+          false,
+          "decl_doc"
+        ],
+        [
+          769,
+          false,
+          "decl_doc"
+        ],
+        [
+          800,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "decl_doc"
+        ],
+        [
+          846,
+          false,
+          "mod_doc"
+        ],
+        [
+          846,
+          false,
+          "decl_doc"
+        ],
+        [
+          862,
+          false,
+          "decl_doc"
+        ],
+        [
+          886,
+          false,
+          "mod_doc"
+        ],
+        [
+          886,
+          false,
+          "decl_doc"
+        ],
+        [
+          943,
+          false,
+          "decl_doc"
+        ],
+        [
+          969,
+          false,
+          "decl_doc"
+        ],
+        [
+          1112,
+          false,
+          "decl_doc"
+        ],
+        [
+          1131,
+          false,
+          "decl_doc"
+        ],
+        [
+          1247,
+          false,
+          "decl_doc"
+        ],
+        [
+          1489,
+          false,
+          "decl_doc"
+        ],
+        [
+          1496,
+          false,
+          "decl_doc"
+        ],
+        [
+          1612,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "RyserTransversals/Verify.lean": {
+      "code_sha256": "aa8f86982f8f90e0c5b486bb893895f108ed50e83eddd386b3bdbd6590591ffe",
+      "code_lines": 494,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          152,
+          false,
+          "mod_doc"
+        ],
+        [
+          234,
+          false,
+          "mod_doc"
+        ],
+        [
+          362,
+          false,
+          "mod_doc"
+        ],
+        [
+          490,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "9bbbc113b2179e5845805ac11c010ed417979ab9052b2afb49b5c6005ffde526",
+    "lakefile.toml": "b0652cf379fb48aad72b22bdba15b128ba2ee03527c56310280192c0ba4dc56d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "RyserTransversals.Sanity.kleinFourPerm_isTransversal",
+      "RyserTransversals.Sanity.odd_card_F21",
+      "RyserTransversals.Sanity.zero_mem_inPClique",
+      "RyserTransversals.Sanity.zero_mem_inPLine",
+      "RyserTransversals.Sanity.zero_isIntegerPoint",
+      "RyserTransversals.Sanity.zero_mem_inCG1_pclique_z4",
+      "RyserTransversals.Sanity.zero_mem_inCG1_pline_z4",
+      "RyserTransversals.Sanity.zero_mem_inCG2_pline_z4",
+      "RyserTransversals.Sanity.latinSquare_pos",
+      "RyserTransversals.Sanity.latinSquare_neg",
+      "RyserTransversals.Sanity.ofInjective_pos",
+      "RyserTransversals.Sanity.ofInjective_neg",
+      "RyserTransversals.Sanity.colEquiv_pos",
+      "RyserTransversals.Sanity.colEquiv_neg",
+      "RyserTransversals.Sanity.isReduced_pos",
+      "RyserTransversals.Sanity.isReduced_neg",
+      "RyserTransversals.Sanity.hammingDist_pos",
+      "RyserTransversals.Sanity.hammingDist_neg",
+      "RyserTransversals.Sanity.isTransversal_pos",
+      "RyserTransversals.Sanity.isTransversal_neg",
+      "RyserTransversals.Sanity.symPerm_pos",
+      "RyserTransversals.Sanity.symPerm_neg",
+      "RyserTransversals.Sanity.transversalFinset_pos",
+      "RyserTransversals.Sanity.transversalFinset_neg",
+      "RyserTransversals.Sanity.transversalCount_pos",
+      "RyserTransversals.Sanity.transversalCount_neg",
+      "RyserTransversals.Sanity.hasTransversal_pos",
+      "RyserTransversals.Sanity.hasTransversal_neg",
+      "RyserTransversals.Sanity.isBachelorCell_pos",
+      "RyserTransversals.Sanity.isBachelorCell_neg",
+      "RyserTransversals.Sanity.isPartialTransversal_pos",
+      "RyserTransversals.Sanity.isPartialTransversal_neg",
+      "RyserTransversals.Sanity.isOrthogonalMate_pos",
+      "RyserTransversals.Sanity.isOrthogonalMate_neg",
+      "RyserTransversals.Sanity.cayleySquareOfEquiv_pos",
+      "RyserTransversals.Sanity.cayleySquareOfEquiv_neg",
+      "RyserTransversals.Sanity.cayleySquare_pos",
+      "RyserTransversals.Sanity.cayleySquare_neg",
+      "RyserTransversals.Sanity.cyclicSquare_pos",
+      "RyserTransversals.Sanity.cyclicSquare_neg",
+      "RyserTransversals.Sanity.deltaTarget_pos",
+      "RyserTransversals.Sanity.deltaTarget_neg",
+      "RyserTransversals.Sanity.isZeroDefectDelta_pos",
+      "RyserTransversals.Sanity.isZeroDefectDelta_neg",
+      "RyserTransversals.Sanity.z2DefectCount_pos",
+      "RyserTransversals.Sanity.z2DefectCount_neg",
+      "RyserTransversals.Sanity.z2TargetOdd_pos",
+      "RyserTransversals.Sanity.z2TargetOdd_neg",
+      "RyserTransversals.Sanity.minZ2Defect_pos",
+      "RyserTransversals.Sanity.minZ2Defect_neg",
+      "RyserTransversals.Sanity.defectQuad_pos",
+      "RyserTransversals.Sanity.defectQuad_neg",
+      "RyserTransversals.Sanity.groupMateOfEquiv_pos",
+      "RyserTransversals.Sanity.groupMateOfEquiv_neg",
+      "RyserTransversals.Sanity.f21_pos",
+      "RyserTransversals.Sanity.f21_neg",
+      "RyserTransversals.Sanity.f21Scale_pos",
+      "RyserTransversals.Sanity.f21Scale_neg",
+      "RyserTransversals.Sanity.f21Equiv_pos",
+      "RyserTransversals.Sanity.f21Equiv_neg",
+      "RyserTransversals.Sanity.heteroExt_pos",
+      "RyserTransversals.Sanity.heteroExt_neg",
+      "RyserTransversals.Sanity.n5NonGroup_pos",
+      "RyserTransversals.Sanity.n5NonGroup_neg",
+      "RyserTransversals.Sanity.hetero15Blocks_pos",
+      "RyserTransversals.Sanity.hetero15Blocks_neg",
+      "RyserTransversals.Sanity.hetero15Witness_pos",
+      "RyserTransversals.Sanity.hetero15Witness_neg",
+      "RyserTransversals.Sanity.intercalate_pos",
+      "RyserTransversals.Sanity.intercalate_neg",
+      "RyserTransversals.Sanity.turnIntercalate_pos",
+      "RyserTransversals.Sanity.turnIntercalate_neg",
+      "RyserTransversals.Sanity.switched_pos",
+      "RyserTransversals.Sanity.switched_neg",
+      "RyserTransversals.Sanity.intercalateHitCount_pos",
+      "RyserTransversals.Sanity.intercalateHitCount_neg",
+      "RyserTransversals.Sanity.k0Transversals_pos",
+      "RyserTransversals.Sanity.k0Transversals_neg",
+      "RyserTransversals.Sanity.k1Transversals_pos",
+      "RyserTransversals.Sanity.k1Transversals_neg",
+      "RyserTransversals.Sanity.intercalateCount_pos",
+      "RyserTransversals.Sanity.intercalateCount_neg",
+      "RyserTransversals.Sanity.symSign_pos",
+      "RyserTransversals.Sanity.symSign_neg",
+      "RyserTransversals.Sanity.signedSumRC_pos",
+      "RyserTransversals.Sanity.signedSumRC_neg",
+      "RyserTransversals.Sanity.signedSumRS_pos",
+      "RyserTransversals.Sanity.signedSumRS_neg",
+      "RyserTransversals.Sanity.signedSumCS_pos",
+      "RyserTransversals.Sanity.signedSumCS_neg",
+      "RyserTransversals.Sanity.cofactorCS_pos",
+      "RyserTransversals.Sanity.cofactorCS_neg",
+      "RyserTransversals.Sanity.vandermonde_pos",
+      "RyserTransversals.Sanity.vandermonde_neg",
+      "RyserTransversals.Sanity.cyclicShiftPerm_pos",
+      "RyserTransversals.Sanity.cyclicShiftPerm_neg",
+      "RyserTransversals.Sanity.translateCyclic_pos",
+      "RyserTransversals.Sanity.translateCyclic_neg",
+      "RyserTransversals.Sanity.l5_d8_pos",
+      "RyserTransversals.Sanity.l5_d8_neg",
+      "RyserTransversals.Sanity.l7_d9_red_pos",
+      "RyserTransversals.Sanity.l7_d9_red_neg",
+      "RyserTransversals.Sanity.l7_d9_unred_pos",
+      "RyserTransversals.Sanity.l7_d9_unred_neg",
+      "RyserTransversals.Sanity.l7_d10_red_pos",
+      "RyserTransversals.Sanity.l7_d10_red_neg",
+      "RyserTransversals.Sanity.tPP_pos",
+      "RyserTransversals.Sanity.tPP_neg",
+      "RyserTransversals.Sanity.tPM_pos",
+      "RyserTransversals.Sanity.tPM_neg",
+      "RyserTransversals.Sanity.tMP_pos",
+      "RyserTransversals.Sanity.tMP_neg",
+      "RyserTransversals.Sanity.tMM_pos",
+      "RyserTransversals.Sanity.tMM_neg",
+      "RyserTransversals.Sanity.applyIsotopy_pos",
+      "RyserTransversals.Sanity.applyIsotopy_neg",
+      "RyserTransversals.Sanity.transpose_pos",
+      "RyserTransversals.Sanity.transpose_neg",
+      "RyserTransversals.Sanity.rowSymConj_pos",
+      "RyserTransversals.Sanity.rowSymConj_neg",
+      "RyserTransversals.Sanity.bachelorCellCount_pos",
+      "RyserTransversals.Sanity.bachelorCellCount_neg",
+      "RyserTransversals.Sanity.n7TotalNullWit24_pos",
+      "RyserTransversals.Sanity.n7TotalNullWit24_neg",
+      "RyserTransversals.Sanity.n7TotalNullWit16_pos",
+      "RyserTransversals.Sanity.n7TotalNullWit16_neg",
+      "RyserTransversals.Sanity.kleinFourSquare_pos",
+      "RyserTransversals.Sanity.kleinFourSquare_neg",
+      "RyserTransversals.Sanity.n7LS7mu_pos",
+      "RyserTransversals.Sanity.n7LS7mu_neg",
+      "RyserTransversals.Sanity.n7LS7muIntercalate1_pos",
+      "RyserTransversals.Sanity.n7LS7muIntercalate1_neg",
+      "RyserTransversals.Sanity.n7Flip1_pos",
+      "RyserTransversals.Sanity.n7Flip1_neg",
+      "RyserTransversals.Sanity.n7Flip1Intercalate2_pos",
+      "RyserTransversals.Sanity.n7Flip1Intercalate2_neg",
+      "RyserTransversals.Sanity.n7EvenPos_pos",
+      "RyserTransversals.Sanity.n7EvenPos_neg",
+      "RyserTransversals.Sanity.conflicts_pos",
+      "RyserTransversals.Sanity.conflicts_neg",
+      "RyserTransversals.Sanity.isConflictClique_pos",
+      "RyserTransversals.Sanity.isConflictClique_neg",
+      "RyserTransversals.Sanity.isLineSubset_pos",
+      "RyserTransversals.Sanity.isLineSubset_neg",
+      "RyserTransversals.Sanity.inPLine_pos",
+      "RyserTransversals.Sanity.inPLine_neg",
+      "RyserTransversals.Sanity.inPClique_pos",
+      "RyserTransversals.Sanity.inPClique_neg",
+      "RyserTransversals.Sanity.isIntegerPoint_pos",
+      "RyserTransversals.Sanity.isIntegerPoint_neg",
+      "RyserTransversals.Sanity.inCG1_pos",
+      "RyserTransversals.Sanity.inCG1_neg",
+      "RyserTransversals.Sanity.inCG2_pos",
+      "RyserTransversals.Sanity.inCG2_neg",
+      "RyserTransversals.Sanity.z4S9_pos",
+      "RyserTransversals.Sanity.z4S9_neg",
+      "RyserTransversals.Sanity.z4HalfWitness_pos",
+      "RyserTransversals.Sanity.z4HalfWitness_neg",
+      "RyserTransversals.Sanity.z4S9CG1Witness_pos",
+      "RyserTransversals.Sanity.z4S9CG1Witness_neg",
+      "RyserTransversals.Sanity.z4LineCG1Weight_pos",
+      "RyserTransversals.Sanity.z4LineCG1Weight_neg",
+      "RyserTransversals.Sanity.ls9FewTrans_pos",
+      "RyserTransversals.Sanity.ls9FewTrans_neg",
+      "RyserTransversals.Sanity.transversalCount_ge_sub_hammingDist_of_disjoint_nonvacuous",
+      "RyserTransversals.Sanity.transversalCount_ge_sub_hammingDist_nonvacuous",
+      "RyserTransversals.Sanity.cyclicSquare_even_no_transversal_nonvacuous",
+      "RyserTransversals.Sanity.cyclicSquare_odd_has_transversal_nonvacuous",
+      "RyserTransversals.Sanity.cyclicSquare_odd_transversalCount_pos_nonvacuous",
+      "RyserTransversals.Sanity.cyclicSquare_even_partialTransversal_card_le_nonvacuous",
+      "RyserTransversals.Sanity.delta_lemma_obstruction_nonvacuous",
+      "RyserTransversals.Sanity.delta_zero_defect_odd_no_go_nonvacuous",
+      "RyserTransversals.Sanity.defectQuad_max_lower_bound_nonvacuous",
+      "RyserTransversals.Sanity.z2_defect_lower_bound_nonvacuous",
+      "RyserTransversals.Sanity.z2_defect_tight_nonvacuous",
+      "RyserTransversals.Sanity.z2_min_defect_dichotomy_nonvacuous",
+      "RyserTransversals.Sanity.odd_group_sq_bijective_nonvacuous",
+      "RyserTransversals.Sanity.odd_group_cayley_orthogonalMate_nonvacuous",
+      "RyserTransversals.Sanity.cayleySquare_odd_has_orthogonalMate_nonvacuous",
+      "RyserTransversals.Sanity.odd_group_cayley_transversalCount_ge_sub_hamming_nonvacuous",
+      "RyserTransversals.Sanity.odd_group_cayley_no_intercalate_nonvacuous",
+      "RyserTransversals.Sanity.heteroExt_transversalCount_ge_nonvacuous",
+      "RyserTransversals.Sanity.turnIntercalate_involutive_nonvacuous",
+      "RyserTransversals.Sanity.turnIntercalate_hammingDist_nonvacuous",
+      "RyserTransversals.Sanity.intercalate_k2_empty_nonvacuous",
+      "RyserTransversals.Sanity.transversalCount_intercalate_partition_nonvacuous",
+      "RyserTransversals.Sanity.turnIntercalate_k0Transversals_eq_nonvacuous",
+      "RyserTransversals.Sanity.turnIntercalate_transversalCount_change_nonvacuous",
+      "RyserTransversals.Sanity.intercalateCount_cyclic_even_nonvacuous",
+      "RyserTransversals.Sanity.vandermonde_mul_signedSumCS_nonvacuous",
+      "RyserTransversals.Sanity.prime_not_dvd_vandermonde_nonvacuous",
+      "RyserTransversals.Sanity.odd_cyclic_dvd_signedSumCS_nonvacuous",
+      "RyserTransversals.Sanity.exists_unchanged_row_and_col_of_hamming_lt_two_mul_nonvacuous",
+      "RyserTransversals.Sanity.unreduced_to_reduced_of_hamming_lt_two_mul_nonvacuous",
+      "RyserTransversals.Sanity.cofactorCS_translateCyclic_eq_nonvacuous",
+      "RyserTransversals.Sanity.z7_d9_all_t19_and_internal_cofactor_zero_nonvacuous",
+      "RyserTransversals.Sanity.best_wanless_4point_sums_nonvacuous",
+      "RyserTransversals.Sanity.best_wanless_walsh_hadamard_nonvacuous",
+      "RyserTransversals.Sanity.total_sign_null_dvd_four_nonvacuous",
+      "RyserTransversals.Sanity.isotopy_preserves_transversalCount_and_abs_sums_nonvacuous",
+      "RyserTransversals.Sanity.transpose_preserves_transversalCount_and_swaps_sums_nonvacuous",
+      "RyserTransversals.Sanity.rowSymConj_preserves_transversalCount_and_swaps_sums_nonvacuous",
+      "RyserTransversals.Sanity.nonline_conflict_clique_card_le_four_nonvacuous",
+      "RyserTransversals.Sanity.conflict_clique_card_le_max_four_nonvacuous",
+      "RyserTransversals.Sanity.inPClique_imp_inPLine_nonvacuous",
+      "RyserTransversals.Sanity.pline_obj_le_n_nonvacuous",
+      "RyserTransversals.Sanity.clique_lp_collapse_nonvacuous",
+      "RyserTransversals.Sanity.cg1_cut_sound_nonvacuous",
+      "RyserTransversals.Sanity.intPoint_mem_inCG1_nonvacuous",
+      "RyserTransversals.Sanity.valid_of_nonneg_multipliers_nonvacuous",
+      "RyserTransversals.Sanity.z4_no_le8_01_cut_nonvacuous",
+      "RyserTransversals.Sanity.cg1_pclique_z4_le_32_9_nonvacuous",
+      "RyserTransversals.Sanity.s9_in_cg2_over_pline_z4_nonvacuous",
+      "RyserTransversals.Sanity.cg1_pline_z4_le_24_7_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 50,
+    "positive_tests": 88,
+    "negative_tests": 76,
+    "errors": []
   }
 }

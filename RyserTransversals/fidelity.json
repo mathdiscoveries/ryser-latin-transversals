@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "RyserTransversals",
   "spec_module": "Challenge",
-  "sources_sha256": "ef4f6a71c1fcc52245380ce015c3d227b3ec41146f149498489091a75ad016af",
+  "sources_sha256": "24b80131ddb5de59aa53b7b176bc570c59b0e69991f09ca6fe536aca2b6581c8",
   "verdict": "PASS",
   "scope": {
     "claims_total": 73,
@@ -10,12 +10,12 @@
     "claims_external_compute_scale": 3,
     "audited_public_declarations": "246 explicitly listed declarations across the 6 implementation modules (Defs.lean plus the 5 proof modules; excluding Sanity.lean)",
     "lean_files": 11,
-    "lean_lines": 11604,
+    "lean_lines": 11012,
     "challenge_shared_declarations": 83,
     "sanity_public_theorems": 206,
     "sanity_private_helpers": 8,
     "open_problem": "Ryser's conjecture (1967): every Latin square of odd order has a transversal. It remains open for general odd n and is neither assumed nor proved anywhere in this package.",
-    "summary": "All 70 compared theorems (C01 to C70) are faithful, exact renderings of their informal statements and are proved in pure-kernel Lean 4 with only propext, Classical.choice and Quot.sound. They cover the Hamming lower bounds from disjoint transversals and orthogonal mates, cyclic parity and nu(Z_8) = 7, the odd-order Delta-lemma no-go and the mod-4 Z_2-defect dichotomy, odd-order group mates and block extensions, the intercalate turn law and the exact Z_5 and Z_7 trade and cofactor radii, the Best-Wanless Walsh-Hadamard sign-nullity identities, the conflict-clique LP collapse and the Z_4 Chvatal-Gomory bounds with exact rank 2, and the order-9 witness with T = 68. The three remaining claims (E1 to E3) are exhaustive computations correctly classified as external_compute_scale. No blocking red was found."
+    "summary": "Draft 3 has exact Lean coverage for 36 of 38 (95%) main results, 24 of 26 (92%) abstract claims, and 70 of 73 (96%) total claims. C01 through C70 are exact in Lean. E1 and E2 are main and abstract claims classified as external_compute_scale. E3 is a supporting external_compute_scale claim outside the abstract."
   },
   "external_hypotheses": [],
   "claims": [
@@ -49,8 +49,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.cyclicSquare_even_no_transversal_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C04",
@@ -82,8 +82,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.cyclicSquare_even_partialTransversal_card_le_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C07",
@@ -126,8 +126,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.defectQuad_max_lower_bound_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C11",
@@ -137,8 +137,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.z2_defect_lower_bound_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C12",
@@ -159,8 +159,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.z2_min_defect_dichotomy_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main"
+      "is_main": false,
+      "role": "supporting"
     },
     {
       "claim_id": "C14",
@@ -170,8 +170,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C15",
@@ -181,8 +181,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.odd_group_sq_bijective_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C16",
@@ -192,8 +192,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.odd_group_cayley_orthogonalMate_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C17",
@@ -236,8 +236,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C21",
@@ -247,8 +247,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C22",
@@ -258,8 +258,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main"
+      "is_main": false,
+      "role": "supporting"
     },
     {
       "claim_id": "C23",
@@ -269,8 +269,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.heteroExt_transversalCount_ge_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main"
+      "is_main": false,
+      "role": "supporting"
     },
     {
       "claim_id": "C24",
@@ -291,8 +291,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C26",
@@ -324,8 +324,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.turnIntercalate_involutive_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C29",
@@ -357,8 +357,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.transversalCount_intercalate_partition_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C32",
@@ -401,8 +401,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.vandermonde_mul_signedSumCS_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C36",
@@ -423,8 +423,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.odd_cyclic_dvd_signedSumCS_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C38",
@@ -445,8 +445,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.unreduced_to_reduced_of_hamming_lt_two_mul_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C40",
@@ -456,8 +456,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.cofactorCS_translateCyclic_eq_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C41",
@@ -511,8 +511,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.best_wanless_walsh_hadamard_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main"
+      "is_main": false,
+      "role": "supporting"
     },
     {
       "claim_id": "C46",
@@ -522,8 +522,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.total_sign_null_dvd_four_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main"
+      "is_main": false,
+      "role": "supporting"
     },
     {
       "claim_id": "C47",
@@ -533,8 +533,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.isotopy_preserves_transversalCount_and_abs_sums_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C48",
@@ -544,8 +544,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.transpose_preserves_transversalCount_and_swaps_sums_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C49",
@@ -566,8 +566,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C51",
@@ -610,8 +610,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.conflict_clique_card_le_max_four_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C55",
@@ -643,8 +643,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.clique_lp_collapse_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main"
+      "is_main": false,
+      "role": "supporting"
     },
     {
       "claim_id": "C58",
@@ -654,8 +654,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.cg1_cut_sound_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C59",
@@ -676,8 +676,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.valid_of_nonneg_multipliers_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C61",
@@ -687,8 +687,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.z4_no_le8_01_cut_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C62",
@@ -698,8 +698,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C63",
@@ -709,8 +709,8 @@
       "nonvacuous_witness": "RyserTransversals.Sanity.cg1_pclique_z4_le_32_9_nonvacuous",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C64",
@@ -720,8 +720,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C65",
@@ -742,8 +742,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C67",
@@ -775,8 +775,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": false,
-      "role": "supporting"
+      "is_main": true,
+      "role": "main"
     },
     {
       "claim_id": "C70",
@@ -786,8 +786,8 @@
       "nonvacuous_witness": "",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "is_main": true,
-      "role": "main"
+      "is_main": false,
+      "role": "supporting"
     },
     {
       "claim_id": "E1",
@@ -795,8 +795,8 @@
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "is_main": false,
-      "role": "supporting",
+      "is_main": true,
+      "role": "main",
       "outside_lean_class": "external_compute_scale",
       "outside_lean_barrier": "Exhaustive generation and canonization of all 16,942,080 reduced order-7 Latin squares into 147 main classes and 564 isotopy classes, with automorphism stabilizers and the labeled orbit sum 61,479,419,904,000 = 7! * 6! * 16,942,080, is a finite enumeration of a size that no pure-kernel generator, canonizer or decomposed certificate in this package attempts. Lean proves the representative witnesses (C50 to C52), isotopy and parastrophy invariance (C47 to C49) and, separately, the much smaller distance-9 trade census around Z_7: all 66 reduced distance-9 grids with pure-kernel pairwise distinctness (((enumReducedTrades 7 9).map (applyTrade 7)).Nodup, library theorem z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish). That census does not discharge E1."
     },
@@ -806,8 +806,8 @@
       "lean_theorem": "",
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "is_main": false,
-      "role": "supporting",
+      "is_main": true,
+      "role": "main",
       "outside_lean_class": "external_compute_scale",
       "outside_lean_barrier": "Completeness of the uniqueness claim depends on the E1 partition of all 16,942,080 reduced order-7 squares into 147 main classes, plus signed-transversal evaluation over 7! = 5,040 permutations per representative (147 * 5,040 = 740,880 permutations). No 147-class kernel enumeration or decomposed uniqueness certificate exists in this package. Lean proves both total-null witnesses (C50, C51) and the general Walsh-Hadamard 4 | T(L) criterion (C44 to C46)."
     },
@@ -944,6 +944,5 @@
       "declaration": "RyserTransversals.cyclicShiftPerm",
       "justification": "Subtraction in Fin n is modular (wrap-around), so i -> i - s is the exact inverse of i -> i + s, as the left_inv and right_inv fields require; for n = 0 the type is empty."
     }
-  ],
-  "shipped_source_files": 9
+  ]
 }

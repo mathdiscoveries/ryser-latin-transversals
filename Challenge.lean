@@ -526,7 +526,7 @@ def translateCyclic {n : ℕ} (L : LatinSquare n) (r₀ c₀ : Fin n) : LatinSqu
   LatinSquare.ofInjective (fun i j => shS (L.entry (shR i) (shC j)))
     (fun i _ _ h => shC.injective ((L.row_bijective (shR i)).1 (shS.injective h)))
     (fun j _ _ h => shR.injective ((L.col_bijective (shC j)).1 (shS.injective h)))
-/-- **Unconditional Unreduced-to-Reduced Reduction for $d < 2n$:** Any order-$n$ Latin square ($n \ge 1$) with $|L \triangle \mathbb{Z}_n| < 2n$ translates via a $\mathbb{Z}_n \times \mathbb{Z}_n$ isotopism to a *reduced* Latin square at identical Hamming distance from $\mathbb{Z}_n$. -/
+/-- **Unconditional Unreduced-to-Reduced Reduction for $d < 2n$:** For any order-$n$ Latin square ($n \ge 1$) with $|L \triangle \mathbb{Z}_n| < 2n$, there exists a *reduced* order-$n$ Latin square $L_{\mathrm{red}}$ at identical Hamming distance from $\mathbb{Z}_n$ (constructed in the proof via a $\mathbb{Z}_n \times \mathbb{Z}_n$ translation isotopism `translateCyclic`, though the formal theorem states the existential conclusion only). -/
 theorem unreduced_to_reduced_of_hamming_lt_two_mul {n : ℕ} [NeZero n] (L : LatinSquare n) (hdist : LatinSquare.hammingDist L (cyclicSquare n) < 2 * n) : ∃ Lred : LatinSquare n, Lred.IsReduced ∧
       LatinSquare.hammingDist Lred (cyclicSquare n) = LatinSquare.hammingDist L (cyclicSquare n) := by sorry
 /-- Exact odd-order cell-pinned cofactor invariance under $\mathbb{Z}_n \times \mathbb{Z}_n$ translation isotopism: $S_{cs}^{(0, 0)}(\tilde{L}) = S_{cs}^{(r_0, c_0)}(L)$. -/

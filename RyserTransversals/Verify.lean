@@ -518,7 +518,7 @@ Generated and checked by AI systems.
 #check @RyserTransversals.z4_cg1_hierarchy_strict_and_tight
 #print axioms RyserTransversals.z4_cg1_hierarchy_strict_and_tight
 
-/-! ## Group 5: Order-9 Extremal Witness (`Defs.lean` [1] + `LS9FewTrans.lean` [1] = 2 public declarations) -/
+/-! ## Group 5: Concrete Order-9 Few-Transversal Witness `LS9fewtrans` (`Defs.lean` [1] + `LS9FewTrans.lean` [1] = 2 public declarations) -/
 
 #check @RyserTransversals.ls9FewTrans
 #print axioms RyserTransversals.ls9FewTrans

@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
       "path": ".zenodo.json",
@@ -11,35 +11,63 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CITATION.cff",
-      "source_sha256": "c4093c293c0c2e48a686407d6d94caab2c1ab9687a2cb7089b23b1e2334cb368",
-      "source_lines": 10,
-      "reader_sha256": "e5ca97be7ccd478773c4586bd703ec30824d9fae0f8e85d492d3a95ee8fe1139",
-      "reader_lines": 11,
-      "summary": "standalone reader metadata export"
+      "path": "Challenge.lean",
+      "source_sha256": "f9c38c3715a6fe572ab0a9373fe12adef12c21481199d72ff9777dde84db7ab5",
+      "source_lines": 975,
+      "reader_sha256": "f9c38c3715a6fe572ab0a9373fe12adef12c21481199d72ff9777dde84db7ab5",
+      "reader_lines": 975,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b4e500349b94ee767f7cb0aac788182f7292aa00fa8e05a2a88aba28588c5717"
     },
     {
       "path": "README.md",
       "source_sha256": "1255ab2fe1481bd37cd439b808a44fd5307c53d5b2bf86dde33e181f447d3b90",
       "source_lines": 36,
-      "reader_sha256": "dc5d6e7dda7be567457ac531bb321ee8d898acd58295c4f5f53419bbe1348479",
+      "reader_sha256": "cc168394d6043a51c586058d0f4544df8bccd1d3f281b2090a352d914ded9f74",
       "reader_lines": 38,
       "summary": "reader checksum note added"
     },
     {
+      "path": "RyserTransversals/IntercalatesAndRadii.lean",
+      "source_sha256": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
+      "source_lines": 2357,
+      "reader_sha256": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
+      "reader_lines": 2357,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8d743c05c5db02bd118333e3d5f3449305106d2ab0d057116b7cb05fa807fba8"
+    },
+    {
+      "path": "RyserTransversals/SignNullityAndCG1.lean",
+      "source_sha256": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
+      "source_lines": 1818,
+      "reader_sha256": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
+      "reader_lines": 1818,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e5e471b5e8564bedf122372dc54bdf5a486b68d19e79ef78579e0a38b35bce97"
+    },
+    {
+      "path": "RyserTransversals/Verify.lean",
+      "source_sha256": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860",
+      "source_lines": 526,
+      "reader_sha256": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860",
+      "reader_lines": 526,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "338ca59892d9df488e74e112629e8625ab5b7f49c4ad22a2e01eb4faa19eb6eb"
+    },
+    {
       "path": "RyserTransversals/fidelity.json",
-      "source_sha256": "adb7da3fce922295c9c5e8a771c34a0a10358c8c62c3b8379b5af630fc3c5bb6",
-      "source_lines": 1048,
-      "reader_sha256": "12f66fef8eb22fed08aaab26162221c6c8745369269cbb7426268c856157645a",
-      "reader_lines": 949,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "77bb597917a66d0cf17ff19f65062b3db1c3e58ab8d3401e4d7bfa4f6693af83",
+      "source_lines": 1136,
+      "reader_sha256": "11378aa67ec2f7208723a2da3a8fbd2122bab1ff6f4d7d0a0d465b53171576f9",
+      "reader_lines": 948,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "RyserTransversals/receipt.json",
-      "source_sha256": "49318320db745830eff4a6f22d3a86b348bb7c408019d9e68055ed95a7fb08ce",
-      "source_lines": 6098,
-      "reader_sha256": "86113b499ea82c29c2b68fa6771fb1f37f162b7098dfb185a294fc378d041bbd",
-      "reader_lines": 6068,
+      "source_sha256": "513effbf820ba5d5de675e8541bbd44c714e19b87a3dfc42c62e47c06a9bab49",
+      "source_lines": 6417,
+      "reader_sha256": "d74d08a9f1e77750b06a89cb94b31cd11cf3e43159151a29f6dcc3e59b008db0",
+      "reader_lines": 6067,
       "summary": "standalone reader metadata export"
     }
   ]
