@@ -8,8 +8,9 @@ project:
     column, and symbol once; Ryser's 1967 odd-order conjecture remains open.
     This Lean 4 + Mathlib formalization proves 70 theorems across six groups:
     (1) even-cyclic obstruction T(Z_{2k})=0 (k>=1), exact nu(Z_8)=7, odd zero-defect
-    Delta-colouring no-go (K=0), and mod-4 Z_2-defect minimum (n+1)/2
-    (n=1 mod 4) vs n (n=3 mod 4); (2) odd-order finite groups (including
+    Delta-colouring no-go (K=0), and, over order-n Latin squares and Z_2-colourings
+    with K=1, exact defect minimum (n+1)/2 (n=1 mod 4) vs n (n=3 mod 4), attained
+    by an existential construction; (2) odd-order finite groups (including
     non-abelian F_21) admit orthogonal mates with no intercalates, and block
     extensions satisfy a product bound (T>=405 at n=15); (3) intercalate turn
     laws, Vandermonde divisibility, d<2n reduction, Z_5 (d=8) and Z_7 (d=9,10)
@@ -64,16 +65,16 @@ sources:
     location: "https://doi.org/10.1090/s0002-9904-1947-08842-x"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "Bull. Amer. Math. Soc. 53 (1947), 590-593. Element-sum criterion for complete mappings in finite abelian groups (independently proved for cyclic groups in cyclicSquare_even_no_transversal and generalized in delta_lemma_obstruction)."
+    note: "Bull. Amer. Math. Soc. 53 (1947), 590-593. Classical element-sum criterion for complete mappings in finite abelian groups; this package formalizes only the necessity/obstruction direction (cyclicSquare_even_no_transversal for even cyclic groups and delta_lemma_obstruction in general), not sufficiency."
   - title: "A combinatorial problem on abelian groups"
     authors:
       - "Marshall Hall"
     id: "doi:10.1090/s0002-9939-1952-0050579-7"
     type: paper
     location: "https://doi.org/10.1090/s0002-9939-1952-0050579-7"
-    relationship: independently-proves
+    relationship: background
     author_endorsement: n/a
-    note: "Proc. Amer. Math. Soc. 3 (1952), 584-587. Necessity and sufficiency of zero total sum for bijections in finite abelian groups (independently proved in cyclicSquare_even_no_transversal and generalized in delta_lemma_obstruction)."
+    note: "Proc. Amer. Math. Soc. 3 (1952), 584-587. Proves both necessity and sufficiency of the zero-total-sum condition for finite abelian groups. This package does not formalize Hall's general sufficiency theorem; cyclicSquare_even_no_transversal and delta_lemma_obstruction establish only the necessity and obstruction direction."
   - title: "The Construction of Orthogonal Latin Squares"
     authors:
       - "Henry B. Mann"

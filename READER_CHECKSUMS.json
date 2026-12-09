@@ -37,6 +37,15 @@
       "dossier_sha256": "8d743c05c5db02bd118333e3d5f3449305106d2ab0d057116b7cb05fa807fba8"
     },
     {
+      "path": "RyserTransversals/SignNullityAndCG1.lean",
+      "source_sha256": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
+      "source_lines": 1818,
+      "reader_sha256": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
+      "reader_lines": 1818,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e5e471b5e8564bedf122372dc54bdf5a486b68d19e79ef78579e0a38b35bce97"
+    },
+    {
       "path": "RyserTransversals/Verify.lean",
       "source_sha256": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860",
       "source_lines": 526,
