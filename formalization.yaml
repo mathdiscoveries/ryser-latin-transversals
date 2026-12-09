@@ -29,7 +29,7 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["05B15", "05C70", "90C10", "20D60"]
+  msc2020: ["05B15", "05C70", "52B12", "20D60"]
 
 sources:
   - title: "Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvatal-Gomory Bounds"
