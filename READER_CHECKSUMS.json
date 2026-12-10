@@ -19,48 +19,12 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "Challenge.lean",
-      "source_sha256": "f9c38c3715a6fe572ab0a9373fe12adef12c21481199d72ff9777dde84db7ab5",
-      "source_lines": 975,
-      "reader_sha256": "f9c38c3715a6fe572ab0a9373fe12adef12c21481199d72ff9777dde84db7ab5",
-      "reader_lines": 975,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "b4e500349b94ee767f7cb0aac788182f7292aa00fa8e05a2a88aba28588c5717"
-    },
-    {
       "path": "README.md",
       "source_sha256": "1255ab2fe1481bd37cd439b808a44fd5307c53d5b2bf86dde33e181f447d3b90",
       "source_lines": 36,
-      "reader_sha256": "cc168394d6043a51c586058d0f4544df8bccd1d3f281b2090a352d914ded9f74",
+      "reader_sha256": "3a23d168e5bf7174e6e4279d85e12160b78b814d19f4d3aaf669cec5f95d8d3d",
       "reader_lines": 38,
       "summary": "reader checksum note added"
-    },
-    {
-      "path": "RyserTransversals/IntercalatesAndRadii.lean",
-      "source_sha256": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
-      "source_lines": 2357,
-      "reader_sha256": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf",
-      "reader_lines": 2357,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "8d743c05c5db02bd118333e3d5f3449305106d2ab0d057116b7cb05fa807fba8"
-    },
-    {
-      "path": "RyserTransversals/SignNullityAndCG1.lean",
-      "source_sha256": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
-      "source_lines": 1818,
-      "reader_sha256": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
-      "reader_lines": 1818,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "e5e471b5e8564bedf122372dc54bdf5a486b68d19e79ef78579e0a38b35bce97"
-    },
-    {
-      "path": "RyserTransversals/Verify.lean",
-      "source_sha256": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860",
-      "source_lines": 526,
-      "reader_sha256": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860",
-      "reader_lines": 526,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "338ca59892d9df488e74e112629e8625ab5b7f49c4ad22a2e01eb4faa19eb6eb"
     },
     {
       "path": "RyserTransversals/fidelity.json",
