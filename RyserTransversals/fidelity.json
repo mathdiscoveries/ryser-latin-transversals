@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "RyserTransversals",
   "spec_module": "Challenge",
-  "sources_sha256": "3643fffd1cfd061d957c9579a1a8793f04f6e35d04b8199339e099710cff31eb",
+  "sources_sha256": "5d325f6ba7303a1bb3f491dbc691d7b3b1a4117780adf26df0bbbdef1e0a3466",
   "verdict": "PASS",
   "scope": {
     "claims_total": 73,

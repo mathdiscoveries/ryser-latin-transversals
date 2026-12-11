@@ -37,8 +37,8 @@ Pure-kernel formalization of parastrophy sign-nullity and polyhedral Chvátal–
     = \nu^*_{\mathrm{line}}(L) = n$ (`clique_lp_collapse`).
   - General Chvátal–Gomory rank-1 cut soundness (`cg1_cut_sound`), closure `InCG1` / `InCG2`,
     and non-negative rational multiplier soundness (`valid_of_nonneg_multipliers`).
-  - On $\mathbb{Z}_4$: no $(0, 1)$-inequality of support $\le 8$ separates $x^* = \frac{1}{4}\mathbf{1}$
-    (`z4_no_le8_01_cut`), a 5-clique rational rank-1 multiplier upper-bound certificate over
+  - On $\mathbb{Z}_4$: no $(0, 1)$-inequality valid on the partial-transversal incidence hull of
+    support $\le 8$ separates $x^* = \frac{1}{4}\mathbf{1}$ (`z4_no_le8_01_cut` for $5 \le |S| \le 8$, singletons for $1 \le |S| \le 4$), a 5-clique rational rank-1 multiplier upper-bound certificate over
     $P_{\mathrm{clique}}(\mathbb{Z}_4)$ proving $\sum x \le \frac{32}{9}$ for all
     $x \in \mathrm{CG}_1(P_{\mathrm{clique}}(\mathbb{Z}_4))$ (`cg1_pclique_z4_le_32_9`; an
     upper-bound certificate, not an exact full-closure optimum — by monotonicity
@@ -1026,9 +1026,9 @@ theorem valid_of_nonneg_multipliers {E ι : Type*} [Fintype E] [Fintype ι]
 
 /-! ### Exact $\mathbb{Z}_4$ Chvátal–Gomory Certificates -/
 
-/-- No $(0, 1)$-inequality of support $\le 8$ separates $x^* = \frac{1}{4}\mathbf{1}$ on $\mathbb{Z}_4$:
-every subset $S \subseteq \mathbb{Z}_4 \times \mathbb{Z}_4$ of size $\ge 5$ has $\nu(S) \ge 2$
-(so $|S| \le 8 \implies \frac{|S|}{4} \le 2 \le \nu(S)$). -/
+/-- No $(0, 1)$-inequality valid on the partial-transversal incidence hull of $\mathbb{Z}_4$ with support $|S| \le 8$ separates $x^* = \frac{1}{4}\mathbf{1}$:
+this theorem proves $\nu(S) \ge 2$ for every subset $S \subseteq \mathbb{Z}_4 \times \mathbb{Z}_4$ with $|S| \ge 5$ (giving $|S|/4 \le 2 \le \nu(S)$ for $5 \le |S| \le 8$);
+for $1 \le |S| \le 4$, any singleton cell is a partial transversal ($\nu(S) \ge 1 \ge |S|/4$), and $|S| = 0$ is immediate, so $|S|/4 \le \nu(S)$ holds for all $|S| \le 8$. -/
 theorem z4_no_le8_01_cut (S : Finset (Fin 4 × Fin 4)) (hcard : 5 ≤ S.card) :
     ∃ T ⊆ S, IsPartialTransversal (cyclicSquare 4) T ∧ T.card = 2 := by
   have hnot_clq : ¬ IsConflictClique (cyclicSquare 4) S := by
