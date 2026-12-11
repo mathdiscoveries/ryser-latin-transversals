@@ -17,8 +17,11 @@ completely proved in pure-kernel Lean 4 (`0` `sorry`, `0` `admit`, `0` `native_d
 standard axioms `{propext, Classical.choice, Quot.sound}` only) and exposed in
 `Challenge.lean` / `comparator.json` (**70 compared theorems**, `70/73` total claims, all unconditional).
 
-The items below are the **only** results remaining outside pure-kernel Lean 4, each classified
-under an irreducible barrier class:
+Within the 73-claim ledger (`70/73` proved in pure-kernel Lean 4), the three computational
+censuses in Section 2 (`E1`–`E3`) are the only unformalized ledger entries (each classified
+under `external_compute_scale`). Section 1 records the open status of Ryser's Conjecture,
+and Section 3 records supplemental finite computations and cited literature bounds mentioned
+alongside Lean-proved theorems that lie outside the current Lean certificate.
 
 ---
 
@@ -36,9 +39,9 @@ under an irreducible barrier class:
 
 ## 2. `external_compute_scale`: Exhaustive Computational Censuses
 
-Verified in audited zero-float integer/rational Python in the companion archive (`https://mathdiscoveries.org/results/ryser-latin-transversals`, deterministic receipt
-SHA-256
-`8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`):
+Reported by the companion zero-float integer/rational Python verifier (`https://mathdiscoveries.org/results/ryser-latin-transversals`, receipt SHA-256
+`8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`; not re-executed in
+Lean and not included in this standalone archive):
 
 1. **Complete $1 \le n \le 7$ orbit–stabilizer enumeration (`Census 1`):**
    - Exhaustive classification of all `1, 1, 1, 2, 2, 12, 147` main classes and
@@ -56,8 +59,8 @@ SHA-256
      `16,942,080` reduced order-7 Latin squares into `147` main classes and computing
      automorphism stabilizers and full transversal spectra is a large finite enumeration workload
      not implemented in this Lean package (no pure-kernel order-7 full-space generator/canonizer
-     or decomposed certificate has been built or benchmarked here), so Census 1 remains verified
-     externally in exact zero-float integer/rational Python in the companion archive.
+     or decomposed certificate has been built or benchmarked here), so Census 1 remains reported
+     externally by the companion exact integer/rational Python verifier.
 
 2. **Uniqueness across all 147 order-7 main classes for total sign-nullity (`Census 2`):**
    - Exhaustive sweep over all `147` order-7 main-class representatives proving that exactly `2`
@@ -72,8 +75,8 @@ SHA-256
      partition of all `16,942,080` reduced order-7 squares into `147` main classes plus
      signed-transversal evaluation over `7! = 5,040` column permutations per representative
      (`740,880` permutations total). Because no complete `147`-class kernel enumeration or
-     decomposed uniqueness certificate is implemented in this package, Census 2 remains verified
-     externally in the companion Python verifier.
+     decomposed uniqueness certificate is implemented in this package, Census 2 remains reported
+     externally by the companion Python verifier.
 
 3. **Large-order Meet-in-the-Middle DP certifications at $n = 11, 13$ (`Census 3`):**
    - Exact MITM DP transversal counts for the order-11 witness `LS11fewtrans` ($n = 11$, $T = 778$;
@@ -104,5 +107,28 @@ SHA-256
      backtracking counter (`enumTransAux` / `countTransFn`, sharded at depth 2 for $n = 9$ in
      `C70`) has not been scaled or replaced by a verified MITM/decomposed pure-kernel certificate
      at $n = 11$ or $n = 13$ (no kernel resource benchmark for a decomposed $n = 11$ or $n = 13$
-     certificate has been run here), so these two larger counts remain verified externally by
+     certificate has been run here), so these two larger counts remain reported externally by
      exact integer MITM DP in the companion Python verifier.
+
+---
+
+## 3. Supplemental Computations and Literature Bounds Outside the Current Lean Certificate
+
+In addition to the three unformalized ledger entries `E1`–`E3` above, two narrower
+supplemental facts cited alongside Lean-proved theorems are not certified by Lean declarations
+in this package:
+
+1. **Order-7 distance-9 affine-orbit disjointness and cardinalities (alongside `C43`):**
+   Pure-kernel Lean 4 proves `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish`
+   (certifying all `66` pairwise distinct reduced distance-9 trade grids and $7 \nmid S_{cs}^{(0,0)}$)
+   and `z7_d9_all_t19_and_internal_cofactor_zero` (mapping each reduced grid via an explicit
+   affine $\mathbb{Z}_7$-autotopism witness to one of three representatives `L7_d9_red`,
+   `L7_d9_orb1`, `L7_d9_orb2` to prove $T(L) = 19$ and an internal changed zero-cofactor cell
+   across all distance-9 $\mathbb{Z}_7$ trades). Pairwise disjointness of those three affine
+   orbits, their full affine orbit sizes of `98` grids each (`294` distinct distance-9 squares
+   total), and the reduced-grid split of `24`, `24`, and `18` are supplemental finite
+   enumerations outside the current Lean certificate.
+2. **Class-wide order-9 minimality of `LS9fewtrans` (alongside `C70`):**
+   Pure-kernel Lean 4 certifies the exact count `transversalCount ls9FewTrans = 68` for
+   Wanless's concrete order-9 square; class-wide minimality across all order-9 Latin squares is
+   cited from McKay–McLeod–Wanless (2006) and is not proved in Lean.

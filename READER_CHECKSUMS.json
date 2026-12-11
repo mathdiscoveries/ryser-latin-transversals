@@ -73,15 +73,15 @@
     },
     {
       "path": "RyserTransversals/fidelity.json",
-      "source_sha256": "e4a6716296d662ce44124a05a4e93e017b3b8e0dd9c6e00a1cd5ba994650636f",
-      "source_lines": 1158,
-      "reader_sha256": "4382fa4db3e5913a21e3a0c8df8b24cc48e8dc98fa145f71b7d6f8198c645547",
+      "source_sha256": "69d6d89ffbc7d6f84580e1e1abcfcd9dbeb2a01e8a047a40385f6d5f447d6126",
+      "source_lines": 1169,
+      "reader_sha256": "d54f257006dbc3b9b96725aa791149b52fa876abad5e13f06bc6413d0cafb6b3",
       "reader_lines": 948,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "RyserTransversals/receipt.json",
-      "source_sha256": "b72a6eb441cedc7c7130ebb08617c6e9edd9adbc80386e6dad0d716c516120dd",
+      "source_sha256": "1f10071e5f7ce2cb33ee7719d8acdc5450a900bed70c4b0b99d08ae763ab1641",
       "source_lines": 6638,
       "reader_sha256": "f1a8bcd2d01ae838df1463ebcde7acc79049fb25ab20d74d0b1b3f475b5b3ee0",
       "reader_lines": 6284,
