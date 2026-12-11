@@ -15,7 +15,7 @@ public import Mathlib.Data.Rat.Floor
 import Mathlib.Tactic
 
 /-!
-# Best–Wanless 4-Point Walsh–Hadamard Identity, $n = 7$ Total Sign-Nullity Witnesses, Maximal Conflict-Clique Bound, Clique-LP Collapse, & Exact $\mathrm{CG}_1$ Hierarchy on $\mathbb{Z}_4$
+# Best–Wanless 4-Point Walsh–Hadamard Identity, $n = 7$ Total Sign-Nullity Witnesses, Maximal Conflict-Clique Bound, Clique-LP Collapse, & $\mathbb{Z}_4$ $\mathrm{CG}_1$ Upper-Bound Certificates and Exact Rank-2 Separation
 
 Pure-kernel formalization of parastrophy sign-nullity and polyhedral Chvátal–Gomory bounds for `RyserTransversals`:
 
@@ -29,8 +29,8 @@ Pure-kernel formalization of parastrophy sign-nullity and polyhedral Chvátal–
   $T = 24$, $0$ bachelor cells, $15$ intercalates; `n7TotalNullWit16` with $T = 16$, $3$ bachelor
   cells, $16$ intercalates) plus benchmark finite witnesses for $n \le 7$ (`kleinFourSquare`,
   `n5NonGroup`, `n7LS7mu`, `n7Flip1`, `n7EvenPos`).
-- **Maximal Conflict-Clique Bound, Clique-LP Collapse, & Exact $\mathrm{CG}_1$
-  Chvátal–Gomory Hierarchy on $\mathbb{Z}_4$:**
+- **Maximal Conflict-Clique Bound, Clique-LP Collapse, & $\mathbb{Z}_4$ $\mathrm{CG}_1$
+  Upper-Bound Certificates and Exact Rank-2 Separation:**
   - Every non-line conflict clique in any order-$n$ Latin square satisfies $|Q| \le 4$
     (`nonline_conflict_clique_card_le_four`).
   - For every $n \ge 4$ and every Latin square $L$ of order $n$, $\nu^*_{\mathrm{clique}}(L)
@@ -38,16 +38,23 @@ Pure-kernel formalization of parastrophy sign-nullity and polyhedral Chvátal–
   - General Chvátal–Gomory rank-1 cut soundness (`cg1_cut_sound`), closure `InCG1` / `InCG2`,
     and non-negative rational multiplier soundness (`valid_of_nonneg_multipliers`).
   - On $\mathbb{Z}_4$: no $(0, 1)$-inequality of support $\le 8$ separates $x^* = \frac{1}{4}\mathbf{1}$
-    (`z4_no_le8_01_cut`), exact rank-1 multiplier certificate over $P_{\mathrm{clique}}(\mathbb{Z}_4)$
-    proving $\nu^*_{\mathrm{CG1}}(P_{\mathrm{clique}}(\mathbb{Z}_4)) \le \frac{32}{9}$
-    (`cg1_pclique_z4_le_32_9`), failure of direct single-step rounding of $\sum_{S_9} x \le 2$
-    (`s9_not_cg1_over_pline_z4`), full $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$ separation
-    at $\frac{27}{13} > 2$ (`s9_cg1_witness_separates`), rank-2 validity (`s9_in_cg2_over_pline_z4`),
-    and true exact Chvátal rank $2$ of $\sum_{S_9} x \le 2$ over $P_{\mathrm{line}}(\mathbb{Z}_4)$
+    (`z4_no_le8_01_cut`), a 5-clique rational rank-1 multiplier upper-bound certificate over
+    $P_{\mathrm{clique}}(\mathbb{Z}_4)$ proving $\sum x \le \frac{32}{9}$ for all
+    $x \in \mathrm{CG}_1(P_{\mathrm{clique}}(\mathbb{Z}_4))$ (`cg1_pclique_z4_le_32_9`; an
+    upper-bound certificate, not an exact full-closure optimum — by monotonicity
+    $\mathrm{CG}_1(P_{\mathrm{clique}}) \subseteq \mathrm{CG}_1(P_{\mathrm{line}})$, the
+    sharper $\frac{24}{7}$ bound also applies to $\mathrm{CG}_1(P_{\mathrm{clique}})$),
+    failure of direct single-step rounding of $\sum_{S_9} x \le 2$ (`s9_not_cg1_over_pline_z4`),
+    full $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$ separation at $\frac{27}{13} > 2$
+    (`s9_cg1_witness_separates`), rank-2 validity (`s9_in_cg2_over_pline_z4`), and exact
+    Chvátal rank $2$ of $\sum_{S_9} x \le 2$ over $P_{\mathrm{line}}(\mathbb{Z}_4)$
     (`s9_exact_cg_rank_two_over_pline_z4`), alongside the direct $\{\frac{k}{4}\}$ rank-1
-    multiplier certificate over $P_{\mathrm{line}}(\mathbb{Z}_4)$ proving
-    $\nu^*_{\mathrm{CG1}}(P_{\mathrm{line}}(\mathbb{Z}_4)) \le \frac{24}{7} < \frac{32}{9} < 4$
-    (`cg1_pline_z4_le_24_7`).
+    multiplier upper-bound certificate over $P_{\mathrm{line}}(\mathbb{Z}_4)$ proving
+    $\sum x \le \frac{24}{7}$ (`cg1_pline_z4_le_24_7`) and the numerical ordering
+    $\frac{24}{7} < \frac{32}{9} < 4$ with primal saturation of the translated
+    `z4LineCG1Weight` cut system at $x = \frac{3}{14}\mathbf{1}$
+    (`z4_cg1_hierarchy_strict_and_tight`; does not claim exact optima over full
+    $\mathrm{CG}_1(P_{\mathrm{line}})$ or $\mathrm{CG}_1(P_{\mathrm{clique}})$).
 Generated and checked by AI systems.
 -/
 
@@ -965,7 +972,7 @@ theorem clique_lp_collapse {n : ℕ} (hn : 4 ≤ n) (L : LatinSquare n) :
       nsmul_eq_mul, Nat.cast_mul]
     field_simp
 
-/-! ## Chvátal–Gomory Rank-1 Soundness & Exact $\mathbb{Z}_4$ Hierarchy (`32/9`, Rank-2, `24/7`) -/
+/-! ## Chvátal–Gomory Rank-1 Soundness & $\mathbb{Z}_4$ Upper-Bound Certificates (`32/9`, Rank-2, `24/7`) -/
 
 /-- **Chvátal–Gomory Rank-1 Cut Soundness:**
 If $a \in \mathbb{Z}^E$ and $a^T y \le b$ holds for all $y \in P$, then $a^T x \le \lfloor b \rfloor$
@@ -1112,11 +1119,14 @@ private theorem z4ShiftCell_injective (u v : Fin 4) :
   have hu := u.isLt; have hv := v.isLt
   exact Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega))
 
-/-- **Exact $\mathrm{CG}_1(P_{\mathrm{clique}}(\mathbb{Z}_4)) \le \frac{32}{9}$:**
+/-- **5-Clique $\mathrm{CG}_1(P_{\mathrm{clique}}(\mathbb{Z}_4)) \le \frac{32}{9}$ Upper Bound:**
 Via multiplier $u = \frac{1}{2}$ on the 5 conflict cliques `Row 0`, `Col 0`, `Sym 2`,
 $Q_4 = \{(0,1),(1,0),(1,1)\}$, and $Q_5 = \{(0,3),(3,0),(3,3)\}$ and summing all $16$
 $\mathbb{Z}_4 \times \mathbb{Z}_4$ translates, every $x \in \mathrm{CG}_1(P_{\mathrm{clique}}(\mathbb{Z}_4))$
-satisfies $\sum x \le \frac{32}{9}$. -/
+satisfies $\sum x \le \frac{32}{9}$ (an upper-bound certificate, not an exact full-closure
+optimum; by monotonicity $\mathrm{CG}_1(P_{\mathrm{clique}}) \subseteq \mathrm{CG}_1(P_{\mathrm{line}})$,
+the sharper $\frac{24}{7}$ bound of `cg1_pline_z4_le_24_7` also applies to
+$\mathrm{CG}_1(P_{\mathrm{clique}}(\mathbb{Z}_4))$). -/
 theorem cg1_pclique_z4_le_32_9 {x : Fin 4 × Fin 4 → ℚ}
     (hx : InCG1 (InPClique (cyclicSquare 4)) x) :
     ∑ p : Fin 4 × Fin 4, x p ≤ (32 : ℚ) / 9 := by
@@ -1291,9 +1301,14 @@ theorem s9_not_cg1_over_pline_z4 :
   omega
 
 /-- **Rank-2 Closure Validity of $\sum_{S_9} x \le 2$ over $P_{\mathrm{line}}(\mathbb{Z}_4)$:**
-Both non-line triangles $Q_4 = \{(0,1),(1,0),(1,1)\}$ and $Q_5 = \{(0,3),(3,0),(3,3)\}$ are rank-1
-CG cuts of $P_{\mathrm{line}}(\mathbb{Z}_4)$ via $\frac{1}{2}(\mathrm{Row}\, k + \mathrm{Col}\, k + \mathrm{Sym}\, k)$,
-and hence every $x \in \mathrm{CG}_2(P_{\mathrm{line}}(\mathbb{Z}_4))$ satisfies $\sum_{S_9} x \le 2$. -/
+First, both non-line triangles $Q_4 = \{(0,1),(1,0),(1,1)\}$ and $Q_5 = \{(0,3),(3,0),(3,3)\}$
+are derived as rank-1 CG cuts of $P_{\mathrm{line}}(\mathbb{Z}_4)$ via
+$\frac{1}{2}(\mathrm{Row}\, 1 + \mathrm{Col}\, 1 + \mathrm{Sym}\, 1)$ and
+$\frac{1}{2}(\mathrm{Row}\, 3 + \mathrm{Col}\, 3 + \mathrm{Sym}\, 3)$ (rounding $\frac{3}{2}$
+down to $1$). Second, over $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$, taking half the
+sum of $\mathrm{Row}\, 0$, $\mathrm{Col}\, 0$, $\mathrm{Sym}\, 2$, $Q_4$, and $Q_5$ dominates
+$1_{S_9}$ and rounds $\frac{5}{2}$ down to $\lfloor \frac{5}{2} \rfloor = 2$, certifying
+$\sum_{S_9} x \le 2$ for every $x \in \mathrm{CG}_2(P_{\mathrm{line}}(\mathbb{Z}_4))$. -/
 theorem s9_in_cg2_over_pline_z4 {x : Fin 4 × Fin 4 → ℚ}
     (hx : InCG2 (InPLine (cyclicSquare 4)) x) :
     ∑ p ∈ z4S9, x p ≤ 2 := by

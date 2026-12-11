@@ -39,11 +39,15 @@ Pure-kernel formalization of intercalate dynamics, Vandermonde divisibility, and
   - $d_{\min}(\mathbb{Z}_7) = 9$ over all order-$7$ Latin squares, with all $66$ reduced $d = 9$
     squares having $7 \nmid S_{cs}^{(0,0)}(L)$ (certifying reduced/off-trade radius $d = 10$
     via witness `L7_d10_red` with $T = 23$, $S_{cs}^{(0,0)} = 0$), every distance-$9$
-    $\mathbb{Z}_7$ trade (all $66$ reduced trades — with $24$, $24$, and $18$ reduced grids in
-    the three affine $\mathbb{Z}_7$-autotopism orbits, while each full affine orbit of the
-    supplied representatives contains $98$ grids — together with all their unreduced translates)
-    having $T(L) = 19$ and an internal changed cell
-    with $S_{cs}^{(r,c)}(L) = 0$ (`z7_d9_all_t19_and_internal_cofactor_zero`), and explicit
+    $\mathbb{Z}_7$ trade having $T(L) = 19$ and an internal changed cell with
+    $S_{cs}^{(r,c)}(L) = 0$ (`z7_d9_all_t19_and_internal_cofactor_zero`, backed in Lean by
+    pure-kernel pairwise distinctness of all $66$ reduced distance-$9$ grids in
+    `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` together with an explicit
+    affine $\mathbb{Z}_7$-autotopism witness mapping each reduced grid to one of three orbit
+    representatives `L7_d9_red`, `L7_d9_orb1`, `L7_d9_orb2`; pairwise disjointness of those
+    three affine orbits, their reduced-grid split $24, 24, 18$, and their full orbit sizes
+    of $98$ grids each [$294$ distinct distance-$9$ squares total] are supplemental finite
+    enumerations outside the current Lean certificate), and explicit
     unreduced/on-trade translated witness `L7_d9_unred` at distance $d = 9$ with
     $L(0,0) \ne 0$ and $S_{cs}^{(0,0)}(L_{7,9}^{\mathrm{unred}}) = 0$.
 Generated and checked by AI systems.
@@ -2319,12 +2323,15 @@ private theorem z7_d9_reduced_t19_and_internal_cofactor_zero (L : LatinSquare 7)
 /-- **All $d = 9$ $\mathbb{Z}_7$ Trades Have $T = 19$ and an Internal
 Zero-Cofactor Cell:**
 Every order-7 Latin square $L$ at Hamming distance $|L \triangle \mathbb{Z}_7| = 9$
-(covering all 66 distinct reduced distance-9 trades — with $24$, $24$, and $18$ reduced
-grids in the three affine $\mathbb{Z}_7$-autotopism orbits, while each full affine orbit
-of the supplied representatives contains $98$ grids — together with all their
-unreduced translates) satisfies $T(L) = 19$ and admits a changed cell $(r, c)$
-($L(r, c) \ne \mathbb{Z}_7(r, c)$) with $S_{cs}^{(r, c)}(L) = 0$
-(and hence $7 \mid S_{cs}^{(r, c)}(L)$). -/
+satisfies $T(L) = 19$ and admits a changed cell $(r, c)$ ($L(r, c) \ne \mathbb{Z}_7(r, c)$)
+with $S_{cs}^{(r, c)}(L) = 0$ (and hence $7 \mid S_{cs}^{(r, c)}(L)$).
+In Lean, `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` certifies the $66$
+pairwise distinct reduced distance-$9$ grids, and this proof supplies an explicit affine
+$\mathbb{Z}_7$-autotopism witness mapping each reduced grid to one of three orbit
+representatives (`L7_d9_red`, `L7_d9_orb1`, `L7_d9_orb2`). As supplemental finite
+enumerations outside the current Lean certificate, those three affine orbits are pairwise
+disjoint, contain $98$ grids each ($294$ distinct distance-$9$ squares total), and split
+the $66$ reduced grids into $24$, $24$, and $18$. -/
 theorem z7_d9_all_t19_and_internal_cofactor_zero (L : LatinSquare 7)
     (hdist : LatinSquare.hammingDist L (cyclicSquare 7) = 9) :
     transversalCount L = 19 ∧

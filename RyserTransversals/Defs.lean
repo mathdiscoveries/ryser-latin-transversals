@@ -24,9 +24,12 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 /-!
 # Shared Specification Definitions for `RyserTransversals`
 
-Canonical tactic-free definitions, structures, and instances shared byte-for-byte with
-`Challenge.lean` (`comparator.json`), guaranteeing exact kernel-`Expr` parity under
-Palomar Comparator. Zero `sorry`, zero `native_decide`, standard axioms only.
+Canonical tactic-free public definitions, structures, and instances matching the
+corresponding declarations in `Challenge.lean` (checked locally for definitionally equal
+kernel statements across all 70 compared theorems in `comparator.json`; `comparator.json`
+selects 70 theorems and no standalone definitions, and source formatting/layout differs
+in places such as `LatinSquare.ofInjective`). Zero `sorry`, zero `native_decide`,
+standard axioms only.
 Generated and checked by AI systems.
 -/
 
@@ -661,7 +664,7 @@ def L7_d10_red : LatinSquare 7 :=
     (fun r c₁ c₂ h => (hrow r c₁).symm.trans ((congrArg (rinv r) h).trans (hrow r c₂)))
     (fun c r₁ r₂ h => (hcol c r₁).symm.trans ((congrArg (cinv c) h).trans (hcol c r₂)))
 
-/-! ## Best-Wanless 4-Point Identity, n = 7 Total Sign-Nullity Witnesses, Clique-LP Collapse, & Exact Z_4 CG Hierarchy -/
+/-! ## Best-Wanless 4-Point Identity, n = 7 Total Sign-Nullity Witnesses, Clique-LP Collapse, & Z_4 CG Upper Bounds and Exact Rank-2 Separation -/
 
 /-- Quadrant count $t_{++}(L)$: transversals with $\operatorname{sgn}(\sigma) = +1$, $\operatorname{sgn}(\tau) = +1$. -/
 noncomputable def tPP {n : ℕ} (L : LatinSquare n) : ℕ :=

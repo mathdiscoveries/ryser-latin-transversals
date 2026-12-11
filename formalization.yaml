@@ -100,9 +100,9 @@ sources:
     id: "Zbl 0697.05018"
     type: paper
     location: "https://zbmath.org/0697.05018"
-    relationship: independently-proves
+    relationship: background
     author_endorsement: n/a
-    note: "Comment. Math. Univ. Carolin. 30 (1989), 621-626. Early lower bounds on Hamming distances between distinct group tables and cyclic Latin squares, re-certified in pure Lean kernel alongside the d < 2n translation reduction and cofactor-vanishing radii."
+    note: "Comment. Math. Univ. Carolin. 30 (1989), 621-626. Contextual background on early lower bounds for Hamming distances between distinct group tables and cyclic Latin squares; this package certifies the concrete cyclic trade radii at orders 5 and 7 (d_min(Z_5) = 8, d_min(Z_7) = 9) alongside the general d < 2n translation reduction."
   - title: "The size of the smallest Latin trade in a back circulant Latin square"
     authors:
       - "Nicholas J. Cavenagh"
