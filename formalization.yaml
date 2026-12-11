@@ -142,6 +142,16 @@ sources:
     relationship: independently-proves
     author_endorsement: n/a
     note: "Algebraic Combinatorics 3(2) (2020), 539-557 (arXiv:1912.11230). Established the 4-type parity partition, the 4-point Walsh-Hadamard parastrophy signed-sum identity, and the 4 | T(L) total sign-nullity criterion, independently proved in pure-kernel Lean 4 here."
+  - title: "Latin squares with restricted transversals"
+    authors:
+      - "Judith Egan"
+      - "Ian M. Wanless"
+    id: "doi:10.1002/jcd.20297"
+    type: paper
+    location: "https://doi.org/10.1002/jcd.20297"
+    relationship: background
+    author_endorsement: n/a
+    note: "Journal of Combinatorial Designs 20(2) (2012), 124-141. Contextual background on Latin squares with restricted transversals."
   - title: "Finite nets. II. Uniqueness and imbedding"
     authors:
       - "Richard H. Bruck"

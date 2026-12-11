@@ -83,6 +83,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.1002/jcd.20297",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.2140/pjm.1955.5.541",
       "relation": "references",
       "resource_type": "publication-article"

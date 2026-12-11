@@ -257,7 +257,7 @@ Generated and checked by AI systems.
 #check @RyserTransversals.hetero15Witness_transversalCount_ge_405
 #print axioms RyserTransversals.hetero15Witness_transversalCount_ge_405
 
-/-! ## Group 3: Intercalate Turn Law, Vandermonde Divisibility, & Z_5 / Z_7 Radii (`Defs.lean` [19] + `IntercalatesAndRadii.lean` [45] = 64 explicitly queried declarations) -/
+/-! ## Group 3: Intercalate Turn Law, Vandermonde Divisibility, & Z_5 / Z_7 Radii (`Defs.lean` [19] + `IntercalatesAndRadii.lean` [46] = 65 explicitly queried declarations) -/
 
 #check @RyserTransversals.Intercalate
 #print axioms RyserTransversals.Intercalate
