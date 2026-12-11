@@ -220,6 +220,170 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Journal of Combinatorial Designs 28(5) (2020), 358-365 (arXiv:1905.07071). Proves that every finite group Cayley table possesses a near transversal (partial transversal of size n - 1). Combined with the even-cyclic obstruction T(Z_{2k}) = 0, this gives nu(Z_{2k}) = 2k - 1 for every k >= 1; this package certifies the even-cyclic upper bound nu(Z_{2k}) <= 2k - 1 (C06) and the concrete order-8 exact case nu(Z_8) = 7 (C07)."
+  - title: "On latin squares and the facial structure of related polytopes"
+    authors:
+      - "R. Euler"
+      - "R. E. Burkard"
+      - "R. Grommes"
+    id: "doi:10.1016/0012-365x(86)90116-0"
+    type: paper
+    location: "https://doi.org/10.1016/0012-365x(86)90116-0"
+    relationship: background
+    author_endorsement: n/a
+    note: "Discrete Math. 62 (1986), 155-181. Contextual background (metadata and abstract checked) on clique and facial structure of the Latin square and assignment polytopes."
+  - title: "On transversals in latin squares"
+    authors:
+      - "K. Balasubramanian"
+    id: "doi:10.1016/0024-3795(90)90378-p"
+    type: paper
+    location: "https://doi.org/10.1016/0024-3795(90)90378-p"
+    relationship: background
+    author_endorsement: n/a
+    note: "Linear Algebra Appl. 131 (1990), 125-129. Contextual background (metadata and abstract checked) proving that every even-order Latin square has an even number of transversals."
+  - title: "On the Number of Even and Odd Latin Squares of Order p+1"
+    authors:
+      - "A. A. Drisko"
+    id: "doi:10.1006/aima.1997.1623"
+    type: paper
+    location: "https://doi.org/10.1006/aima.1997.1623"
+    relationship: background
+    author_endorsement: n/a
+    note: "Adv. Math. 128 (1997), 20-35. Contextual background (metadata and abstract checked) on the Alon-Tarsi sign difference for prime plus one orders."
+  - title: "The Conjectures of Alon-Tarsi and Rota in Dimension Prime Minus One"
+    authors:
+      - "D. G. Glynn"
+    id: "doi:10.1137/090773751"
+    type: paper
+    location: "https://doi.org/10.1137/090773751"
+    relationship: background
+    author_endorsement: n/a
+    note: "SIAM J. Discrete Math. 24 (2010), 394-399. Contextual background (metadata and abstract checked) on signed transversal sums for primes minus one via polynomial congruences."
+  - title: "How not to prove the Alon-Tarsi conjecture"
+    authors:
+      - "D. S. Stones"
+      - "I. M. Wanless"
+    id: "doi:10.1215/00277630-1543769"
+    type: paper
+    location: "https://doi.org/10.1215/00277630-1543769"
+    relationship: background
+    author_endorsement: n/a
+    note: "Nagoya Math. J. 205 (2012), 1-24. Contextual background (metadata and abstract checked) on limitations of naive signed transversal arguments."
+  - title: "Enumeration of MOLS of small order"
+    authors:
+      - "J. Egan"
+      - "I. M. Wanless"
+    id: "doi:10.1090/mcom/3010"
+    type: paper
+    location: "https://doi.org/10.1090/mcom/3010"
+    relationship: background
+    author_endorsement: n/a
+    note: "Math. Comp. 85 (2016), 799-824. Contextual background (metadata and abstract checked) on small-order enumeration of mutually orthogonal Latin squares."
+  - title: "Latin Squares with No Transversals"
+    authors:
+      - "N. J. Cavenagh"
+      - "I. M. Wanless"
+    id: "doi:10.37236/6481"
+    type: paper
+    location: "https://doi.org/10.37236/6481"
+    relationship: background
+    author_endorsement: n/a
+    note: "Electron. J. Combin. 24(1) (2017), P1.45. Contextual background (metadata and abstract checked) on constructions of even-order Latin squares with zero transversals."
+  - title: "What did Ryser Conjecture?"
+    authors:
+      - "D. Best"
+      - "I. M. Wanless"
+    id: "arXiv:1801.02893"
+    type: paper
+    location: "https://arxiv.org/abs/1801.02893"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1801.02893 (2018). Contextual background (arXiv abstract and metadata checked) examining Ryser (1967) and the odd-order transversal conjecture."
+  - title: "The Hall-Paige conjecture, and synchronization for affine and diagonal groups"
+    authors:
+      - "J. N. Bray"
+      - "Q. Cai"
+      - "P. J. Cameron"
+      - "P. Spiga"
+      - "H. Zhang"
+    id: "arXiv:1811.12671"
+    type: paper
+    location: "https://arxiv.org/abs/1811.12671"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1811.12671 (2019). Contextual background (arXiv paper Section 2 inspected) on the final J_4 case completing the proof of the Hall-Paige conjecture."
+  - title: "New bounds for Ryser's conjecture and related problems"
+    authors:
+      - "P. Keevash"
+      - "A. Pokrovskiy"
+      - "B. Sudakov"
+      - "L. Yepremyan"
+    id: "arXiv:2005.00526"
+    type: paper
+    location: "https://arxiv.org/abs/2005.00526"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2005.00526 (2020). Contextual background (arXiv abstract and metadata checked) proving partial transversals of size n - O(log n / log log n)."
+  - title: "A proof of the Ryser-Brualdi-Stein conjecture for large even n"
+    authors:
+      - "R. Montgomery"
+    id: "arXiv:2310.19779"
+    type: paper
+    location: "https://arxiv.org/abs/2310.19779"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2310.19779 (2023). Contextual background (arXiv abstract and metadata checked) on the asymptotic near-transversal bound n - 1 for sufficiently large even orders."
+  - title: "Entropy Bounds for Perfect Matchings in Bipartite Hypergraphs"
+    authors:
+      - "T. Dai"
+      - "A. Divoux"
+      - "T. Kelly"
+    id: "arXiv:2506.17652"
+    type: paper
+    location: "https://arxiv.org/abs/2506.17652"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv:2506.17652 (2025). Contextual background (arXiv abstract and metadata checked) on upper bounds for minimum transversal counts via entropy and block methods."
+  - title: "Latin Squares whose transversals intersect in unusual ways"
+    authors:
+      - "A. Ghafari"
+      - "I. M. Wanless"
+    id: "arXiv:2607.17547"
+    type: paper
+    location: "https://arxiv.org/abs/2607.17547"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv:2607.17547 (2026). Contextual background (arXiv abstract and metadata checked) on dominant and intersection-restricted transversals in small and moderate orders."
+  - title: "Latin Squares with Few Transversals"
+    authors:
+      - "Z. Luria"
+    id: "arXiv:2609.08624"
+    type: paper
+    location: "https://arxiv.org/abs/2609.08624"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv:2609.08624 (2026). Contextual background (arXiv abstract and metadata checked) on explicit constructions of odd-order Latin squares with relatively few transversals."
+  - title: "Counting Near-Spanning Matchings in Latin Squares and Steiner Triple Systems"
+    authors:
+      - "Y. Tang"
+      - "Y. Zhao"
+    id: "arXiv:2609.11006"
+    type: paper
+    location: "https://arxiv.org/abs/2609.11006"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv:2609.11006 (2026). Contextual background (arXiv abstract and metadata checked) on asymptotic counting of size n - 1 partial transversals."
+  - title: "Counting transversals in Latin squares over groups of even order"
+    authors:
+      - "J. A. Davis"
+      - "J. Jedwab"
+      - "I. M. Wanless"
+      - "A. Wiebe"
+    id: "arXiv:2610.35611"
+    type: paper
+    location: "https://arxiv.org/abs/2610.35611"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "arXiv:2610.35611 (2026). Contextual background (arXiv abstract and metadata checked) on quotient-plex methods for even-order group Latin squares."
 
 related_formalizations: []
 

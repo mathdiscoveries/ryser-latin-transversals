@@ -4,10 +4,10 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "bbf1245ca5a19df0309a06ac952e212a337a829bff5b0acccf90cdf00e7466cb",
-      "source_lines": 92,
-      "reader_sha256": "3b7ab68913d21f3a7cce161fe58c5f8f87b532973e9b763097f5456f05a807eb",
-      "reader_lines": 97,
+      "source_sha256": "feefb3a219c1d0d4906f21f2eaaecdfff4a5372438413770a2931959fdf6ad06",
+      "source_lines": 172,
+      "reader_sha256": "f7a3f8b274c4dc559dde573129c7b709d0374378668b7fbae480e6940fc59c8f",
+      "reader_lines": 177,
       "summary": "standalone reader metadata export"
     },
     {
@@ -29,10 +29,10 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "f813f6b665acba70beda4acfe03c6e184650375899d649b0dc75fabd2258ed9a",
-      "source_lines": 42,
-      "reader_sha256": "1d031e5c710dbdce9b34af6102a24a18da05b35367940127567c00896e3153d3",
-      "reader_lines": 44,
+      "source_sha256": "c87052a0307b551fac956104f21aa96077311c8d169b5e22048462cbb9b81df4",
+      "source_lines": 58,
+      "reader_sha256": "7e9be7811e641f41e4942dc495cf4f0aecd8381caba6257de38580b2c3963008",
+      "reader_lines": 60,
       "summary": "reader checksum note added"
     },
     {
@@ -80,10 +80,10 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "04e2f4b3ff06338f79beab271a5f885bd7a9fb75039fad1cb222871390add33b",
-      "source_lines": 607,
-      "reader_sha256": "8a3bc6765723650712322c9e821a8231e0f09daf934e2cab301c28f28cdb4d56",
-      "reader_lines": 607,
+      "source_sha256": "9b53e0ae12ec6e49c4e906999565d8a3861b9e39730405d2cb67950769aa79b5",
+      "source_lines": 771,
+      "reader_sha256": "14368a7c5c7bda7c8e7ea0caf979b754e36cce47623f39be7fdb1d6d7062f021",
+      "reader_lines": 771,
       "summary": "standalone reader metadata export"
     }
   ]
