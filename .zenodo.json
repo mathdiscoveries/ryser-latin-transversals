@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Ryser's Odd-Order Latin Transversals: Mod-4 Z_2-Defect Dichotomy, Non-Abelian Group Mates, Order-7 Total-Sign-Nullity Wall, and Chvatal-Gomory LP Bound",
+  "title": "Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvátal–Gomory Bounds",
   "description": "Lean 4 + Mathlib formalization (ryser-latin-transversals; Solution.lean and the audited implementation modules compile with zero sorry, zero native_decide, and standard Lean 4 axioms only; Challenge.lean is the Palomar Comparator specification holding the 70 intentional sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -171,6 +171,46 @@
       "identifier": "https://doi.org/10.2140/pjm.1955.5.541",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.ipl.2005.01.009",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jalgebra.2008.09.028",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jalgebra.2008.11.033",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1911.05936",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.12780",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.17197",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://oeis.org/A091323",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A002860",
+      "relation": "references",
+      "resource_type": "other"
     }
   ],
   "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."

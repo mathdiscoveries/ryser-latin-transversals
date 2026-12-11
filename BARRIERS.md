@@ -19,10 +19,12 @@ standard axioms `{propext, Classical.choice, Quot.sound}` only) and exposed in
 `Challenge.lean` / `comparator.json` (**70 compared theorems**, `70/73` total claims, all unconditional).
 
 Within the 73-claim ledger (`70/73` proved in pure-kernel Lean 4), the three computational
-censuses in Section 2 (`E1`–`E3`) are the only unformalized ledger entries (each classified
-under `external_compute_scale`). Section 1 records the open status of Ryser's Conjecture,
-and Section 3 records supplemental finite computations and cited literature bounds mentioned
-alongside Lean-proved theorems that lie outside the current Lean certificate.
+censuses in Section 2 (`E1`–`E3`) are the only unformalized ledger entries (each classified as
+`tier: written` and `outside_lean_class: external_compute_scale` in the companion preprint trust boundary, and supported by the bundled zero-float Python verifier `certificates/m1_verify.py`,
+`certificates/charter_check.py`, and `certificates/m1_receipt.json` alongside the companion verifier at `https://mathdiscoveries.org/results/ryser-latin-transversals`). Section 1
+records the open status of Ryser's Conjecture, and Section 3 records supplemental finite
+computations and cited literature bounds mentioned alongside Lean-proved theorems that lie outside
+the current Lean certificate.
 
 ---
 
@@ -40,11 +42,14 @@ alongside Lean-proved theorems that lie outside the current Lean certificate.
 
 ---
 
-## 2. `external_compute_scale`: Exhaustive Computational Censuses
+## 2. `external_compute_scale` (`tier: written`): Exhaustive Computational Censuses
 
-Reported by the companion zero-float integer/rational Python verifier (`https://mathdiscoveries.org/results/ryser-latin-transversals`, receipt SHA-256
-`8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`; not re-executed in
-Lean and not included in this standalone archive):
+Supported by the zero-float integer/rational Python verifier bundled in this package
+(`certificates/m1_verify.py` with sibling helper `certificates/charter_check.py` and deterministic
+receipt `certificates/m1_receipt.json`, SHA-256
+`8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`) alongside the companion verifier at `https://mathdiscoveries.org/results/ryser-latin-transversals` (classified
+`written` / `external_compute_scale` in the companion preprint trust boundary; not re-executed in the
+Lean kernel):
 
 1. **Complete $1 \le n \le 7$ orbit–stabilizer enumeration (`Census 1`):**
    - Exhaustive classification of all `1, 1, 1, 2, 2, 12, 147` main classes and
@@ -121,7 +126,7 @@ In addition to the three unformalized ledger entries `E1`–`E3` above, two narr
 supplemental facts cited alongside Lean-proved theorems are not certified by Lean declarations
 in this package:
 
-1. **Order-7 distance-9 affine-orbit disjointness and cardinalities (alongside `C43`):**
+1. **Order-7 distance-9 affine-orbit disjointness and cardinalities (alongside `C67`):**
    Pure-kernel Lean 4 certifies the exact census of `66` reduced distance-9 order-7 Latin squares
    around $\mathbb{Z}_7$ by combining completeness (`fullTrade_mem_enumReducedTrades`), length `66` /
    pairwise distinct reconstructed grids / $7 \nmid S_{cs}^{(0,0)}$

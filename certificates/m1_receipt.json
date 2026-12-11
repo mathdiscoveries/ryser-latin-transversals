@@ -1,0 +1,317 @@
+{
+  "planted_variants_available": [
+    "false_bean13_count",
+    "false_f21_nonabelian_no_mate",
+    "false_intercalate_k2_transversal",
+    "false_lp_dual_bound",
+    "false_n7_main_class_count",
+    "false_no_total_sign_null_n7",
+    "false_odd_parity_n7",
+    "false_odd_zero_defect_delta",
+    "false_z2_defect_below_floor",
+    "false_z4_8cell_rank1_cut",
+    "invalid_cg1_multiplier"
+  ],
+  "pod": "ryser-latin-transversals",
+  "prong1_algebra_and_extensions": {
+    "frobenius_f21_orthogonal_mate_cells": 441,
+    "heterogeneous_n15_block_lower_bound": 405,
+    "z2_min_defect_dichotomy": {
+      "1": {
+        "closed_form": 1,
+        "constructed_defects": 1,
+        "ip_minimum": 1,
+        "witness_transversals": 1
+      },
+      "11": {
+        "closed_form": 11,
+        "constructed_defects": 11,
+        "ip_minimum": 11,
+        "witness_transversals": 37851
+      },
+      "13": {
+        "closed_form": 7,
+        "constructed_defects": 7,
+        "ip_minimum": 7,
+        "witness_transversals": 52865
+      },
+      "15": {
+        "closed_form": 15,
+        "ip_minimum": 15
+      },
+      "17": {
+        "closed_form": 9,
+        "ip_minimum": 9
+      },
+      "19": {
+        "closed_form": 19,
+        "ip_minimum": 19
+      },
+      "21": {
+        "closed_form": 11,
+        "ip_minimum": 11
+      },
+      "3": {
+        "closed_form": 3,
+        "constructed_defects": 3,
+        "ip_minimum": 3,
+        "witness_transversals": 3
+      },
+      "5": {
+        "closed_form": 3,
+        "constructed_defects": 3,
+        "ip_minimum": 3,
+        "witness_transversals": 3
+      },
+      "7": {
+        "closed_form": 7,
+        "constructed_defects": 7,
+        "ip_minimum": 7,
+        "witness_transversals": 133
+      },
+      "9": {
+        "closed_form": 5,
+        "constructed_defects": 5,
+        "ip_minimum": 5,
+        "witness_transversals": 158
+      }
+    },
+    "zp_perturbation_radii": {
+      "d9_reduced_count_z7": 66,
+      "d9_with_internal_trade_cofactor_zero_z7": 66,
+      "d_min_z5": 8,
+      "d_min_z7": 9,
+      "d_reduced_off_trade_cofactor00_vanish_z5": 8,
+      "d_reduced_off_trade_cofactor00_vanish_z7": 10,
+      "d_unreduced_on_trade_cofactor00_vanish_z7": 9
+    }
+  },
+  "prong2_census_and_extremal_spectrum": {
+    "extremal_odd_9_11_13": {
+      "n11_wanless_778": 778,
+      "n13_bean": 11744,
+      "n9_wanless_68": 68
+    },
+    "orders_1_to_7": {
+      "1": {
+        "bachelor_isotopy_classes": 0,
+        "bachelor_main_classes": 0,
+        "distinct_t_count": 1,
+        "even_t_isotopy": 0,
+        "even_t_main": 0,
+        "isotopy_classes": 1,
+        "main_classes": 1,
+        "max_bachelor_cells": 0,
+        "min_partial_transversal": 1,
+        "odd_t_isotopy": 1,
+        "odd_t_main": 1,
+        "reduced": 1,
+        "t_max": 1,
+        "t_min": 1,
+        "transversal_free_main_classes": 0
+      },
+      "2": {
+        "bachelor_isotopy_classes": 1,
+        "bachelor_main_classes": 1,
+        "distinct_t_count": 1,
+        "even_t_isotopy": 1,
+        "even_t_main": 1,
+        "isotopy_classes": 1,
+        "main_classes": 1,
+        "max_bachelor_cells": 4,
+        "min_partial_transversal": 1,
+        "odd_t_isotopy": 0,
+        "odd_t_main": 0,
+        "reduced": 1,
+        "t_max": 0,
+        "t_min": 0,
+        "transversal_free_main_classes": 1
+      },
+      "3": {
+        "bachelor_isotopy_classes": 0,
+        "bachelor_main_classes": 0,
+        "distinct_t_count": 1,
+        "even_t_isotopy": 0,
+        "even_t_main": 0,
+        "isotopy_classes": 1,
+        "main_classes": 1,
+        "max_bachelor_cells": 0,
+        "min_partial_transversal": 3,
+        "odd_t_isotopy": 1,
+        "odd_t_main": 1,
+        "reduced": 1,
+        "t_max": 3,
+        "t_min": 3,
+        "transversal_free_main_classes": 0
+      },
+      "4": {
+        "bachelor_isotopy_classes": 1,
+        "bachelor_main_classes": 1,
+        "distinct_t_count": 2,
+        "even_t_isotopy": 2,
+        "even_t_main": 2,
+        "isotopy_classes": 2,
+        "main_classes": 2,
+        "max_bachelor_cells": 16,
+        "min_partial_transversal": 3,
+        "odd_t_isotopy": 0,
+        "odd_t_main": 0,
+        "reduced": 4,
+        "t_max": 8,
+        "t_min": 0,
+        "transversal_free_main_classes": 1
+      },
+      "5": {
+        "bachelor_isotopy_classes": 1,
+        "bachelor_main_classes": 1,
+        "distinct_t_count": 2,
+        "even_t_isotopy": 0,
+        "even_t_main": 0,
+        "isotopy_classes": 2,
+        "main_classes": 2,
+        "max_bachelor_cells": 12,
+        "min_partial_transversal": 5,
+        "odd_t_isotopy": 2,
+        "odd_t_main": 2,
+        "reduced": 56,
+        "t_max": 15,
+        "t_min": 3,
+        "transversal_free_main_classes": 0
+      },
+      "6": {
+        "bachelor_isotopy_classes": 18,
+        "bachelor_main_classes": 10,
+        "distinct_t_count": 4,
+        "even_t_isotopy": 22,
+        "even_t_main": 12,
+        "isotopy_classes": 22,
+        "main_classes": 12,
+        "max_bachelor_cells": 36,
+        "min_partial_transversal": 5,
+        "odd_t_isotopy": 0,
+        "odd_t_main": 0,
+        "reduced": 9408,
+        "t_max": 32,
+        "t_min": 0,
+        "transversal_free_main_classes": 6
+      },
+      "7": {
+        "bachelor_isotopy_classes": 391,
+        "bachelor_main_classes": 93,
+        "distinct_t_count": 36,
+        "even_t_isotopy": 233,
+        "even_t_main": 57,
+        "isotopy_classes": 564,
+        "main_classes": 147,
+        "max_bachelor_cells": 36,
+        "min_partial_transversal": 7,
+        "odd_t_isotopy": 331,
+        "odd_t_main": 90,
+        "reduced": 16942080,
+        "t_max": 133,
+        "t_min": 3,
+        "transversal_free_main_classes": 0
+      }
+    },
+    "z8_cyclic": {
+      "T": 0,
+      "max_partial": 7
+    }
+  },
+  "prong3_nullspace_and_lp_barriers": {
+    "n6_notrans_intercalate_spectrum": [
+      0,
+      9,
+      9,
+      15,
+      19,
+      27
+    ],
+    "n7_total_null_witness_16": {
+      "S_cs": 0,
+      "S_rc": 0,
+      "S_rs": 0,
+      "T": 16,
+      "t_mm": 4,
+      "t_mp": 4,
+      "t_pm": 4,
+      "t_pp": 4
+    },
+    "n7_total_null_witness_24": {
+      "S_cs": 0,
+      "S_rc": 0,
+      "S_rs": 0,
+      "T": 24,
+      "t_mm": 6,
+      "t_mp": 6,
+      "t_pm": 6,
+      "t_pp": 6
+    },
+    "n7_walsh_hadamard_nullspace": {
+      "all_three_zero_signed_sum_main_classes": 2,
+      "distinct_t_spectrum": [
+        3,
+        7,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        41,
+        43,
+        45,
+        47,
+        55,
+        63,
+        133
+      ],
+      "min_even_transversal_count": 12,
+      "one_zero_signed_sum_main_classes": 2,
+      "two_zero_signed_sum_main_classes": 0
+    },
+    "z4_chvatal_gomory_hierarchy": {
+      "min_01_cutting_support_size": 9,
+      "p_clique_5clique_raw_rhs": "5/2",
+      "p_clique_cg1_dual_bound": "32/9",
+      "p_line_direct_cg1_dual_bound": "24/7",
+      "p_line_direct_cg1_lhs_sum": 14,
+      "p_line_direct_cg1_raw_rhs": "15/4",
+      "s9_chvatal_rank_over_p_clique": 1,
+      "s9_chvatal_rank_over_p_line": 2,
+      "s9_max_on_p_line_half_witness": "3",
+      "s9_rhs_nu": 2,
+      "uniform_lhs_at_1_4": "9/4"
+    },
+    "z4_clique_lp": {
+      "dual_optimum": "4",
+      "integer_max_partial": "3",
+      "integrality_gap": "1",
+      "max_nonline_clique_size": "4",
+      "primal_optimum": "4"
+    }
+  },
+  "stage": "S1",
+  "status": "PASS"
+}
