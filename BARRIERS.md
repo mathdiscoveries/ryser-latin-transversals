@@ -8,8 +8,9 @@ group orthogonal mates and heterogeneous block extensions; intercalate turn law 
 $\mathbb{Z}_5$/$\mathbb{Z}_7$ trade and cofactor radii; Best–Wanless Walsh–Hadamard
 sign-nullity wall; and conflict-clique LP collapse and $\mathbb{Z}_4$ Chvátal–Gomory hierarchy)
 together with foundational cyclic parity, $\nu(\mathbb{Z}_8) = 7$, all distance-$9$ $\mathbb{Z}_7$
-trades ($T = 19$ with an internal zero-cofactor cell, backed by pure-kernel pairwise distinctness
-of all 66 reduced distance-9 trade grids), exact Chvátal rank $2$ of $\sum_{S_9} x \le 2$ over
+trades ($T = 19$ with an internal zero-cofactor cell, backed by the exact pure-kernel census
+of all 66 reduced distance-9 squares combining `fullTrade_mem_enumReducedTrades`,
+`z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish`, and `z7_enumReducedTrades_d9_sound`), exact Chvátal rank $2$ of $\sum_{S_9} x \le 2$ over
 $P_{\mathrm{line}}(\mathbb{Z}_4)$ (violated at $27/13 > 2$ on full $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$
 and valid on $\mathrm{CG}_2(P_{\mathrm{line}}(\mathbb{Z}_4))$), the concrete order-$9$ witness
 `LS9fewtrans` (exact count $T = 68$; class-wide minimality cited from McKay–McLeod–Wanless 2006, not proved in Lean), and orthogonal-mate Hamming bounds are
@@ -28,9 +29,11 @@ alongside Lean-proved theorems that lie outside the current Lean certificate.
 ## 1. Open Problem Context: Ryser's Conjecture (1967)
 
 - **Statement:** Every odd-order Latin square has at least one full transversal ($T(L) \ge 1$).
-- **Status:** Open for general odd orders $n$ as of 2026 (known exhaustively for odd $n \le 9$,
-  with near-transversal lower bounds reaching $n - 1$ for sufficiently large odd $n$,
-  Montgomery 2023).
+- **Status:** Open for general odd orders $n$ as of 2026 (known exhaustively for odd $n \le 9$;
+  Montgomery, `arXiv:2310.19779`, 2023, proved that for all sufficiently large orders $n$ — even
+  or odd — every $n \times n$ Latin square contains a partial transversal of size $n - 1$,
+  settling the Ryser–Brualdi–Stein conjecture for large even $n$ while full transversals of size
+  $n$ remain open for general odd $n$).
 - **Role in this package:** Neither Ryser's Conjecture nor its negation is asserted, assumed,
   or proved. Every one of the `70` compared theorems in `Challenge.lean` is an unconditional
   structural theorem, barrier theorem, or certified finite witness.

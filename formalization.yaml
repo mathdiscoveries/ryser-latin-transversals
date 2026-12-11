@@ -331,7 +331,7 @@ sources:
     location: "https://arxiv.org/abs/2310.19779"
     relationship: background
     author_endorsement: n/a
-    note: "arXiv:2310.19779 (2023). Contextual background (arXiv abstract and metadata checked) on the asymptotic near-transversal bound n - 1 for sufficiently large even orders."
+    note: "arXiv:2310.19779 (2023). Contextual background (arXiv abstract and metadata checked) proving that for all sufficiently large orders n (even or odd), every Latin square of order n contains a partial transversal of size n - 1, thereby settling the Ryser-Brualdi-Stein conjecture for large even n while full transversals of size n remain open for general odd n."
   - title: "Entropy Bounds for Perfect Matchings in Bipartite Hypergraphs"
     authors:
       - "T. Dai"
