@@ -10,7 +10,7 @@ public import RyserTransversals
 /-!
 # Six-Module Implementation Audit for `RyserTransversals`
 
-Audits the 246 explicitly queried declarations (structures, definitions, instances,
+Audits the 247 explicitly queried declarations (structures, definitions, instances,
 and theorems) across the 6 implementation modules (`Defs.lean` plus the 5 proof
 modules; excluding `Sanity.lean` and auto-generated public structure projections such
 as `LatinSquare.entry`, `F21.u`, and `Intercalate.r1`) of `RyserTransversals` via
@@ -377,6 +377,8 @@ Generated and checked by AI systems.
 #print axioms RyserTransversals.z7_enumReducedTrades_le8_empty
 #check @RyserTransversals.z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish
 #print axioms RyserTransversals.z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish
+#check @RyserTransversals.z7_enumReducedTrades_d9_sound
+#print axioms RyserTransversals.z7_enumReducedTrades_d9_sound
 #check @RyserTransversals.L7_d9_red
 #print axioms RyserTransversals.L7_d9_red
 #check @RyserTransversals.L7_d9_unred

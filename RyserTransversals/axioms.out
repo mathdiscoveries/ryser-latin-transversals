@@ -592,6 +592,9 @@ RyserTransversals.z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish : (Ryse
       true ∧
     (List.map (RyserTransversals.applyTrade 7) (RyserTransversals.enumReducedTrades 7 9)).Nodup
 'RyserTransversals.z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish' depends on axioms: [propext, Quot.sound]
+RyserTransversals.z7_enumReducedTrades_d9_sound : ∀ tr ∈ RyserTransversals.enumReducedTrades 7 9,
+  ∃ L, L.toGrid = RyserTransversals.applyTrade 7 tr ∧ L.IsReduced ∧ L.hammingDist (RyserTransversals.cyclicSquare 7) = 9
+'RyserTransversals.z7_enumReducedTrades_d9_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 RyserTransversals.L7_d9_red : RyserTransversals.LatinSquare 7
 'RyserTransversals.L7_d9_red' depends on axioms: [propext, Classical.choice, Quot.sound]
 RyserTransversals.L7_d9_unred : RyserTransversals.LatinSquare 7

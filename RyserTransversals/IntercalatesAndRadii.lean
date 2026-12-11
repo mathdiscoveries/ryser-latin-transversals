@@ -41,8 +41,11 @@ Pure-kernel formalization of intercalate dynamics, Vandermonde divisibility, and
     via witness `L7_d10_red` with $T = 23$, $S_{cs}^{(0,0)} = 0$), every distance-$9$
     $\mathbb{Z}_7$ trade having $T(L) = 19$ and an internal changed cell with
     $S_{cs}^{(r,c)}(L) = 0$ (`z7_d9_all_t19_and_internal_cofactor_zero`, backed in Lean by
-    pure-kernel pairwise distinctness of all $66$ reduced distance-$9$ grids in
-    `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` together with an explicit
+    the exact 66-square pure-kernel census combining completeness `fullTrade_mem_enumReducedTrades`,
+    length `66` / pairwise distinctness / $7 \nmid S_{cs}^{(0,0)}$ in
+    `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish`, and soundness
+    `z7_enumReducedTrades_d9_sound` proving every generated grid is a genuine reduced order-$7$
+    Latin square at exact Hamming distance $9$ from $\mathbb{Z}_7$, together with an explicit
     affine $\mathbb{Z}_7$-autotopism witness mapping each reduced grid to one of three orbit
     representatives `L7_d9_red`, `L7_d9_orb1`, `L7_d9_orb2`; pairwise disjointness of those
     three affine orbits, their reduced-grid split $24, 24, 18$, and their full orbit sizes
@@ -1787,8 +1790,11 @@ private theorem z7D9All_grids_nodup : (z7D9All.map (applyTrade 7)).Nodup := by
   rw [z7D9All_map_key]
   exact nodup_of_z7D9NatNodup z7D9AllKeys z7D9AllKeys_nodupBool
 
-/-- All 66 reduced Latin squares of order 7 at Hamming distance `d = 9` from `Z_7` have pairwise
-distinct reconstructed `7 × 7` grids and satisfy `cofactorCS L 0 0 % 7 ≠ 0`. -/
+/-- The pure-kernel trade enumeration `enumReducedTrades 7 9` has length `66`, pairwise distinct
+reconstructed `7 × 7` grids, and satisfies `evalCofactor00CS (applyTrade 7 tr) 7 % 7 ≠ 0` on
+every generated trade (combined with completeness `fullTrade_mem_enumReducedTrades` and soundness
+`z7_enumReducedTrades_d9_sound`, this certifies the exact census of `66` reduced order-7 Latin
+squares at Hamming distance `9` from `Z_7`). -/
 theorem z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish :
     (enumReducedTrades 7 9).length = 66 ∧
     (enumReducedTrades 7 9).all
@@ -2320,14 +2326,180 @@ private theorem z7_d9_reduced_t19_and_internal_cofactor_zero (L : LatinSquare 7)
       L7_d9_orb2_certified.2.2.2
   | k' + 3, hk', _ => omega
 
+private theorem hammingDist_applyIsotopy {n : ℕ} (L₁ L₂ : LatinSquare n)
+    (πr πc πs : Equiv.Perm (Fin n)) :
+    LatinSquare.hammingDist (applyIsotopy L₁ πr πc πs) (applyIsotopy L₂ πr πc πs) =
+      LatinSquare.hammingDist L₁ L₂ := by
+  unfold LatinSquare.hammingDist
+  refine Finset.card_bij (fun p _ => (πr p.1, πc p.2)) ?_ ?_ ?_
+  · intro p hp
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp ⊢
+    dsimp only [applyIsotopy, LatinSquare.ofInjective] at hp
+    exact fun h => hp (congrArg πs h)
+  · intro p₁ _ p₂ _ heq
+    exact Prod.ext (πr.injective (congrArg Prod.fst heq)) (πc.injective (congrArg Prod.snd heq))
+  · intro q hq
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hq
+    refine ⟨(πr.symm q.1, πc.symm q.2), ?_, by simp⟩
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    dsimp only [applyIsotopy, LatinSquare.ofInjective]
+    simp only [Equiv.apply_symm_apply]
+    exact fun h => hq (πs.injective h)
+
+private theorem hammingDist_affineIso7_cyclicSquare (L0 : LatinSquare 7)
+    (a r₀ c₀ : Fin 7) (ha : a ≠ 0) :
+    LatinSquare.hammingDist (affineIso7 L0 a r₀ c₀ ha) (cyclicSquare 7) =
+      LatinSquare.hammingDist L0 (cyclicSquare 7) := by
+  have h := hammingDist_applyIsotopy L0 (cyclicSquare 7)
+    (affinePerm7 a r₀ ha) (affinePerm7 a c₀ ha) (affineSymPerm7 a r₀ c₀ ha)
+  change LatinSquare.hammingDist (affineIso7 L0 a r₀ c₀ ha)
+      (affineIso7 (cyclicSquare 7) a r₀ c₀ ha) =
+    LatinSquare.hammingDist L0 (cyclicSquare 7) at h
+  rw [affineIso7_cyclicSquare a r₀ c₀ ha] at h
+  exact h
+
+private theorem L7_d9_orb1_dist : LatinSquare.hammingDist L7_d9_orb1 (cyclicSquare 7) = 9 := by
+  decide
+
+private theorem L7_d9_orb2_dist : LatinSquare.hammingDist L7_d9_orb2 (cyclicSquare 7) = 9 := by
+  decide
+
+private def isReducedGrid7 (g : List (List ℕ)) : Bool :=
+  (g.getD 0 []).getD 0 0 == 0 && (g.getD 0 []).getD 1 0 == 1 &&
+  (g.getD 0 []).getD 2 0 == 2 && (g.getD 0 []).getD 3 0 == 3 &&
+  (g.getD 0 []).getD 4 0 == 4 && (g.getD 0 []).getD 5 0 == 5 &&
+  (g.getD 0 []).getD 6 0 == 6 &&
+  (g.getD 1 []).getD 0 0 == 1 && (g.getD 2 []).getD 0 0 == 2 &&
+  (g.getD 3 []).getD 0 0 == 3 && (g.getD 4 []).getD 0 0 == 4 &&
+  (g.getD 5 []).getD 0 0 == 5 && (g.getD 6 []).getD 0 0 == 6
+
+private theorem isReduced_of_isReducedGrid7 (L : LatinSquare 7)
+    (h : isReducedGrid7 L.toGrid = true) : L.IsReduced := by
+  unfold isReducedGrid7 at h
+  simp only [Bool.and_eq_true, beq_iff_eq, and_assoc] at h
+  rcases h with ⟨h00, h01, h02, h03, h04, h05, h06, h10, h20, h30, h40, h50, h60⟩
+  constructor
+  · intro c
+    apply Fin.ext
+    rw [← L.toGrid_getD_getD 0 c]
+    fin_cases c
+    · exact h00
+    · exact h01
+    · exact h02
+    · exact h03
+    · exact h04
+    · exact h05
+    · exact h06
+  · intro r
+    apply Fin.ext
+    rw [← L.toGrid_getD_getD r 0]
+    fin_cases r
+    · exact h00
+    · exact h10
+    · exact h20
+    · exact h30
+    · exact h40
+    · exact h50
+    · exact h60
+
+private theorem z7D9Chunk0_red :
+    z7D9Chunk0.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk1_red :
+    z7D9Chunk1.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk2_red :
+    z7D9Chunk2.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk3_red :
+    z7D9Chunk3.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk4_red :
+    z7D9Chunk4.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk5_red :
+    z7D9Chunk5.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk6_red :
+    z7D9Chunk6.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk7_red :
+    z7D9Chunk7.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk8_red :
+    z7D9Chunk8.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk9_red :
+    z7D9Chunk9.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+private theorem z7D9Chunk10_red :
+    z7D9Chunk10.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by rfl
+
+private theorem z7D9All_isReduced :
+    z7D9All.all (fun tr => isReducedGrid7 (applyTrade 7 tr)) = true := by
+  unfold z7D9All
+  simp only [List.all_append, z7D9Chunk0_red, z7D9Chunk1_red, z7D9Chunk2_red, z7D9Chunk3_red,
+    z7D9Chunk4_red, z7D9Chunk5_red, z7D9Chunk6_red, z7D9Chunk7_red, z7D9Chunk8_red,
+    z7D9Chunk9_red, z7D9Chunk10_red, Bool.and_self]
+
+/-- **Soundness of the Order-7 Distance-9 Reduced-Trade Enumeration:**
+Every trade `tr ∈ enumReducedTrades 7 9` reconstructs via `applyTrade 7 tr` a genuine reduced
+order-7 Latin square `L : LatinSquare 7` at exact Hamming distance `|L △ Z_7| = 9`. Combined
+with completeness (`fullTrade_mem_enumReducedTrades`) and
+`z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` (length `66` and pairwise distinct
+reconstructed grids), this certifies in pure Lean 4 kernel that there are exactly `66` reduced
+order-7 Latin squares at Hamming distance `9` from `Z_7`. -/
+theorem z7_enumReducedTrades_d9_sound :
+    ∀ tr ∈ enumReducedTrades 7 9,
+      ∃ L : LatinSquare 7,
+        L.toGrid = applyTrade 7 tr ∧
+        L.IsReduced ∧
+        LatinSquare.hammingDist L (cyclicSquare 7) = 9 := by
+  intro tr htr
+  rw [z7_enumReducedTrades_d9_eq] at htr
+  have hredB : isReducedGrid7 (applyTrade 7 tr) = true :=
+    List.all_eq_true.mp z7D9All_isReduced tr htr
+  obtain ⟨⟨k, a, r₀, c₀⟩, hw⟩ := z7D9All_has_witness tr htr
+  dsimp only [z7D9OrbitCheck] at hw
+  have hcond := of_decide_eq_true hw
+  rcases hcond with ⟨hk, ha1, ha7, hr7, hc7, heq_grid⟩
+  let af : Fin 7 := ⟨a, ha7⟩
+  let rf : Fin 7 := ⟨r₀, hr7⟩
+  let cf : Fin 7 := ⟨c₀, hc7⟩
+  have haf : af ≠ 0 := by
+    intro h
+    have hv : a = 0 := by simpa [af] using congrArg Fin.val h
+    omega
+  have hfinish : ∀ (L0 : LatinSquare 7),
+      (affineIso7 L0 af rf cf haf).toGrid = applyTrade 7 tr →
+      LatinSquare.hammingDist L0 (cyclicSquare 7) = 9 →
+      ∃ L : LatinSquare 7,
+        L.toGrid = applyTrade 7 tr ∧
+        L.IsReduced ∧
+        LatinSquare.hammingDist L (cyclicSquare 7) = 9 := by
+    intro L0 hgrid hdist
+    refine ⟨affineIso7 L0 af rf cf haf, hgrid, ?_, ?_⟩
+    · apply isReduced_of_isReducedGrid7
+      rw [hgrid]
+      exact hredB
+    · rw [hammingDist_affineIso7_cyclicSquare]
+      exact hdist
+  match k, hk, heq_grid with
+  | 0, _, hg =>
+    have hgrid : (affineIso7 L7_d9_red af rf cf haf).toGrid = applyTrade 7 tr := by
+      rw [affineIso7_toGrid, L7_d9_red_toGrid_eq, hg]; rfl
+    exact hfinish L7_d9_red hgrid z7_perturbation_and_cofactor_radii.2.2.1.2.1
+  | 1, _, hg =>
+    have hgrid : (affineIso7 L7_d9_orb1 af rf cf haf).toGrid = applyTrade 7 tr := by
+      rw [affineIso7_toGrid, L7_d9_orb1_certified.1, hg]; rfl
+    exact hfinish L7_d9_orb1 hgrid L7_d9_orb1_dist
+  | 2, _, hg =>
+    have hgrid : (affineIso7 L7_d9_orb2 af rf cf haf).toGrid = applyTrade 7 tr := by
+      rw [affineIso7_toGrid, L7_d9_orb2_certified.1, hg]; rfl
+    exact hfinish L7_d9_orb2 hgrid L7_d9_orb2_dist
+  | k' + 3, hk', _ => omega
+
 /-- **All $d = 9$ $\mathbb{Z}_7$ Trades Have $T = 19$ and an Internal
 Zero-Cofactor Cell:**
 Every order-7 Latin square $L$ at Hamming distance $|L \triangle \mathbb{Z}_7| = 9$
 satisfies $T(L) = 19$ and admits a changed cell $(r, c)$ ($L(r, c) \ne \mathbb{Z}_7(r, c)$)
 with $S_{cs}^{(r, c)}(L) = 0$ (and hence $7 \mid S_{cs}^{(r, c)}(L)$).
-In Lean, `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish` certifies the $66$
-pairwise distinct reduced distance-$9$ grids, and this proof supplies an explicit affine
-$\mathbb{Z}_7$-autotopism witness mapping each reduced grid to one of three orbit
+In Lean, the exact census of $66$ reduced distance-$9$ Latin squares around $\mathbb{Z}_7$ is
+certified by combining completeness (`fullTrade_mem_enumReducedTrades`), length $66$ / pairwise
+distinctness / $7 \nmid S_{cs}^{(0,0)}$ (`z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish`),
+and soundness (`z7_enumReducedTrades_d9_sound`, verifying every generated grid is a genuine
+reduced order-$7$ Latin square at exact Hamming distance $9$), and this proof supplies an explicit
+affine $\mathbb{Z}_7$-autotopism witness mapping each reduced grid to one of three orbit
 representatives (`L7_d9_red`, `L7_d9_orb1`, `L7_d9_orb2`). As supplemental finite
 enumerations outside the current Lean certificate, those three affine orbits are pairwise
 disjoint, contain $98$ grids each ($294$ distinct distance-$9$ squares total), and split

@@ -449,10 +449,12 @@ theorem cyclicSquare_even_partialTransversal_card_le (k : ℕ) (hk : 1 ≤ k)
 private def z8PartialWit : Finset (Fin 8 × Fin 8) :=
   {(0, 0), (1, 1), (2, 2), (3, 3), (4, 5), (5, 6), (6, 7)}
 
-/-- **Exact Partial-Transversal Number $\nu(\mathbb{Z}_8) = 7$:**
+/-- **Exact Partial-Transversal Number $\nu(\mathbb{Z}_8) = 7$ (order-8 case certified in this package):**
 $\mathbb{Z}_8$ has $T(\mathbb{Z}_8) = 0$, admits a 7-cell partial transversal
 (witnessed by $\{(0,0),(1,1),(2,2),(3,3),(4,5),(5,6),(6,7)\}$), and admits no partial
-transversal of size $> 7$. -/
+transversal of size $> 7$. Combined with Goddyn and Halasz (2020) (every group table has a near
+transversal), the even-cyclic obstruction gives $\nu(\mathbb{Z}_{2k}) = 2k - 1$ for every $k \ge 1$;
+this theorem certifies the concrete order-8 case in Lean. -/
 theorem cyclicSquare8_nu_eq_seven :
     transversalCount (cyclicSquare 8) = 0 ∧
     (∃ S : Finset (Fin 8 × Fin 8),

@@ -1,8 +1,8 @@
 {
   "status": "PASS",
   "verify_file": "RyserTransversals/Verify.lean",
-  "declarations_verified": 246,
-  "axioms_stdout_sha256": "f22e07f432d587372caabb7f9980c6212a642c7797ea9ef40156e1b92dbf77de",
+  "declarations_verified": 247,
+  "axioms_stdout_sha256": "e8d4018eb32d89ae13d85f1ed094da5a2e28b77d4437ae84168784c1bb721d97",
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -543,6 +543,7 @@
       "RyserTransversals.z5_perturbation_and_cofactor_radius": "And   (∀ (L : RyserTransversals.LatinSquare 5),     Ne L (RyserTransversals.cyclicSquare 5) → instLENat.le 8 (L.hammingDist (RyserTransversals.cyclicSquare 5)))   (And RyserTransversals.L5_d8.IsReduced     (And (Eq (RyserTransversals.L5_d8.hammingDist (RyserTransversals.cyclicSquare 5)) 8)       (And (Eq (RyserTransversals.transversalCount RyserTransversals.L5_d8) 3)         (Eq (RyserTransversals.cofactorCS RyserTransversals.L5_d8 0 0) 0))))",
       "RyserTransversals.z7_enumReducedTrades_le8_empty": "Eq (RyserTransversals.enumReducedTrades 7 8) List.nil",
       "RyserTransversals.z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish": "And (Eq (RyserTransversals.enumReducedTrades 7 9).length 66)   (And     (Eq       ((RyserTransversals.enumReducedTrades 7 9).all fun tr =>         instDecidableNot.decide           (Ne (instHMod.hMod (RyserTransversals.evalCofactor00CS (RyserTransversals.applyTrade 7 tr) 7) 7) 0))       Bool.true)     (List.map (RyserTransversals.applyTrade 7) (RyserTransversals.enumReducedTrades 7 9)).Nodup)",
+      "RyserTransversals.z7_enumReducedTrades_d9_sound": "∀ (tr : List (Prod Nat (Prod Nat Nat))),   List.instMembership.mem (RyserTransversals.enumReducedTrades 7 9) tr →     Exists fun L =>       And (Eq L.toGrid (RyserTransversals.applyTrade 7 tr))         (And L.IsReduced (Eq (L.hammingDist (RyserTransversals.cyclicSquare 7)) 9))",
       "RyserTransversals.L7_d9_red": "RyserTransversals.LatinSquare 7",
       "RyserTransversals.L7_d9_unred": "RyserTransversals.LatinSquare 7",
       "RyserTransversals.L7_d10_red": "RyserTransversals.LatinSquare 7",
@@ -4728,25 +4729,25 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "RyserTransversals/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "5d325f6ba7303a1bb3f491dbc691d7b3b1a4117780adf26df0bbbdef1e0a3466",
+  "sources_sha256": "1bcda7115a4a8124a2980101cbfc611ae0158ca9a2033493ab106c61b7ca3b46",
   "per_file_sha256": {
     "RyserTransversals.lean": "2f5120de25556e98042505593be57ef030a4129b47272e532ae31d7890167481",
-    "RyserTransversals/Basic.lean": "056723f8bdf1ae736030fdb67c11f969c3ea2d1c674cfa07fa1c39f46814328f",
+    "RyserTransversals/Basic.lean": "a5736869f4450881833426bfb7113707737c62c8c94e507e60180a35c8e1aec6",
     "RyserTransversals/Defs.lean": "7a56669c7101ae9d0d2e0e03a2f0e965515275aed3ece20b876cb7bdce2ea370",
     "RyserTransversals/DeltaAndGroupMates.lean": "b124d03a292c08ec498b5726266cd657fb07fa0ed960eebe36adc437a4db0bb3",
-    "RyserTransversals/IntercalatesAndRadii.lean": "bd50e6c54f9ba400b629bc007c2debed22851c435769cdc4b596642f75da5ae1",
+    "RyserTransversals/IntercalatesAndRadii.lean": "e8ac06c43443b334223634c8c09ead33f31f2c524a5598f6ff46cd5d3d6f1278",
     "RyserTransversals/LS9FewTrans.lean": "0efe60de26b9a400df9c3be8fe0cb65928da4757452fb4a8c7dda27d56b9c162",
     "RyserTransversals/Sanity.lean": "bc4859eb82e67ea627a2a09c44eb6585af61ba850d9be60858b6573d8765aa41",
     "RyserTransversals/SignNullityAndCG1.lean": "ef3c5d6a0be1a1a86ce586bb72df8645f28960538dbacdc7ce13ade0ec3615cd",
-    "RyserTransversals/Verify.lean": "1fdce71c1e9cf8e20b375b0bc87bfb764fc552c8776fd0005efc61101eefd23a"
+    "RyserTransversals/Verify.lean": "5981f5af02348f69f12001179f1aae8b176df08cbf3ad93b1c67a8bed991b243"
   },
   "inputs_sha256": {
-    "RyserTransversals/Verify.lean": "1fdce71c1e9cf8e20b375b0bc87bfb764fc552c8776fd0005efc61101eefd23a",
+    "RyserTransversals/Verify.lean": "5981f5af02348f69f12001179f1aae8b176df08cbf3ad93b1c67a8bed991b243",
     "RyserTransversals.lean": "2f5120de25556e98042505593be57ef030a4129b47272e532ae31d7890167481",
-    "RyserTransversals/Basic.lean": "056723f8bdf1ae736030fdb67c11f969c3ea2d1c674cfa07fa1c39f46814328f",
+    "RyserTransversals/Basic.lean": "a5736869f4450881833426bfb7113707737c62c8c94e507e60180a35c8e1aec6",
     "RyserTransversals/Defs.lean": "7a56669c7101ae9d0d2e0e03a2f0e965515275aed3ece20b876cb7bdce2ea370",
     "RyserTransversals/DeltaAndGroupMates.lean": "b124d03a292c08ec498b5726266cd657fb07fa0ed960eebe36adc437a4db0bb3",
-    "RyserTransversals/IntercalatesAndRadii.lean": "bd50e6c54f9ba400b629bc007c2debed22851c435769cdc4b596642f75da5ae1",
+    "RyserTransversals/IntercalatesAndRadii.lean": "e8ac06c43443b334223634c8c09ead33f31f2c524a5598f6ff46cd5d3d6f1278",
     "RyserTransversals/LS9FewTrans.lean": "0efe60de26b9a400df9c3be8fe0cb65928da4757452fb4a8c7dda27d56b9c162",
     "RyserTransversals/SignNullityAndCG1.lean": "ef3c5d6a0be1a1a86ce586bb72df8645f28960538dbacdc7ce13ade0ec3615cd",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
@@ -5544,8 +5545,8 @@
       "unclosed_string": false
     },
     "RyserTransversals/IntercalatesAndRadii.lean": {
-      "code_sha256": "3c944d9a1c151671c5204b5c4e3d229499b80854c0d3feb98cba087bd90ad07d",
-      "code_lines": 2107,
+      "code_sha256": "767245fbc15ffd2853374edf7f863f1626344b2ccc02ee5abbe7254b33c5c1f2",
+      "code_lines": 2254,
       "doc_slots": [
         [
           6,
@@ -5748,7 +5749,12 @@
           "mod_doc"
         ],
         [
-          2075,
+          2173,
+          false,
+          "decl_doc"
+        ],
+        [
+          2222,
           false,
           "decl_doc"
         ]
@@ -6015,8 +6021,8 @@
       "unclosed_string": false
     },
     "RyserTransversals/Verify.lean": {
-      "code_sha256": "aa8f86982f8f90e0c5b486bb893895f108ed50e83eddd386b3bdbd6590591ffe",
-      "code_lines": 494,
+      "code_sha256": "90b6ce10fc880c034da1e3379c68d0e23343711fabc18db8fec9150d61d32d49",
+      "code_lines": 496,
       "doc_slots": [
         [
           2,
@@ -6039,12 +6045,12 @@
           "mod_doc"
         ],
         [
-          362,
+          364,
           false,
           "mod_doc"
         ],
         [
-          490,
+          492,
           false,
           "mod_doc"
         ]

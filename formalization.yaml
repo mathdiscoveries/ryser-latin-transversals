@@ -74,7 +74,7 @@ sources:
     location: "https://doi.org/10.1090/s0002-9939-1952-0050579-7"
     relationship: background
     author_endorsement: n/a
-    note: "Proc. Amer. Math. Soc. 3 (1952), 584-587. Proves both necessity and sufficiency of the zero-total-sum condition for finite abelian groups. This package does not formalize Hall's general sufficiency theorem; cyclicSquare_even_no_transversal and delta_lemma_obstruction establish only the necessity and obstruction direction."
+    note: "Proc. Amer. Math. Soc. 3 (1952), 584-587. Proves that a sequence (a_1, ..., a_n) in a finite abelian group G of order n satisfies sum a_i = 0 iff there exist bijections (b_i) and (c_i) of G realizing the prescribed differences b_i - c_i = a_i for all i; specializing to a_i = x_i (enumerating G) yields complete mappings / orthomorphisms when sum_{x in G} x = 0. This package does not formalize Hall's general sufficiency theorem; cyclicSquare_even_no_transversal and delta_lemma_obstruction establish only the necessity and obstruction direction."
   - title: "The Construction of Orthogonal Latin Squares"
     authors:
       - "Henry B. Mann"
@@ -200,11 +200,21 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Pacific Journal of Mathematics 5 (1955), 541-549. Foundational theory of complete mappings (orthogonal mates) of finite groups, establishing that every odd-order group (including non-abelian odd-order groups) admits a complete mapping and posing the Hall-Paige conjecture (later resolved by Wilcox 2009, Evans 2009, and Bray-Cai-Cameron-Spiga-Zhang 2019); our formalization independently re-proves the odd-order group mate theorem in Lean and builds constructive heterogeneous block-extension and Frobenius-group witnesses on top of it."
+  - title: "All group-based latin squares possess near transversals"
+    authors:
+      - "Luis Goddyn"
+      - "Kevin Halasz"
+    id: "doi:10.1002/jcd.21701"
+    type: paper
+    location: "https://doi.org/10.1002/jcd.21701"
+    relationship: background
+    author_endorsement: n/a
+    note: "Journal of Combinatorial Designs 28(5) (2020), 358-365 (arXiv:1905.07071). Proves that every finite group Cayley table possesses a near transversal (partial transversal of size n - 1). Combined with the even-cyclic obstruction T(Z_{2k}) = 0, this gives nu(Z_{2k}) = 2k - 1 for every k >= 1; this package certifies the even-cyclic upper bound nu(Z_{2k}) <= 2k - 1 (C06) and the concrete order-8 exact case nu(Z_8) = 7 (C07)."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Proves all 5 of 5 structural theorem families unconditionally in pure-kernel Lean 4 (odd-order Delta-lemma no-go and mod-4 Z_2-defect dichotomy; odd-order group mates and heterogeneous block extensions; intercalate turn law and Z_5/Z_7 trade and cofactor radii including pairwise distinctness of all 66 reduced distance-9 Z_7 trade grids and T = 19 with an internal zero-cofactor cell across all distance-9 Z_7 trades; Best-Wanless Walsh-Hadamard sign-nullity wall; and conflict-clique LP collapse plus exact Chvatal rank 2 of S_9 over P_line(Z_4) violated at 27/13 on CG_1 and valid on CG_2, alongside foundational cyclic parity, exact nu(Z_8) = 7, the concrete order-9 witness LS9fewtrans with exact transversal count T = 68 (order-9 minimality is cited from McKay-McLeod-Wanless 2006 and not proved in Lean), and orthogonal-mate bounds; 70 compared theorems total; 70/73 claims in pure-kernel Lean 4; 246 explicitly queried declarations audited in Verify.lean). Three exhaustive computational censuses (1 <= n <= 7 orbit-stabilizer classification of 166 main / 593 isotopy classes including 147 main / 564 isotopy classes and 16,942,080 reduced squares at n = 7, order-7 total-null uniqueness across all 147 main classes, and large-order n = 11, 13 MITM DP counts) are reported in the companion materials outside Lean as documented in BARRIERS.md. Ryser's Conjecture for general odd orders remains open."
+  scope: "Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Proves all 5 of 5 structural theorem families unconditionally in pure-kernel Lean 4 (odd-order Delta-lemma no-go and mod-4 Z_2-defect dichotomy; odd-order group mates and heterogeneous block extensions; intercalate turn law and Z_5/Z_7 trade and cofactor radii including the exact pure-kernel census of all 66 reduced distance-9 Z_7 Latin squares combining completeness fullTrade_mem_enumReducedTrades, length-66 distinctness and cofactor non-vanishing z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish, and soundness z7_enumReducedTrades_d9_sound, plus T = 19 with an internal zero-cofactor cell across all distance-9 Z_7 trades; Best-Wanless Walsh-Hadamard sign-nullity wall; and conflict-clique LP collapse plus exact Chvatal rank 2 of S_9 over P_line(Z_4) violated at 27/13 on CG_1 and valid on CG_2, alongside foundational cyclic parity, the certified order-8 case exact nu(Z_8) = 7 (general nu(Z_{2k}) = 2k - 1 follows from Goddyn and Halasz 2020 plus the even-cyclic obstruction), the concrete order-9 witness LS9fewtrans with exact transversal count T = 68 (order-9 minimality is cited from McKay-McLeod-Wanless 2006 and not proved in Lean), and orthogonal-mate bounds; 70 compared theorems total; 70/73 claims in pure-kernel Lean 4; 247 explicitly queried declarations audited in Verify.lean). Three exhaustive computational censuses (1 <= n <= 7 orbit-stabilizer classification of 166 main / 593 isotopy classes including 147 main / 564 isotopy classes and 16,942,080 reduced squares at n = 7, order-7 total-null uniqueness across all 147 main classes, and large-order n = 11, 13 MITM DP counts) are reported in the companion materials outside Lean as documented in BARRIERS.md. Ryser's Conjecture for general odd orders remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -230,7 +240,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (246 explicitly queried declarations in Verify.lean; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in RyserTransversals/fidelity.json maps the 70 formal Lean theorem statements against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (247 explicitly queried declarations in Verify.lean; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in RyserTransversals/fidelity.json maps the 70 formal Lean theorem statements against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "RyserTransversals"
@@ -264,12 +274,12 @@ alignment:
       lean: "RyserTransversals.cyclicSquare_even_partialTransversal_card_le"
       module: "Challenge"
       status: proved
-      note: "Every partial transversal of an even cyclic Latin square `Z_{2k}` (`k >= 1`) has cardinality at most `2k - 1`."
+      note: "Every partial transversal of an even cyclic Latin square `Z_{2k}` (`k >= 1`) has cardinality at most `2k - 1` (combined with Goddyn and Halasz 2020, who proved every group table has a near transversal, this determines `nu(Z_{2k}) = 2k - 1` for every `k >= 1`)."
     - source: "C07 (Challenge.lean)"
       lean: "RyserTransversals.cyclicSquare8_nu_eq_seven"
       module: "Challenge"
       status: proved
-      note: "Exact partial-transversal number `nu(Z_8) = 7` together with `T(Z_8) = 0`: witnessed by a 7-cell partial transversal and upper-bounded by `<= 7`."
+      note: "Concrete order-8 case certified in this package: exact partial-transversal number `nu(Z_8) = 7` together with `T(Z_8) = 0` (general `nu(Z_{2k}) = 2k - 1` follows from Goddyn and Halasz 2020 combined with the even-cyclic obstruction)."
     - source: "C08 (Challenge.lean)"
       lean: "RyserTransversals.delta_lemma_obstruction"
       module: "Challenge"

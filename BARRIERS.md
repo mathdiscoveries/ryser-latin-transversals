@@ -119,10 +119,14 @@ supplemental facts cited alongside Lean-proved theorems are not certified by Lea
 in this package:
 
 1. **Order-7 distance-9 affine-orbit disjointness and cardinalities (alongside `C43`):**
-   Pure-kernel Lean 4 proves `z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish`
-   (certifying all `66` pairwise distinct reduced distance-9 trade grids and $7 \nmid S_{cs}^{(0,0)}$)
-   and `z7_d9_all_t19_and_internal_cofactor_zero` (mapping each reduced grid via an explicit
-   affine $\mathbb{Z}_7$-autotopism witness to one of three representatives `L7_d9_red`,
+   Pure-kernel Lean 4 certifies the exact census of `66` reduced distance-9 order-7 Latin squares
+   around $\mathbb{Z}_7$ by combining completeness (`fullTrade_mem_enumReducedTrades`), length `66` /
+   pairwise distinct reconstructed grids / $7 \nmid S_{cs}^{(0,0)}$
+   (`z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish`), and soundness
+   (`z7_enumReducedTrades_d9_sound`, proving every generated grid in `enumReducedTrades 7 9`
+   reconstructs a genuine reduced order-7 Latin square at exact Hamming distance `9`),
+   together with `z7_d9_all_t19_and_internal_cofactor_zero` (mapping each reduced grid via an
+   explicit affine $\mathbb{Z}_7$-autotopism witness to one of three representatives `L7_d9_red`,
    `L7_d9_orb1`, `L7_d9_orb2` to prove $T(L) = 19$ and an internal changed zero-cofactor cell
    across all distance-9 $\mathbb{Z}_7$ trades). Pairwise disjointness of those three affine
    orbits, their full affine orbit sizes of `98` grids each (`294` distinct distance-9 squares
