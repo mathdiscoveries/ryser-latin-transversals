@@ -782,7 +782,7 @@ alignment:
       lean: "RyserTransversals.z4_no_le8_01_cut"
       module: "Challenge"
       status: proved
-      note: "Lower support threshold for `{0,1}` cuts valid on the partial-transversal incidence hull of `Z_4`: every cell subset `S ⊆ Fin 4 × Fin 4` with `|S| >= 5` contains a partial transversal of `Z_4` of size `2` (giving `|S|/4 <= 2 <= nu(S)` for `5 <= |S| <= 8`, while `1 <= |S| <= 4` uses a singleton partial transversal and `|S| = 0` is trivial, ruling out any `<= 8`-cell `(0,1)`-cut separating `(1/4)·1`)."
+      note: "Lean proves that every cell subset `S ⊆ Fin 4 × Fin 4` with `|S| >= 5` contains a partial transversal of `Z_4` (`cyclicSquare 4`) of size `2`. The cut-exclusion inference that no `<= 8`-cell `(0,1)`-cut separates `(1/4)·1` from the partial-transversal incidence hull (via `|S|/4 <= 2 <= nu(S)` for `5 <= |S| <= 8`, a singleton partial transversal for `1 <= |S| <= 4`, and trivial `|S| = 0`) is an English corollary not checked in Lean."
     - source: "C59 (Challenge.lean)"
       lean: "RyserTransversals.z4S9_card_and_nu_le_two"
       module: "Challenge"
