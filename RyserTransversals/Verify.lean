@@ -10,15 +10,16 @@ public import RyserTransversals
 /-!
 # Six-Module Implementation Audit for `RyserTransversals`
 
-Audits the 246 explicitly listed declarations (structures, definitions, instances,
+Audits the 246 explicitly queried declarations (structures, definitions, instances,
 and theorems) across the 6 implementation modules (`Defs.lean` plus the 5 proof
-modules; excluding `Sanity.lean`, whose separate public declarations are not queried
-here) of `RyserTransversals` via `#check` and `#print axioms`, including all 70
-compared theorems declared in `Challenge.lean`.
+modules; excluding `Sanity.lean` and auto-generated public structure projections such
+as `LatinSquare.entry`, `F21.u`, and `Intercalate.r1`) of `RyserTransversals` via
+`#check` and `#print axioms`, including all 70 compared theorems declared in
+`Challenge.lean`.
 Generated and checked by AI systems.
 -/
 
-/-! ## Group 1: Foundations (`Defs.lean` [18] + `Basic.lean` [57] = 75 public declarations) -/
+/-! ## Group 1: Foundations (`Defs.lean` [18] + `Basic.lean` [57] = 75 explicitly queried declarations) -/
 
 #check @RyserTransversals.LatinSquare
 #print axioms RyserTransversals.LatinSquare
@@ -171,7 +172,7 @@ Generated and checked by AI systems.
 #check @RyserTransversals.nodup_enumTransversalsPin00
 #print axioms RyserTransversals.nodup_enumTransversalsPin00
 
-/-! ## Group 2: Delta-Lemma No-Go, Mod-4 Z_2-Defect Dichotomy, Group Mates, & Block Extensions (`Defs.lean` [16] + `DeltaAndGroupMates.lean` [25] = 41 public declarations) -/
+/-! ## Group 2: Delta-Lemma No-Go, Mod-4 Z_2-Defect Dichotomy, Group Mates, & Block Extensions (`Defs.lean` [16] + `DeltaAndGroupMates.lean` [25] = 41 explicitly queried declarations) -/
 
 #check @RyserTransversals.deltaTarget
 #print axioms RyserTransversals.deltaTarget
@@ -256,7 +257,7 @@ Generated and checked by AI systems.
 #check @RyserTransversals.hetero15Witness_transversalCount_ge_405
 #print axioms RyserTransversals.hetero15Witness_transversalCount_ge_405
 
-/-! ## Group 3: Intercalate Turn Law, Vandermonde Divisibility, & Z_5 / Z_7 Radii (`Defs.lean` [19] + `IntercalatesAndRadii.lean` [45] = 64 public declarations) -/
+/-! ## Group 3: Intercalate Turn Law, Vandermonde Divisibility, & Z_5 / Z_7 Radii (`Defs.lean` [19] + `IntercalatesAndRadii.lean` [45] = 64 explicitly queried declarations) -/
 
 #check @RyserTransversals.Intercalate
 #print axioms RyserTransversals.Intercalate
@@ -387,7 +388,7 @@ Generated and checked by AI systems.
 #check @RyserTransversals.z7_d9_all_t19_and_internal_cofactor_zero
 #print axioms RyserTransversals.z7_d9_all_t19_and_internal_cofactor_zero
 
-/-! ## Group 4: Best-Wanless Sign-Nullity Wall & Z_4 Chvatal-Gomory Hierarchy (`Defs.lean` [29] + `SignNullityAndCG1.lean` [35] = 64 public declarations) -/
+/-! ## Group 4: Best-Wanless Sign-Nullity Wall & Z_4 Chvatal-Gomory Hierarchy (`Defs.lean` [29] + `SignNullityAndCG1.lean` [35] = 64 explicitly queried declarations) -/
 
 #check @RyserTransversals.tPP
 #print axioms RyserTransversals.tPP
@@ -518,7 +519,7 @@ Generated and checked by AI systems.
 #check @RyserTransversals.z4_cg1_hierarchy_strict_and_tight
 #print axioms RyserTransversals.z4_cg1_hierarchy_strict_and_tight
 
-/-! ## Group 5: Concrete Order-9 Few-Transversal Witness `LS9fewtrans` (`Defs.lean` [1] + `LS9FewTrans.lean` [1] = 2 public declarations) -/
+/-! ## Group 5: Concrete Order-9 Few-Transversal Witness `LS9fewtrans` (`Defs.lean` [1] + `LS9FewTrans.lean` [1] = 2 explicitly queried declarations) -/
 
 #check @RyserTransversals.ls9FewTrans
 #print axioms RyserTransversals.ls9FewTrans

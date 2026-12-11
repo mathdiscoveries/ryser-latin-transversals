@@ -6,7 +6,7 @@
     }
   ],
   "title": "Ryser's Odd-Order Latin Transversals: Mod-4 Z_2-Defect Dichotomy, Non-Abelian Group Mates, Order-7 Total-Sign-Nullity Wall, and Chvatal-Gomory LP Bound",
-  "description": "Lean 4 + Mathlib formalization (ryser-latin-transversals; zero sorry in proofs, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Lean 4 + Mathlib formalization (ryser-latin-transversals; Solution.lean and the audited implementation modules compile with zero sorry, zero native_decide, and standard Lean 4 axioms only; Challenge.lean is the Palomar Comparator specification holding the 70 intentional sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -83,5 +83,5 @@
       "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI systems."
+  "notes": "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 }

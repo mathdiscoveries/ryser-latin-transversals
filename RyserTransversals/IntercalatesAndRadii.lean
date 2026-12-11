@@ -39,8 +39,10 @@ Pure-kernel formalization of intercalate dynamics, Vandermonde divisibility, and
   - $d_{\min}(\mathbb{Z}_7) = 9$ over all order-$7$ Latin squares, with all $66$ reduced $d = 9$
     squares having $7 \nmid S_{cs}^{(0,0)}(L)$ (certifying reduced/off-trade radius $d = 10$
     via witness `L7_d10_red` with $T = 23$, $S_{cs}^{(0,0)} = 0$), every distance-$9$
-    $\mathbb{Z}_7$ trade (all $66$ reduced trades across $3$ affine orbits of sizes
-    $24 + 24 + 18$ and all their translates) having $T(L) = 19$ and an internal changed cell
+    $\mathbb{Z}_7$ trade (all $66$ reduced trades — with $24$, $24$, and $18$ reduced grids in
+    the three affine $\mathbb{Z}_7$-autotopism orbits, while each full affine orbit of the
+    supplied representatives contains $98$ grids — together with all their unreduced translates)
+    having $T(L) = 19$ and an internal changed cell
     with $S_{cs}^{(r,c)}(L) = 0$ (`z7_d9_all_t19_and_internal_cofactor_zero`), and explicit
     unreduced/on-trade translated witness `L7_d9_unred` at distance $d = 9$ with
     $L(0,0) \ne 0$ and $S_{cs}^{(0,0)}(L_{7,9}^{\mathrm{unred}}) = 0$.
@@ -2317,8 +2319,9 @@ private theorem z7_d9_reduced_t19_and_internal_cofactor_zero (L : LatinSquare 7)
 /-- **All $d = 9$ $\mathbb{Z}_7$ Trades Have $T = 19$ and an Internal
 Zero-Cofactor Cell:**
 Every order-7 Latin square $L$ at Hamming distance $|L \triangle \mathbb{Z}_7| = 9$
-(covering all 66 distinct reduced distance-9 trades, partitioned into three affine
-$\mathbb{Z}_7$-autotopism orbits of sizes $24 + 24 + 18$, together with all their
+(covering all 66 distinct reduced distance-9 trades — with $24$, $24$, and $18$ reduced
+grids in the three affine $\mathbb{Z}_7$-autotopism orbits, while each full affine orbit
+of the supplied representatives contains $98$ grids — together with all their
 unreduced translates) satisfies $T(L) = 19$ and admits a changed cell $(r, c)$
 ($L(r, c) \ne \mathbb{Z}_7(r, c)$) with $S_{cs}^{(r, c)}(L) = 0$
 (and hence $7 \mid S_{cs}^{(r, c)}(L)$). -/

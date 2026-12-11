@@ -168,7 +168,7 @@ def minZ2Defect (n : ℕ) : ℕ :=
 def defectQuad (n x y z : ℤ) : ℤ :=
   n * (x + y + z) - (x * y + x * z + y * z)
 
-/-- Explicit orthogonal mate $M(r, c) = e^{-1}(e(r)^{-1} e(c))$ for any group Cayley table. -/
+/-- Latin square $M(r, c) = e^{-1}(e(r)^{-1} e(c))$ constructed for any indexed group `e : Fin n ≃ G`. It is not always orthogonal to `cayleySquareOfEquiv e` for even-order groups (for example, on the cyclic group of order 2, $g^{-1} = g$, so `groupMateOfEquiv e` equals `cayleySquareOfEquiv e` and is not orthogonal to it); the compared theorem `odd_group_cayley_orthogonalMate` proves orthogonality for finite groups of odd order. -/
 def groupMateOfEquiv {G : Type*} [Group G] {n : ℕ} (e : Fin n ≃ G) : LatinSquare n :=
   LatinSquare.ofInjective (fun r c => e.symm ((e r)⁻¹ * e c))
     (fun _ _ _ h => e.injective (mul_left_cancel (e.symm.injective h)))

@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "db94c18fa38eff672f3ab985d715fb768c2e99562f2c834c4e66dc56d4503ee5",
+      "source_sha256": "b74cbf72a12ce8210ac6952ebf2e0d9051f5ffb73c6b46e4c4d306fb2adc55d1",
       "source_lines": 82,
-      "reader_sha256": "70ec295f1be82a74fa1a0ade203ff48c6407b799a7d9e1d2858c1f6bd5d449cd",
+      "reader_sha256": "314c64c938334830b28b641f04fa050e5377ba91d58bc816bd88f7617745c4fa",
       "reader_lines": 87,
       "summary": "standalone reader metadata export"
     },
@@ -19,27 +19,71 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "Challenge.lean",
+      "source_sha256": "2e594893a88ad3e2b21630b1238bb664d05774ca0497eec29f61ef87ea26ce8b",
+      "source_lines": 975,
+      "reader_sha256": "2e594893a88ad3e2b21630b1238bb664d05774ca0497eec29f61ef87ea26ce8b",
+      "reader_lines": 975,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f9c38c3715a6fe572ab0a9373fe12adef12c21481199d72ff9777dde84db7ab5"
+    },
+    {
       "path": "README.md",
-      "source_sha256": "1255ab2fe1481bd37cd439b808a44fd5307c53d5b2bf86dde33e181f447d3b90",
-      "source_lines": 36,
-      "reader_sha256": "3a23d168e5bf7174e6e4279d85e12160b78b814d19f4d3aaf669cec5f95d8d3d",
-      "reader_lines": 38,
+      "source_sha256": "b9d1a845c1155398d09440d08f558fa109db9984c65fb46cb3ffee6b8321ef42",
+      "source_lines": 40,
+      "reader_sha256": "99840432dbb3c7e97853ead03988ccd11c9baf8e59fcd1959067620cb4b3b991",
+      "reader_lines": 42,
       "summary": "reader checksum note added"
     },
     {
+      "path": "RyserTransversals/Defs.lean",
+      "source_sha256": "6653023cffbbd2cc3ba13155af204185e85fabb8a31044cbfcebe6817db992a4",
+      "source_lines": 1049,
+      "reader_sha256": "6653023cffbbd2cc3ba13155af204185e85fabb8a31044cbfcebe6817db992a4",
+      "reader_lines": 1049,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "03851aeb06525d06471eed572eba56260d7723e229f42cdbdb235462424efb6e"
+    },
+    {
+      "path": "RyserTransversals/IntercalatesAndRadii.lean",
+      "source_sha256": "10eb8ce1aea77ad08edb65b758d3e385ed446fa14c2bc0259471ff1e69825a0e",
+      "source_lines": 2360,
+      "reader_sha256": "10eb8ce1aea77ad08edb65b758d3e385ed446fa14c2bc0259471ff1e69825a0e",
+      "reader_lines": 2360,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "cf915c522748ac7ab02289480f0ef8a387ef40f7b63d0f442621c0169f4ecfdf"
+    },
+    {
+      "path": "RyserTransversals/Verify.lean",
+      "source_sha256": "1fdce71c1e9cf8e20b375b0bc87bfb764fc552c8776fd0005efc61101eefd23a",
+      "source_lines": 527,
+      "reader_sha256": "1fdce71c1e9cf8e20b375b0bc87bfb764fc552c8776fd0005efc61101eefd23a",
+      "reader_lines": 527,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "fea2043f4ea60f764139005078ffd4502c7b814fe42bfd56ec187883e00ee860"
+    },
+    {
       "path": "RyserTransversals/fidelity.json",
-      "source_sha256": "77bb597917a66d0cf17ff19f65062b3db1c3e58ab8d3401e4d7bfa4f6693af83",
-      "source_lines": 1136,
-      "reader_sha256": "11378aa67ec2f7208723a2da3a8fbd2122bab1ff6f4d7d0a0d465b53171576f9",
+      "source_sha256": "d7f8b915881bed4a0254bfeffc40c9d6c801f09dc32fafe05bc5e108084a45fe",
+      "source_lines": 1147,
+      "reader_sha256": "5771f1ec5abcc6753a2fa82f40e2cdb0e1fc37e55385f1e2f8cd434dbd00cce7",
       "reader_lines": 948,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "RyserTransversals/receipt.json",
-      "source_sha256": "513effbf820ba5d5de675e8541bbd44c714e19b87a3dfc42c62e47c06a9bab49",
-      "source_lines": 6417,
-      "reader_sha256": "d74d08a9f1e77750b06a89cb94b31cd11cf3e43159151a29f6dcc3e59b008db0",
-      "reader_lines": 6067,
+      "source_sha256": "85cacdbfdb4741097dc76dd515ef65e03975cb7fae351fc94596bb04e555c99c",
+      "source_lines": 6638,
+      "reader_sha256": "c11075b957f20a39eba3e1ec33b30629c569c1e12f80ee23128a721cfdf88f57",
+      "reader_lines": 6284,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "e0987a596b92023f08b0b9e0d6cf8475ab3eba140293117bcde0c6b28a2181aa",
+      "source_lines": 587,
+      "reader_sha256": "ab5da4834279a160d1f5c9dd573f9befeec8b2634b33e504df4e302cbdd44e7d",
+      "reader_lines": 587,
       "summary": "standalone reader metadata export"
     }
   ]
