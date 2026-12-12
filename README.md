@@ -17,7 +17,7 @@ lake build RyserTransversals.Sanity RyserTransversals.Verify
 lake env lean RyserTransversals/Verify.lean
 ```
 
-For the three large-scale finite computational censuses (`E1`–`E3`, classified `written` / `external_compute_scale` in the companion preprint trust boundary and not formalized in Lean), this package also bundles the zero-float Python verifier `certificates/m1_verify.py` (with helper `certificates/charter_check.py`) and its deterministic receipt `certificates/m1_receipt.json` (SHA-256 `8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`), alongside the companion verifier at `https://mathdiscoveries.org/results/ryser-latin-transversals`.
+For the three large-scale finite computational censuses (`E1`–`E3`, classified `written` / `external_compute_scale` in the companion preprint trust boundary and not formalized in Lean), this package also bundles the zero-float Python verifier `certificates/m1_verify.py` (with helper `certificates/charter_check.py`) and its deterministic receipt `certificates/m1_receipt.json` (SHA-256 `ac62b223ba563034b5f9f5933f843e660803cce2c212990c85a4d8135c55b1d7`), alongside the companion verifier at `https://mathdiscoveries.org/results/ryser-latin-transversals`.
 
 ## Prior Work and Antecedents
 

@@ -77,13 +77,14 @@
       }
     },
     "zp_perturbation_radii": {
+      "all_squares_lower_bound_source": "not checked here; part (1) of Lean theorems RyserTransversals.z5_perturbation_and_cofactor_radius (8 <= dist for every L != Z_5) and RyserTransversals.z7_perturbation_and_cofactor_radii (9 <= dist for every L != Z_7)",
       "d9_reduced_count_z7": 66,
       "d9_with_internal_trade_cofactor_zero_z7": 66,
-      "d_min_z5": 8,
-      "d_min_z7": 9,
+      "d_reduced_min_z5": 8,
+      "d_reduced_min_z7": 9,
       "d_reduced_off_trade_cofactor00_vanish_z5": 8,
       "d_reduced_off_trade_cofactor00_vanish_z7": 10,
-      "d_unreduced_on_trade_cofactor00_vanish_z7": 9
+      "d_unreduced_on_trade_cofactor00_vanish_z7_upper_bound": 9
     }
   },
   "prong2_census_and_extremal_spectrum": {
@@ -299,7 +300,9 @@
       "p_line_direct_cg1_lhs_sum": 14,
       "p_line_direct_cg1_raw_rhs": "15/4",
       "s9_chvatal_rank_over_p_clique": 1,
-      "s9_chvatal_rank_over_p_line": 2,
+      "s9_chvatal_rank_over_p_line_lower_bound": 1,
+      "s9_chvatal_rank_over_p_line_upper_bound": 2,
+      "s9_exact_chvatal_rank_over_p_line_source": "not checked here; Lean theorem RyserTransversals.s9_exact_cg_rank_two_over_pline_z4",
       "s9_max_on_p_line_half_witness": "3",
       "s9_rhs_nu": 2,
       "uniform_lhs_at_1_4": "9/4"

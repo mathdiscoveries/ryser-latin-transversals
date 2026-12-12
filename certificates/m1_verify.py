@@ -882,6 +882,15 @@ def certify_z4_rank1_chvatal_cut(
         for a, b, d in itertools.combinations(s9_triples, 3)
     ):
         raise AssertionError('S_9 unexpectedly contains a 3-transversal')
+    # nu(S_9) >= 2: (0, 2) with symbol 2 and (1, 0) with symbol 1 share no
+    # row, column or symbol, so with the check above nu(S_9) = 2 exactly.
+    nu2_a, nu2_b = [(r, c, z4[r][c]) for r, c in [(0, 2), (1, 0)]]
+    if (
+        (nu2_a[0], nu2_a[1]) not in cut_s9
+        or (nu2_b[0], nu2_b[1]) not in cut_s9
+        or any(nu2_a[k] == nu2_b[k] for k in range(3))
+    ):
+        raise AssertionError('S_9 partial transversal of size 2 failed')
 
     # 2. Explicit 5-clique u = 1/2 rank-1 CG certificate over P_clique(Z_4).
     five_cliques: List[List[Cell]] = [
@@ -915,8 +924,16 @@ def certify_z4_rank1_chvatal_cut(
     clique_cg1_bound = 16 * fl_rhs_clq * Fraction(1, 9)
     if clique_cg1_bound != Fraction(32, 9):
         raise AssertionError('P_clique CG1 bound mismatch')
+    # Exact rank 1 over P_clique(Z_4): step 1 shows every conflict clique
+    # has at most 4 cells, so the uniform point 1/4 lies in P_clique(Z_4),
+    # and it violates S_9 <= 2; the certificate above puts S_9 <= 2 on
+    # CG1(P_clique(Z_4)).
+    s9_uniform = sum(Fraction(1, 4) for _ in cut_s9)
+    if s9_uniform != Fraction(9, 4) or not s9_uniform > 2:
+        raise AssertionError('Uniform 1/4 point does not violate S_9 <= 2')
 
-    # 3. Certify S_9 <= 2 is rank 2 (NOT rank 1) over pure P_line(Z_4).
+    # 3. Bound the rank of S_9 <= 2 over pure P_line(Z_4): at least 1 and
+    #    at most 2 (exact rank 2 is proved in Lean, not here).
     line_rows = [[(r, c) for c in range(4)] for r in range(4)]
     line_cols = [[(r, c) for r in range(4)] for c in range(4)]
     line_syms = [
@@ -936,8 +953,21 @@ def certify_z4_rank1_chvatal_cut(
     s9_val_on_pline = sum(x_pline[rc] for rc in cut_s9)
     if s9_val_on_pline != Fraction(3, 1):
         raise AssertionError('Half-witness does not achieve S_9 sum == 3')
-    # Also verify both 3-triangles Q_4, Q_5 ARE rank-1 CG cuts of P_line(Z_4),
-    # certifying S_9 <= 2 has exact Chvatal rank 2 over P_line(Z_4).
+    # S_9 <= 3 on all of P_line(Z_4): row 0, column 0 and the symbol-2 line
+    # cover every S_9 cell, so the half-witness value 3 is the maximum.
+    s9_cover_lines = [line_rows[0], line_cols[0], line_syms[2]]
+    if not all(
+        any(rc in ln_cells for ln_cells in s9_cover_lines) for rc in cut_s9
+    ):
+        raise AssertionError('Three lines do not cover S_9 (max != 3)')
+    # The half-witness lies in P_line(Z_4) and violates S_9 <= 2, so the
+    # rank over P_line(Z_4) is at least 1.  Also verify both 3-triangles
+    # Q_4, Q_5 ARE rank-1 CG cuts of P_line(Z_4); with the 5-clique
+    # certificate above (lines plus Q_4, Q_5) this gives S_9 <= 2 on
+    # CG2(P_line(Z_4)), so the rank over P_line(Z_4) is at most 2.  This
+    # script does NOT show S_9 <= 2 fails on the full first closure
+    # CG1(P_line(Z_4)); exact rank 2 is the Lean theorem
+    # RyserTransversals.s9_exact_cg_rank_two_over_pline_z4.
     tri1_lines = [
         (line_rows[1], Fraction(1, 1)),
         (line_cols[1], Fraction(1, 1)),
@@ -1000,12 +1030,17 @@ def certify_z4_rank1_chvatal_cut(
     return {
         'min_01_cutting_support_size': 9,
         's9_rhs_nu': 2,
-        'uniform_lhs_at_1_4': str(Fraction(9, 4)),
+        'uniform_lhs_at_1_4': str(s9_uniform),
         'p_clique_5clique_raw_rhs': str(raw_rhs_clq),
         'p_clique_cg1_dual_bound': str(clique_cg1_bound),
         's9_max_on_p_line_half_witness': str(s9_val_on_pline),
-        's9_chvatal_rank_over_p_line': 2,
         's9_chvatal_rank_over_p_clique': 1,
+        's9_chvatal_rank_over_p_line_lower_bound': 1,
+        's9_chvatal_rank_over_p_line_upper_bound': 2,
+        's9_exact_chvatal_rank_over_p_line_source': (
+            'not checked here; Lean theorem '
+            'RyserTransversals.s9_exact_cg_rank_two_over_pline_z4'
+        ),
         'p_line_direct_cg1_raw_rhs': str(raw_rhs_pl),
         'p_line_direct_cg1_lhs_sum': weight_sum,
         'p_line_direct_cg1_dual_bound': str(pline_cg1_bound),
@@ -1286,15 +1321,29 @@ def run_m1_verification() -> Dict[str, object]:
             'frobenius_f21_orthogonal_mate_cells': len(f21_cells),
             'heterogeneous_n15_block_lower_bound': ext15_lb,
             'zp_perturbation_radii': {
-                'd_min_z5': dmin_z5,
+                # Minima here run over REDUCED squares only (exhaustive to
+                # Hamming 9 at p=5 and 10 at p=7).  The lower bound over all
+                # squares L != Z_p is part (1) of the Lean theorems named in
+                # all_squares_lower_bound_source, not checked here.
+                'd_reduced_min_z5': dmin_z5,
                 'd_reduced_off_trade_cofactor00_vanish_z5': d_vanish_z5,
-                'd_min_z7': dmin_z7,
+                'd_reduced_min_z7': dmin_z7,
                 'd9_reduced_count_z7': d9_count_z7,
                 'd9_with_internal_trade_cofactor_zero_z7': (
                     d9_internal_vanish_cnt
                 ),
                 'd_reduced_off_trade_cofactor00_vanish_z7': d00_off_trade_z7,
-                'd_unreduced_on_trade_cofactor00_vanish_z7': unred_d9_hamming,
+                # One translated witness at distance 9: an upper bound only.
+                'd_unreduced_on_trade_cofactor00_vanish_z7_upper_bound': (
+                    unred_d9_hamming
+                ),
+                'all_squares_lower_bound_source': (
+                    'not checked here; part (1) of Lean theorems '
+                    'RyserTransversals.z5_perturbation_and_cofactor_radius '
+                    '(8 <= dist for every L != Z_5) and '
+                    'RyserTransversals.z7_perturbation_and_cofactor_radii '
+                    '(9 <= dist for every L != Z_7)'
+                ),
             },
         },
         'prong2_census_and_extremal_spectrum': {

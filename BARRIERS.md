@@ -47,7 +47,7 @@ the current Lean certificate.
 Supported by the zero-float integer/rational Python verifier bundled in this package
 (`certificates/m1_verify.py` with sibling helper `certificates/charter_check.py` and deterministic
 receipt `certificates/m1_receipt.json`, SHA-256
-`8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0`) alongside the companion verifier at `https://mathdiscoveries.org/results/ryser-latin-transversals` (classified
+`ac62b223ba563034b5f9f5933f843e660803cce2c212990c85a4d8135c55b1d7`) alongside the companion verifier at `https://mathdiscoveries.org/results/ryser-latin-transversals` (classified
 `written` / `external_compute_scale` in the companion preprint trust boundary; not re-executed in the
 Lean kernel):
 
