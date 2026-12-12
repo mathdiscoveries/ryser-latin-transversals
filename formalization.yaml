@@ -473,7 +473,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Checked locally via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (247 explicitly queried declarations in Verify.lean; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in RyserTransversals/fidelity.json maps the 70 formal Lean theorem statements against their informal mathematical statements, together with non-vacuity witness references and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
+  notes: "Checked locally via RyserTransversals/Verify.lean and RyserTransversals/Sanity.lean (247 explicitly queried declarations in Verify.lean; zero sorry, zero native_decide, and standard axioms only in Solution.lean and the audited library; Challenge.lean intentionally holds the 70 Palomar Comparator specification sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in RyserTransversals/fidelity.json maps the 70 formal Lean theorem statements against their informal mathematical statements, together with hypothesis-satisfiability witness references and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "RyserTransversals"
