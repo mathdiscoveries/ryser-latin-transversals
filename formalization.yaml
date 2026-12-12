@@ -35,9 +35,9 @@ sources:
   - title: "Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvátal–Gomory Bounds"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/ryser-latin-transversals"
+    id: "https://doi.org/10.5281/zenodo.25120673"
     type: paper
-    location: "https://mathdiscoveries.org/results/ryser-latin-transversals"
+    location: "https://doi.org/10.5281/zenodo.25120673"
     relationship: formalizes
     author_endorsement: participated
     note: "Companion preprint and catalog page (https://mathdiscoveries.org/results/ryser-latin-transversals). It states and proves in writing the compared statements formalized in this Lean 4 + Mathlib package. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
