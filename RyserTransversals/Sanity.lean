@@ -10,10 +10,10 @@ public import RyserTransversals
 import Mathlib.Tactic
 
 /-!
-# Kernel-Checked Non-Vacuity Witnesses and Definition Tests (`RyserTransversals.Sanity`)
+# Kernel-Checked Hypothesis-Satisfiability Witnesses and Definition Tests (`RyserTransversals.Sanity`)
 
 Provides:
-1. Constructive non-vacuity witnesses (`∃ ..., True`) for every binder-bearing compared
+1. Constructive hypothesis-satisfiability witnesses (`∃ ..., True`) for every binder-bearing compared
    theorem in `Challenge.lean` (all 50 binder-bearing theorems of the 70 compared theorems;
    the remaining 20 are zero-leading-binder closed propositions);
 2. Affirmative and negative/mutant tests for every public `def` and `structure` in
@@ -740,7 +740,7 @@ theorem ls9FewTrans_pos : transversalCount ls9FewTrans = 68 :=
 
 theorem ls9FewTrans_neg : (ls9FewTrans.entry 0 0).val ≠ 0 := by decide
 
-/-! ## 3. Non-Vacuity Witnesses for All 50 Binder-Bearing Compared Theorems -/
+/-! ## 3. Hypothesis-Satisfiability Witnesses for All 50 Binder-Bearing Compared Theorems -/
 
 -- [C01] transversalCount_ge_sub_hammingDist_of_disjoint
 theorem transversalCount_ge_sub_hammingDist_of_disjoint_nonvacuous :

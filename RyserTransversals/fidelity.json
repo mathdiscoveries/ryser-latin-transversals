@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "RyserTransversals",
   "spec_module": "Challenge",
-  "sources_sha256": "895f078186eeff1f6623f663cf9cb77dea054284d6db549c0fbd4b0e94909ec2",
+  "sources_sha256": "1bfd6068ee2ba6e3999596243b69950aefc13a34d99c1f4dd9b002f62de433c9",
   "verdict": "PASS",
   "scope": {
     "claims_total": 73,
@@ -798,7 +798,7 @@
       "is_main": true,
       "role": "main",
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Exhaustive generation and canonization of all 16,942,080 reduced order-7 Latin squares into 147 main classes and 564 isotopy classes, with automorphism stabilizers and the labeled orbit sum 61,479,419,904,000 = 7! * 6! * 16,942,080, is a finite enumeration of a size that no pure-kernel generator, canonizer or decomposed certificate in this package attempts. Lean proves the representative witnesses (C47 to C49), isotopy and parastrophy invariance (C44 to C46) and, separately, the much smaller distance-9 trade census around Z_7: all 66 reduced distance-9 grids with pure-kernel pairwise distinctness (((enumReducedTrades 7 9).map (applyTrade 7)).Nodup, library theorem z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish). That census does not discharge E1. The verifier certificates/m1_verify.py (with its helper certificates/charter_check.py) and the receipt certificates/m1_receipt.json (SHA-256 8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0) are now bundled in the package and were independently re-executed in this audit: the replay exited 0 and reproduced the receipt byte for byte. The claim remains tier written / external_compute_scale, outside Lean."
+      "outside_lean_barrier": "Exhaustive generation and canonization of all 16,942,080 reduced order-7 Latin squares into 147 main classes and 564 isotopy classes, with automorphism stabilizers and the labeled orbit sum 61,479,419,904,000 = 7! * 6! * 16,942,080, is a finite enumeration of a size that no pure-kernel generator, canonizer or decomposed certificate in this package attempts. Lean proves the representative witnesses (C47 to C49), isotopy and parastrophy invariance (C44 to C46) and, separately, the much smaller distance-9 trade census around Z_7: all 66 reduced distance-9 grids with pure-kernel pairwise distinctness (((enumReducedTrades 7 9).map (applyTrade 7)).Nodup, library theorem z7_enumReducedTrades_d9_count_and_no_cofactor00_vanish). That census does not discharge E1. The verifier certificates/m1_verify.py (with its helper certificates/charter_check.py) and the deterministic receipt certificates/m1_receipt.json (SHA-256 8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0) are bundled in the package so readers can directly reproduce the receipt byte for byte. The claim remains tier written / external_compute_scale, outside Lean."
     },
     {
       "claim_id": "E2",
@@ -809,7 +809,7 @@
       "is_main": true,
       "role": "main",
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Completeness of the uniqueness claim depends on the E1 partition of all 16,942,080 reduced order-7 squares into 147 main classes, plus signed-transversal evaluation over 7! = 5,040 permutations per representative (147 * 5,040 = 740,880 permutations). No 147-class kernel enumeration or decomposed uniqueness certificate exists in this package. Lean proves both total-null witnesses (C47, C48) and the general Walsh-Hadamard 4 | T(L) criterion (C41 to C43). The verifier certificates/m1_verify.py (with its helper certificates/charter_check.py) and the receipt certificates/m1_receipt.json (SHA-256 8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0) are now bundled in the package and were independently re-executed in this audit: the replay exited 0 and reproduced the receipt byte for byte. The claim remains tier written / external_compute_scale, outside Lean."
+      "outside_lean_barrier": "Completeness of the uniqueness claim depends on the E1 partition of all 16,942,080 reduced order-7 squares into 147 main classes, plus signed-transversal evaluation over 7! = 5,040 permutations per representative (147 * 5,040 = 740,880 permutations). No 147-class kernel enumeration or decomposed uniqueness certificate exists in this package. Lean proves both total-null witnesses (C47, C48) and the general Walsh-Hadamard 4 | T(L) criterion (C41 to C43). The verifier certificates/m1_verify.py (with its helper certificates/charter_check.py) and the deterministic receipt certificates/m1_receipt.json (SHA-256 8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0) are bundled in the package so readers can directly reproduce the receipt byte for byte. The claim remains tier written / external_compute_scale, outside Lean."
     },
     {
       "claim_id": "E3",
@@ -820,7 +820,7 @@
       "is_main": false,
       "role": "supporting",
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "Direct enumeration needs 11! = 39,916,800 permutations at n = 11 and 13! = 6,227,020,800 at n = 13. The package's kernel-evaluated backtracking counter (enumTransAux / countTransFn, split into 63 depth-2 shards for n = 9 in C70) has not been scaled or replaced by a verified meet-in-the-middle or decomposed kernel certificate at n = 11 or 13, and no kernel resource benchmark for one has been run. Attribution is stated correctly: T = 778 for LS11fewtrans is the upper bound recorded by R. Bean on OEIS A091323 alongside the McKay-McLeod-Wanless transversal-data archive, and T = 11,744 is R. Bean's order-13 square (OEIS A091323). The order-9 witness LS9fewtrans (T = 68, McKay-McLeod-Wanless 2006) is proved in Lean (C70) and is not part of E3. The verifier certificates/m1_verify.py (with its helper certificates/charter_check.py) and the receipt certificates/m1_receipt.json (SHA-256 8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0) are now bundled in the package and were independently re-executed in this audit: the replay exited 0 and reproduced the receipt byte for byte. The claim remains tier written / external_compute_scale, outside Lean."
+      "outside_lean_barrier": "Direct enumeration needs 11! = 39,916,800 permutations at n = 11 and 13! = 6,227,020,800 at n = 13. The package's kernel-evaluated backtracking counter (enumTransAux / countTransFn, split into 63 depth-2 shards for n = 9 in C70) has not been scaled or replaced by a verified meet-in-the-middle or decomposed kernel certificate at n = 11 or 13, and no kernel resource benchmark for one has been run. Attribution is stated correctly: T = 778 for LS11fewtrans is the upper bound recorded by R. Bean on OEIS A091323 alongside the McKay-McLeod-Wanless transversal-data archive, and T = 11,744 is R. Bean's order-13 square (OEIS A091323). The order-9 witness LS9fewtrans (T = 68, McKay-McLeod-Wanless 2006) is proved in Lean (C70) and is not part of E3. The verifier certificates/m1_verify.py (with its helper certificates/charter_check.py) and the deterministic receipt certificates/m1_receipt.json (SHA-256 8c84821cdfb6a8589299860d0d76dcf769fb90c201ddb8b1750d44bd882358a0) are bundled in the package so readers can directly reproduce the receipt byte for byte. The claim remains tier written / external_compute_scale, outside Lean."
     }
   ],
   "footgun_signoffs": [
@@ -944,5 +944,6 @@
       "declaration": "RyserTransversals.cyclicShiftPerm",
       "justification": "Subtraction in Fin n is modular (wrap-around), so i -> i - s is the exact inverse of i -> i + s, as the left_inv and right_inv fields require; for n = 0 the type is empty."
     }
-  ]
+  ],
+  "shipped_source_files": 9
 }
