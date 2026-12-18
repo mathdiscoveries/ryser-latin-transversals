@@ -862,7 +862,7 @@
     {
       "kind": "division_operator",
       "declaration": "RyserTransversals.z4S9CG1Witness",
-      "justification": "The divisions 7/26 and 2/13 are exact in ℚ, with nonzero denominators. Lean proves full universal InCG1 (InPLine (cyclicSquare 4)) z4S9CG1Witness membership in s9_cg1_witness_separates for every integer cut a : Fin 4 × Fin 4 → ℤ. Python fractions.Fraction checked only finite rational arithmetic: all 16 coordinates are nonnegative, all 12 PLine row/column/symbol sums are ≤ 1, Q4 and Q5 each sum to 21/26 ≤ 1, the S_9 sum is 27/13 > 2, and all 16 translated z4LineCG1Weight cuts are ≤ 3."
+      "justification": "The divisions 7/26 and 2/13 are exact in ℚ, with nonzero denominators. Lean proves full universal InCG1 (InPLine (cyclicSquare 4)) z4S9CG1Witness membership in s9_cg1_witness_separates for every integer cut a : Fin 4 × Fin 4 → ℤ."
     },
     {
       "kind": "division_operator",

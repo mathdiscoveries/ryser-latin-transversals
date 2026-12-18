@@ -1579,7 +1579,7 @@
       "path": "RyserTransversals/fidelity.json",
       "source_sha256": "b2286627e96f506cf0e99a88445f7822fe50534bed95f861d6a8eec26951283d",
       "source_lines": 1213,
-      "reader_sha256": "0190fb84000b14870482c81b183cb2d4f88544019e31b3bfaaed670efee248ee",
+      "reader_sha256": "c0aada3d8565344d0991323f1cced42bd63c2e21bd0c21bd018568b33f833c27",
       "reader_lines": 949,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
