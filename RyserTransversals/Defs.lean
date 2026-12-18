@@ -966,10 +966,10 @@ def z4HalfWitness : Fin 4 × Fin 4 → ℚ := fun p =>
     (1 : ℚ) / 2
   else 0
 
-/-- Exact rank-1 closure witness
-$x = \frac{1}{13}(w_6 + \sum_{e \in E} v_e) \in \mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$
-attaining $\sum_{S_9} x = \frac{27}{13} > 2$ (`7/26` on the 6-cell support of `z4HalfWitness`,
-`2/13` on `{(0,0), (0,2), (2,0)}`, and `0` elsewhere). -/
+/-- Explicit rational witness (`7/26` on the 6-cell support of `z4HalfWitness`,
+`2/13` on `{(0,0), (0,2), (2,0)}`, and `0` elsewhere); proved in
+`RyserTransversals/SignNullityAndCG1.lean` to lie in $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$
+and attain $\sum_{S_9} x = \frac{27}{13} > 2$. -/
 def z4S9CG1Witness : Fin 4 × Fin 4 → ℚ := fun p =>
   if p ∈ ({(0, 1), (0, 3), (1, 0), (1, 1), (3, 0), (3, 3)} : Finset (Fin 4 × Fin 4)) then
     (7 : ℚ) / 26

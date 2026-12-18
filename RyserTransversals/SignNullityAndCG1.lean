@@ -918,8 +918,8 @@ theorem inPClique_imp_inPLine {n : ℕ} {L : LatinSquare n} {x : Fin n × Fin n 
       exact Or.inr (Or.inr ((Finset.mem_filter.mp hp).2.trans (Finset.mem_filter.mp hq).2.symm))
     exact hx.2 Q hclq
 
-/-- Dual upper bound via the symmetric $\frac{1}{3}$ line-clique dual witness:
-every $x \in P_{\mathrm{line}}(L)$ satisfies $\sum x \le n$. -/
+/-- Every $x \in P_{\mathrm{line}}(L)$ satisfies $\sum x \le n$
+(proved below by summing the row, column, and symbol inequalities). -/
 theorem pline_obj_le_n {n : ℕ} (L : LatinSquare n) {x : Fin n × Fin n → ℚ}
     (hx : InPLine L x) :
     ∑ p : Fin n × Fin n, x p ≤ (n : ℚ) := by
@@ -1431,10 +1431,10 @@ private def z4W6 : Finset (Fin 4 × Fin 4) :=
   {(0, 1), (0, 3), (1, 0), (1, 1), (3, 0), (3, 3)}
 
 /-- **Full $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$ Separation Certificate for $S_9$:**
-The explicit convex combination `z4S9CG1Witness` $= \frac{1}{13}(w_6 + \sum_{e \in E} v_e)$
-belongs to the full rank-1 Chvátal–Gomory closure $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$
-and attains $\sum_{p \in S_9} x(p) = \frac{27}{13} > 2$, proving that $\sum_{S_9} x \le 2$
-is not valid on $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$. -/
+The explicit point `z4S9CG1Witness` belongs to the full rank-1 Chvátal–Gomory closure
+$\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$ and attains $\sum_{p \in S_9} x(p) = \frac{27}{13} > 2$
+(verified directly from its coordinate formula below, proving $\sum_{S_9} x \le 2$ is not valid
+on $\mathrm{CG}_1(P_{\mathrm{line}}(\mathbb{Z}_4))$). -/
 theorem s9_cg1_witness_separates :
     InCG1 (InPLine (cyclicSquare 4)) z4S9CG1Witness ∧
     ∑ p ∈ z4S9, z4S9CG1Witness p = (27 : ℚ) / 13 ∧

@@ -4,9 +4,9 @@
   "files": [
     {
       "path": "Challenge.lean",
-      "source_sha256": "9adeb5a5c1e5a7583e19a7bac1c5dfcefd0da4b40ad33d2b94df075227ee26a7",
+      "source_sha256": "16f34d60f44c0aa80a2d5665cd791700cb63b05efccabd4a53120f7e864cd8e4",
       "source_lines": 975,
-      "reader_sha256": "9adeb5a5c1e5a7583e19a7bac1c5dfcefd0da4b40ad33d2b94df075227ee26a7",
+      "reader_sha256": "16f34d60f44c0aa80a2d5665cd791700cb63b05efccabd4a53120f7e864cd8e4",
       "reader_lines": 975,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "653058cdaab57333e70b3850dce030db4794fc790a0638af5b61cd2226ae13f7",
@@ -929,9 +929,9 @@
     },
     {
       "path": "RyserTransversals/Defs.lean",
-      "source_sha256": "b86c0a8606a47aaae6e023105b73b8058ce30dfd7213f8b7ea68fc4f1947d238",
+      "source_sha256": "35b4f7695d7445fc948e46cf989e6496615b81c1d08b866097c474921a30cfec",
       "source_lines": 1052,
-      "reader_sha256": "b86c0a8606a47aaae6e023105b73b8058ce30dfd7213f8b7ea68fc4f1947d238",
+      "reader_sha256": "35b4f7695d7445fc948e46cf989e6496615b81c1d08b866097c474921a30cfec",
       "reader_lines": 1052,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "7a56669c7101ae9d0d2e0e03a2f0e965515275aed3ece20b876cb7bdce2ea370",
@@ -1360,9 +1360,9 @@
     },
     {
       "path": "RyserTransversals/DeltaAndGroupMates.lean",
-      "source_sha256": "3e4eac21af504d0f0e255e75c645f4999097311149e23d5f0ad6559621007977",
+      "source_sha256": "10e9dd2b660f358d6adc4b7ff0a01415bd37dc0074b44d8796c1366db062846b",
       "source_lines": 1506,
-      "reader_sha256": "3e4eac21af504d0f0e255e75c645f4999097311149e23d5f0ad6559621007977",
+      "reader_sha256": "10e9dd2b660f358d6adc4b7ff0a01415bd37dc0074b44d8796c1366db062846b",
       "reader_lines": 1506,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "b124d03a292c08ec498b5726266cd657fb07fa0ed960eebe36adc437a4db0bb3",
@@ -1569,12 +1569,12 @@
     },
     {
       "path": "RyserTransversals/SignNullityAndCG1.lean",
-      "source_sha256": "ef3c5d6a0be1a1a86ce586bb72df8645f28960538dbacdc7ce13ade0ec3615cd",
+      "source_sha256": "914fcaf5d400b5f572c95522a34d52439a5dd77dde179ec5286175045c47a0fa",
       "source_lines": 1833,
-      "reader_sha256": "ef3c5d6a0be1a1a86ce586bb72df8645f28960538dbacdc7ce13ade0ec3615cd",
+      "reader_sha256": "914fcaf5d400b5f572c95522a34d52439a5dd77dde179ec5286175045c47a0fa",
       "reader_lines": 1833,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272",
+      "dossier_sha256": "ef3c5d6a0be1a1a86ce586bb72df8645f28960538dbacdc7ce13ade0ec3615cd",
       "dossier_code_sha256": "95559fe301d15844c7f23f5a010943eb1073ebeddd9c943cfdfebb4ebb65b57e",
       "dossier_doc_slots": [
         [
@@ -1762,21 +1762,25 @@
           false,
           "decl_doc"
         ]
+      ],
+      "dossier_sha256s": [
+        "ef3c5d6a0be1a1a86ce586bb72df8645f28960538dbacdc7ce13ade0ec3615cd",
+        "7d5d85e7742cc6871e5fa44c278f94b4e10989923a4575dcfe949cc8deffd272"
       ]
     },
     {
       "path": "RyserTransversals/fidelity.json",
       "source_sha256": "efbfa2c3cf99038248298c220b046fd2269e5556a5501204075c7a52791417b4",
       "source_lines": 1213,
-      "reader_sha256": "5c52f030979308ec7701f3a1988d66b2d7710cc7dde666da34169888e83b8156",
+      "reader_sha256": "2e3570c72a3f404ce6df01531f661e1ed18a7b0de62ed48a353cfda9278d42d5",
       "reader_lines": 949,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "RyserTransversals/receipt.json",
-      "source_sha256": "4857189c59274b556d412a283839a4f4ad9d315e9c93c5e1884480a8662d997e",
-      "source_lines": 7402,
-      "reader_sha256": "a12ff25ac76bce32434db4c6f54a06233609452272d22598f2e50000ab2f65cb",
+      "source_sha256": "51b584351f75c94d16f1cf79ea91a798ae6e2a979e72bc08a90607817ddb5b4a",
+      "source_lines": 7401,
+      "reader_sha256": "223ab43494b35ffc41c9d00dfcdb46d80644f255d4e3098e7564a4e8b9dc2f10",
       "reader_lines": 6290,
       "summary": "standalone reader metadata export"
     },

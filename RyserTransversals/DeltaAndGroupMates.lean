@@ -1246,7 +1246,7 @@ theorem minZ2Defect_values_le_21 :
 /-! ## Odd-Order Group Orthogonal Mates, Intercalate-Freeness, and $F_{21}$ -/
 
 /-- On any finite group `G` of odd order, the squaring map `g ↦ g * g` is bijective
-(with explicit two-sided inverse `g ↦ g ^ ((|G| + 1) / 2)`). -/
+(the compared statement asserts bijectivity; the proof uses inverse witness `g ↦ g ^ ((|G| + 1) / 2)`). -/
 theorem odd_group_sq_bijective (G : Type*) [Group G] [Fintype G]
     (hodd : Odd (Fintype.card G)) :
     Function.Bijective (fun g : G => g * g) := by
