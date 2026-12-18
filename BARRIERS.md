@@ -28,9 +28,18 @@ the current Lean certificate.
 
 ---
 
-## 1. Open Problem Context: Ryser's Conjecture (1967)
+## 1. Open Problem Context: Ryser's Conjecture (Odd-Order Transversal Existence)
 
-- **Statement:** Every odd-order Latin square has at least one full transversal ($T(L) \ge 1$).
+- **Statement (conventional name: Ryser's Conjecture):** Every odd-order Latin square has at least
+  one full transversal ($T(L) \ge 1$).
+- **Historical note:** In his 1967 Oberwolfach paper (*Neuere Probleme der Kombinatorik*,
+  translated in Best & Wanless, `arXiv:1801.02893`, 2018), Ryser stated this open odd-order
+  existence conjecture; it is distinct from the stronger transversal-parity conjecture
+  $T(L) \equiv n \pmod 2$ later attributed to that paper in parts of the literature (whose even
+  half was proved by Balasubramanian 1990 and whose odd half fails for orders $n \ge 7$, e.g.,
+  `n7TotalNullWit24` with $T = 24$, `n7TotalNullWit16` with $T = 16$, and `n7EvenPos` with
+  $T = 30$; Best & Wanless show that only the odd-order existence conjecture appears in
+  Ryser 1967).
 - **Status:** Open for general odd orders $n$ as of 2026 (known exhaustively for odd $n \le 9$;
   Montgomery, `arXiv:2310.19779`, 2023, proved that for all sufficiently large orders $n$ — even
   or odd — every $n \times n$ Latin square contains a partial transversal of size $n - 1$,

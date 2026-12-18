@@ -5,7 +5,7 @@ project:
   name: "Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvátal–Gomory Bounds"
   description: >-
     A transversal of an order-n Latin square picks n cells covering each row,
-    column, and symbol once; Ryser's 1967 odd-order conjecture remains open.
+    column, and symbol once; Ryser's odd-order transversal conjecture remains open.
     This Lean 4 + Mathlib formalization proves 70 theorems across six groups:
     (1) even-cyclic obstruction T(Z_{2k})=0 (k>=1), exact nu(Z_8)=7, odd zero-defect
     Delta-colouring no-go (K=0), and, over order-n Latin squares and Z_2-colourings
@@ -48,7 +48,7 @@ sources:
     type: paper
     relationship: background
     author_endorsement: n/a
-    note: "Formulated Ryser's Conjecture that every odd-order Latin square has a transversal, which remains open."
+    note: "Formulated the open odd-order transversal existence conjecture (conventionally called Ryser's Conjecture: every odd-order Latin square has at least one transversal). As documented in Best and Wanless (arXiv:1801.02893, 2018), this open existence statement is distinct from the stronger transversal-parity conjecture T(L) = n (mod 2) later attributed to Ryser (1967) in parts of the literature (even half proved by Balasubramanian 1990; odd half false for orders n >= 7); Best and Wanless's translation shows only the odd-order existence conjecture appears in Ryser (1967)."
   - title: "Recherches sur une nouvelle espece de quarres magiques"
     authors:
       - "Leonhard Euler"
@@ -297,7 +297,7 @@ sources:
     location: "https://arxiv.org/abs/1801.02893"
     relationship: background
     author_endorsement: n/a
-    note: "arXiv:1801.02893 (2018). Contextual background (arXiv abstract and metadata checked) examining Ryser (1967) and the odd-order transversal conjecture."
+    note: "arXiv:1801.02893 (2018). Contextual background (arXiv paper and translation of Ryser 1967 inspected) translating Ryser (1967) and distinguishing the open odd-order transversal existence conjecture present in Ryser (1967) from the transversal-parity assertion T(L) = n (mod 2) (odd half false for n >= 7) and the multipartite hypergraph conjecture later misattributed to that paper."
   - title: "The Hall-Paige conjecture, and synchronization for affine and diagonal groups"
     authors:
       - "J. N. Bray"

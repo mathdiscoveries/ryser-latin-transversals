@@ -14,7 +14,7 @@
     "challenge_shared_declarations": 83,
     "sanity_public_theorems": 206,
     "sanity_private_helpers": 8,
-    "open_problem": "Ryser's conjecture (1967): every Latin square of odd order has a transversal. It remains open for general odd n and is neither assumed nor proved anywhere in this package.",
+    "open_problem": "Ryser's conjecture (conventional name for the open odd-order existence conjecture): every Latin square of odd order has a transversal. Stated in Ryser (1967) and distinct from the stronger transversal-parity assertion T(L) = n (mod 2) later attributed to Ryser (1967), whose odd half fails for n >= 7 (see Best and Wanless, arXiv:1801.02893, 2018). It remains open for general odd n and is neither assumed nor proved anywhere in this package.",
     "summary": "The companion preprint (version 4) has exact Lean coverage for 36 of 38 (95%) main results, 24 of 26 (92%) abstract claims, and 70 of 73 (96%) total claims. C01 through C70 are exact in Lean. E1 and E2 are main and abstract claims classified as external_compute_scale. E3 is a supporting external_compute_scale claim outside the abstract."
   },
   "external_hypotheses": [],
