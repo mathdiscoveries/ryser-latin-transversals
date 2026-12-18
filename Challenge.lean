@@ -116,7 +116,7 @@ theorem cyclicSquare_odd_has_transversal (k : ℕ) : HasTransversal (cyclicSquar
 theorem cyclicSquare_odd_transversalCount_pos (k : ℕ) : 0 < transversalCount (cyclicSquare (2 * k + 1)) := by sorry
 /-- Every partial transversal of an even cyclic Latin square $\mathbb{Z}_{2k}$ ($k \ge 1$) has cardinality at most $2k - 1$ (since $T(\mathbb{Z}_{2k}) = 0$). Cf. Goddyn and Halasz (2020) (not proved in Lean), who proved that every finite group table possesses a near transversal, giving $\nu(\mathbb{Z}_{2k}) = 2k - 1$ for every $k \ge 1$ together with this upper bound. -/
 theorem cyclicSquare_even_partialTransversal_card_le (k : ℕ) (hk : 1 ≤ k) (S : Finset (Fin (2 * k) × Fin (2 * k))) (hS : IsPartialTransversal (cyclicSquare (2 * k)) S) : S.card ≤ 2 * k - 1 := by sorry
-/-- **Exact Partial-Transversal Number $\nu(\mathbb{Z}_8) = 7$ (order-8 case certified in this package):** $\mathbb{Z}_8$ has $T(\mathbb{Z}_8) = 0$, admits a 7-cell partial transversal (witnessed by $\{(0,0),(1,1),(2,2),(3,3),(4,5),(5,6),(6,7)\}$), and admits no partial transversal of size $> 7$. Cf. Goddyn and Halasz (2020) (not proved in Lean), who established near transversals in all group tables and thereby $\nu(\mathbb{Z}_{2k}) = 2k - 1$ for every $k \ge 1$ together with the even-cyclic obstruction; this theorem certifies the concrete order-8 case in Lean. -/
+/-- **Exact Partial-Transversal Number $\nu(\mathbb{Z}_8) = 7$ (order-8 case certified in this package):** $\mathbb{Z}_8$ has $T(\mathbb{Z}_8) = 0$, admits a 7-cell partial transversal (the compared statement asserts existence only; the proof in `RyserTransversals/Basic.lean` uses the private witness `z8PartialWit` = $\{(0,0),(1,1),(2,2),(3,3),(4,5),(5,6),(6,7)\}$, whose coordinates are outside the compared declaration), and admits no partial transversal of size $> 7$. Cf. Goddyn and Halasz (2020) (not proved in Lean), who established near transversals in all group tables and thereby $\nu(\mathbb{Z}_{2k}) = 2k - 1$ for every $k \ge 1$ together with the even-cyclic obstruction; this theorem certifies the concrete order-8 case in Lean. -/
 theorem cyclicSquare8_nu_eq_seven : transversalCount (cyclicSquare 8) = 0 ∧ (∃ S : Finset (Fin 8 × Fin 8), IsPartialTransversal (cyclicSquare 8) S ∧ S.card = 7) ∧ (∀ S : Finset (Fin 8 × Fin 8),
       IsPartialTransversal (cyclicSquare 8) S → S.card ≤ 7) := by sorry
 /-! ## Odd-Order Delta-Lemma No-Go, Mod-4 Z_2-Defect Dichotomy, Group Mates, & Heterogeneous Extensions -/
@@ -279,12 +279,12 @@ def n5NonGroup : LatinSquare 5 :=
 theorem transversalCount_cyclic3 : transversalCount (cyclicSquare 3) = 3 := by sorry
 theorem transversalCount_cyclic5 : transversalCount (cyclicSquare 5) = 15 := by sorry
 theorem transversalCount_n5NonGroup : transversalCount n5NonGroup = 3 := by sorry
-/-- The `15 × 15` heterogeneous bachelor-block witness (`blocks_15`). -/
+/-- The `3 × 3` array of order-5 constituent blocks (`blocks_15`: three `cyclicSquare 5` blocks and six `n5NonGroup` blocks; bachelor cells occur in the order-5 `n5NonGroup` squares when considered on their own) defining the `15 × 15` heterogeneous block extension `hetero15Witness`. -/
 def hetero15Blocks : Fin 3 → Fin 3 → LatinSquare 5
   | ⟨0, _⟩, ⟨1, _⟩ => cyclicSquare 5 | ⟨1, _⟩, ⟨0, _⟩ => cyclicSquare 5 | ⟨2, _⟩, ⟨2, _⟩ => cyclicSquare 5 | _, _ => n5NonGroup
 def hetero15Witness : LatinSquare 15 :=
   heteroExt (cyclicSquare 3) hetero15Blocks
-/-- Pure-kernel certification of the order-15 heterogeneous block lower bound (`405 ≤ T`). -/
+/-- Pure-kernel certification of the order-15 heterogeneous block extension lower bound (`405 ≤ T(hetero15Witness)`): certifies the lower bound of `405` transversals for the `15 × 15` extension (bachelor cells occur within its constituent order-5 `n5NonGroup` squares when considered on their own, not claimed for the extension). -/
 theorem hetero15Witness_transversalCount_ge_405 : 405 ≤ transversalCount hetero15Witness := by sorry
 /-! ## Intercalate Turn Law, Vandermonde Identity, Translation Reduction, & Exact Z_5 / Z_7 Radii -/
 /-- A $2 \times 2$ Latin subsquare (intercalate) inside `L`. -/

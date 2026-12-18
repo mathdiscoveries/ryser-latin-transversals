@@ -40,7 +40,7 @@ Pure-kernel formalizations for `RyserTransversals`:
   For any order-$m$ outer Latin square $A$ and $m^2$ arbitrary order-$k$ ($k \ge 1$) inner
   Latin squares $B_{i,j}$,
   $\sum_{\sigma \in \mathcal{T}(A)} \prod_i T(B_{i, \sigma(i)}) \le T(A \wr (B_{i,j}))$,
-  certified on the $n = 15$ bachelor-block witness (`405 ≤ T(hetero15Witness)`).
+  certified on the $n = 15$ heterogeneous block extension (`405 ≤ T(hetero15Witness)`; bachelor cells occur in its constituent order-5 `n5NonGroup` squares when considered on their own, and `C25` certifies only this lower bound of 405 transversals for the extension).
 Generated and checked by AI systems.
 -/
 
@@ -1455,7 +1455,7 @@ theorem heteroExt_transversalCount_ge {m k : ℕ} (hk : 0 < k)
   rw [hcard_dom, Fintype.card_coe] at hle
   exact hle
 
-/-! ### Certified Order-15 Bachelor-Block Extension (`405 ≤ T(hetero15Witness)`) -/
+/-! ### Certified Order-15 Heterogeneous Block Extension (`405 ≤ T(hetero15Witness)`; order-5 bachelor constituent blocks `n5NonGroup`) -/
 
 theorem transversalCount_cyclic3 : transversalCount (cyclicSquare 3) = 3 := by
   rw [transversalCount_eq_enumTransversals_length]
@@ -1469,7 +1469,7 @@ theorem transversalCount_n5NonGroup : transversalCount n5NonGroup = 3 := by
   rw [transversalCount_eq_enumTransversals_length]
   rfl
 
-/-- Pure-kernel certification of the order-15 heterogeneous block lower bound (`405 ≤ T`). -/
+/-- Pure-kernel certification of the order-15 heterogeneous block extension lower bound (`405 ≤ T(hetero15Witness)`): certifies the lower bound of `405` transversals for the `15 × 15` extension (bachelor cells occur within its constituent order-5 `n5NonGroup` squares when considered on their own, not claimed for the extension). -/
 theorem hetero15Witness_transversalCount_ge_405 :
     405 ≤ transversalCount hetero15Witness := by
   have hge := heteroExt_transversalCount_ge (by omega : 0 < 5) (cyclicSquare 3) hetero15Blocks

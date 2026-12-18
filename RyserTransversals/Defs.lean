@@ -285,7 +285,7 @@ def n5NonGroup : LatinSquare 5 :=
     (fun c r₁ r₂ h =>
       (of_decide_eq_true (p := ∀ c r₁ r₂ : Fin 5, tbl r₁ c = tbl r₂ c → r₁ = r₂) rfl) c r₁ r₂ h)
 
-/-- The `15 × 15` heterogeneous bachelor-block witness (`blocks_15`). -/
+/-- The `3 × 3` array of order-5 constituent blocks (`blocks_15`: three `cyclicSquare 5` blocks and six `n5NonGroup` blocks; bachelor cells occur in the order-5 `n5NonGroup` squares when considered on their own) defining the `15 × 15` heterogeneous block extension `hetero15Witness`. -/
 def hetero15Blocks : Fin 3 → Fin 3 → LatinSquare 5
   | ⟨0, _⟩, ⟨1, _⟩ => cyclicSquare 5
   | ⟨1, _⟩, ⟨0, _⟩ => cyclicSquare 5
