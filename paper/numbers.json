@@ -1,0 +1,1505 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "s0_ls7mu_min",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "s0_single_flip_parity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n11",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n15",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n17",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n19",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z2_dichotomy_n21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f21_mate_covers_all_cells",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "hetero_15_product_formula",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z5_radius_tight",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z7_d9_all_internal_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_parity_sum_n1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_iso_sum_n1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_odd_no_zero_n1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_parity_sum_n2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_iso_sum_n2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_brualdi_stein_n2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_parity_sum_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_iso_sum_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_odd_no_zero_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_brualdi_stein_n3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_parity_sum_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_iso_sum_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_brualdi_stein_n4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_parity_sum_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_iso_sum_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_odd_no_zero_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_brualdi_stein_n5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_parity_sum_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_iso_sum_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_brualdi_stein_n6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_parity_sum_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_iso_sum_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_odd_no_zero_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "census_brualdi_stein_n7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n6_intercalate_len",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z8_no_full_partial7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "extremal_odd_positive",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n7_total_null_identities",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n7_onez_same_t",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z4_cg1_ordering",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "n6_all_gap_one",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z4_s9_cg1_witness_exceeds_two",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "z4_common_denom_strict",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "table_census": "$1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1 / 0$ & $0$ \\\\\n$2$ & $1$ & $1$ & $1$ & $2$ & $0$ & $1$ & $1$ & $0 / 1$ & $1$ \\\\\n$3$ & $1$ & $1$ & $1$ & $12$ & $3$ & $1$ & $3$ & $1 / 0$ & $0$ \\\\\n$4$ & $2$ & $2$ & $4$ & $576$ & $0\\text{--}8$ & $2$ & $3$ & $0 / 2$ & $1$ \\\\\n$5$ & $2$ & $2$ & $56$ & $161{,}280$ & $3\\text{--}15$ & $2$ & $5$ & $2 / 0$ & $1$ \\\\\n$6$ & $12$ & $22$ & $9408$ & $812{,}851{,}200$ & $0\\text{--}32$ & $4$ & $5$ & $0 / 12$ & $10$ \\\\\n$7$ & $147$ & $564$ & $16{,}942{,}080$ & $61{,}479{,}419{,}904{,}000$ & $3\\text{--}133$ & $36$ & $7$ & $90 / 57$ & $93$ \\\\",
+    "table_z2_dichotomy": "$1$ & $1$ & $1$ & $(0, 0, 1)$ & 1 / 1 \\\\\n$3$ & $3$ & $3$ & $(0, 0, 1)$ & 3 / 3 \\\\\n$5$ & $1$ & $3$ & $(2, 2, 3)$ & 3 / 3 \\\\\n$7$ & $3$ & $7$ & $(0, 0, 1)$ & 7 / 133 \\\\\n$9$ & $1$ & $5$ & $(4, 4, 5)$ & 5 / 158 \\\\\n$11$ & $3$ & $11$ & $(0, 0, 1)$ & 11 / 37{,}851 \\\\\n$13$ & $1$ & $7$ & $(6, 6, 7)$ & 7 / 52{,}865 \\\\\n$15$ & $3$ & $15$ & $(0, 0, 1)$ & -- \\\\\n$17$ & $1$ & $9$ & $(8, 8, 9)$ & -- \\\\\n$19$ & $3$ & $19$ & $(0, 0, 1)$ & -- \\\\\n$21$ & $1$ & $11$ & $(10, 10, 11)$ & -- \\\\",
+    "table_z4_hierarchy": "Integer optimum $\\nu(\\mathbb{Z}_4)$ & $3$ & Exact ($0$ full transversals) \\\\\n$\\mathrm{CG}_1(P_{\\mathrm{line}}(\\mathbb{Z}_4))$ direct $\\{\\tfrac{k}{4}\\}_{14}$ dual & $\\le 24/7$ & Dual gap reduction $\\Delta = 4/7$ \\\\\n$5$-clique $u=\\tfrac{1}{2}$ cut \\mbox{$S_{9} \\le 2$} over $P_{\\mathrm{clique}}(\\mathbb{Z}_4)$ & $\\le 32/9$ & Reduction $\\Delta = 4/9$; exact rank $2$ over $P_{\\mathrm{line}}$ ($27/13 > 2$ on $\\mathrm{CG}_1$) \\\\\nClique / Line LP \\mbox{$\\nu^*_{\\mathrm{clique}} = \\nu^*_{\\mathrm{line}}$} & $4$ & Uniform $1/4$ primal and $y_{\\ell}=1/3$ dual \\\\"
+  },
+  "values": {
+    "binom_9_3": {
+      "auxiliary": false,
+      "key": "binom_9_3",
+      "note": "C(9, 3) = 84 triples in S_9",
+      "ratio": null,
+      "raw": "84",
+      "tex": "84",
+      "word": "eighty-four"
+    },
+    "ext15_lifted_lb": {
+      "auxiliary": false,
+      "key": "ext15_lifted_lb",
+      "note": "Exact lifted block transversals at n=15",
+      "ratio": null,
+      "raw": "405",
+      "tex": "405",
+      "word": "four hundred five"
+    },
+    "ext15_ng5_t": {
+      "auxiliary": false,
+      "key": "ext15_ng5_t",
+      "note": "T(LS5nongrp)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "ext15_order": {
+      "auxiliary": false,
+      "key": "ext15_order",
+      "note": "Order 15 = 3 x 5 of the heterogeneous extension",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "ext15_outer_t": {
+      "auxiliary": false,
+      "key": "ext15_outer_t",
+      "note": "T(Z_3)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "ext15_per_outer": {
+      "auxiliary": false,
+      "key": "ext15_per_outer",
+      "note": "Lifted transversals per outer Z_3 transversal",
+      "ratio": null,
+      "raw": "135",
+      "tex": "135",
+      "word": "one hundred thirty-five"
+    },
+    "ext15_z5_t": {
+      "auxiliary": false,
+      "key": "ext15_z5_t",
+      "note": "T(Z_5)",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "f21_cells": {
+      "auxiliary": false,
+      "key": "f21_cells",
+      "note": "Total covered cells in F_21 mate",
+      "ratio": null,
+      "raw": "441",
+      "tex": "441",
+      "word": "four hundred forty-one"
+    },
+    "f21_intercalates": {
+      "auxiliary": false,
+      "key": "f21_intercalates",
+      "note": "Intercalate count of F_21",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "f21_mates": {
+      "auxiliary": true,
+      "key": "f21_mates",
+      "note": "Disjoint coset transversals in F_21",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "f21_order": {
+      "auxiliary": false,
+      "key": "f21_order",
+      "note": "Order of Frobenius group F_21",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "grid_7_cells": {
+      "auxiliary": false,
+      "key": "grid_7_cells",
+      "note": "7^2 = 49 cells of an order-7 Latin square",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "n11_wanless_t": {
+      "auxiliary": false,
+      "key": "n11_wanless_t",
+      "note": "T(LS11fewtrans)",
+      "ratio": null,
+      "raw": "778",
+      "tex": "778",
+      "word": "seven hundred seventy-eight"
+    },
+    "n13_bean_t": {
+      "auxiliary": false,
+      "key": "n13_bean_t",
+      "note": "T(Bean order-13 witness)",
+      "ratio": null,
+      "raw": "11744",
+      "tex": "11{,}744",
+      "word": "eleven thousand seven hundred forty-four"
+    },
+    "n6_bach_iso": {
+      "auxiliary": true,
+      "key": "n6_bach_iso",
+      "note": "Order-6 isotopy classes with bachelor cells",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "n6_bach_main": {
+      "auxiliary": true,
+      "key": "n6_bach_main",
+      "note": "Order-6 main classes with bachelor cells",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "n6_distinct_t": {
+      "auxiliary": true,
+      "key": "n6_distinct_t",
+      "note": "Distinct T values at order 6",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "n6_int_nu": {
+      "auxiliary": false,
+      "key": "n6_int_nu",
+      "note": "Integer nu on T=0 order-6 squares",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "n6_iso": {
+      "auxiliary": false,
+      "key": "n6_iso",
+      "note": "Order-6 isotopy classes",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "n6_labeled": {
+      "auxiliary": true,
+      "key": "n6_labeled",
+      "note": "Labeled order-6 Latin squares",
+      "ratio": null,
+      "raw": "812851200",
+      "tex": "812{,}851{,}200",
+      "word": null
+    },
+    "n6_lp_opt": {
+      "auxiliary": false,
+      "key": "n6_lp_opt",
+      "note": "LP optimum nu*_clique on T=0 order-6 squares",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "n6_main": {
+      "auxiliary": false,
+      "key": "n6_main",
+      "note": "Order-6 main classes",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n6_max_bach": {
+      "auxiliary": true,
+      "key": "n6_max_bach",
+      "note": "Max bachelor cells at order 6",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "n6_reduced": {
+      "auxiliary": true,
+      "key": "n6_reduced",
+      "note": "Reduced order-6 Latin squares",
+      "ratio": null,
+      "raw": "9408",
+      "tex": "9408",
+      "word": "nine thousand four hundred eight"
+    },
+    "n6_t_max": {
+      "auxiliary": true,
+      "key": "n6_t_max",
+      "note": "Maximum T among order-6 squares",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "n6_zero_interc_0": {
+      "auxiliary": false,
+      "key": "n6_zero_interc_0",
+      "note": "Intercalate count #0 of T=0 order-6 classes",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "n6_zero_interc_1": {
+      "auxiliary": false,
+      "key": "n6_zero_interc_1",
+      "note": "Intercalate count #1 of T=0 order-6 classes",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "n6_zero_interc_2": {
+      "auxiliary": false,
+      "key": "n6_zero_interc_2",
+      "note": "Intercalate count #2 of T=0 order-6 classes",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "n6_zero_interc_3": {
+      "auxiliary": false,
+      "key": "n6_zero_interc_3",
+      "note": "Intercalate count #3 of T=0 order-6 classes",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "n6_zero_interc_4": {
+      "auxiliary": false,
+      "key": "n6_zero_interc_4",
+      "note": "Intercalate count #4 of T=0 order-6 classes",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "n6_zero_interc_5": {
+      "auxiliary": false,
+      "key": "n6_zero_interc_5",
+      "note": "Intercalate count #5 of T=0 order-6 classes",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "n6_zero_main": {
+      "auxiliary": false,
+      "key": "n6_zero_main",
+      "note": "Transversal-free order-6 main classes",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "n7_bach_iso": {
+      "auxiliary": false,
+      "key": "n7_bach_iso",
+      "note": "Order-7 bachelor isotopy classes",
+      "ratio": null,
+      "raw": "391",
+      "tex": "391",
+      "word": "three hundred ninety-one"
+    },
+    "n7_bach_main": {
+      "auxiliary": false,
+      "key": "n7_bach_main",
+      "note": "Order-7 bachelor main classes",
+      "ratio": null,
+      "raw": "93",
+      "tex": "93",
+      "word": "ninety-three"
+    },
+    "n7_distinct_t": {
+      "auxiliary": false,
+      "key": "n7_distinct_t",
+      "note": "Distinct T values at order 7",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "n7_even_distinct": {
+      "auxiliary": true,
+      "key": "n7_even_distinct",
+      "note": "Distinct even T counts at order 7",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "n7_even_iso": {
+      "auxiliary": false,
+      "key": "n7_even_iso",
+      "note": "Order-7 isotopy classes with even T",
+      "ratio": null,
+      "raw": "233",
+      "tex": "233",
+      "word": "two hundred thirty-three"
+    },
+    "n7_even_main": {
+      "auxiliary": false,
+      "key": "n7_even_main",
+      "note": "Order-7 main classes with even T",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "n7_iso": {
+      "auxiliary": false,
+      "key": "n7_iso",
+      "note": "Order-7 isotopy classes",
+      "ratio": null,
+      "raw": "564",
+      "tex": "564",
+      "word": "five hundred sixty-four"
+    },
+    "n7_labeled": {
+      "auxiliary": false,
+      "key": "n7_labeled",
+      "note": "Labeled order-7 Latin squares",
+      "ratio": null,
+      "raw": "61479419904000",
+      "tex": "61{,}479{,}419{,}904{,}000",
+      "word": null
+    },
+    "n7_main": {
+      "auxiliary": false,
+      "key": "n7_main",
+      "note": "Order-7 main classes",
+      "ratio": null,
+      "raw": "147",
+      "tex": "147",
+      "word": "one hundred forty-seven"
+    },
+    "n7_max_bach": {
+      "auxiliary": false,
+      "key": "n7_max_bach",
+      "note": "Max bachelor cells in an order-7 main class",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "n7_min_even_t": {
+      "auxiliary": false,
+      "key": "n7_min_even_t",
+      "note": "Minimum even T at order 7",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n7_odd_iso": {
+      "auxiliary": false,
+      "key": "n7_odd_iso",
+      "note": "Order-7 isotopy classes with odd T",
+      "ratio": null,
+      "raw": "331",
+      "tex": "331",
+      "word": "three hundred thirty-one"
+    },
+    "n7_odd_main": {
+      "auxiliary": false,
+      "key": "n7_odd_main",
+      "note": "Order-7 main classes with odd T",
+      "ratio": null,
+      "raw": "90",
+      "tex": "90",
+      "word": "ninety"
+    },
+    "n7_one_zero_main": {
+      "auxiliary": false,
+      "key": "n7_one_zero_main",
+      "note": "Order-7 main classes with exactly 1 signed sum 0",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "n7_onez_0_s1": {
+      "auxiliary": false,
+      "key": "n7_onez_0_s1",
+      "note": "Smaller nonzero |S| of single-zero n=7 class 0",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "n7_onez_0_s2": {
+      "auxiliary": false,
+      "key": "n7_onez_0_s2",
+      "note": "Larger nonzero |S| of single-zero n=7 class 0",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "n7_onez_0_t": {
+      "auxiliary": true,
+      "key": "n7_onez_0_t",
+      "note": "T of single-zero n=7 class 0",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "n7_onez_1_s1": {
+      "auxiliary": false,
+      "key": "n7_onez_1_s1",
+      "note": "Smaller nonzero |S| of single-zero n=7 class 1",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "n7_onez_1_s2": {
+      "auxiliary": false,
+      "key": "n7_onez_1_s2",
+      "note": "Larger nonzero |S| of single-zero n=7 class 1",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "n7_onez_1_t": {
+      "auxiliary": true,
+      "key": "n7_onez_1_t",
+      "note": "T of single-zero n=7 class 1",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "n7_onez_common_t": {
+      "auxiliary": false,
+      "key": "n7_onez_common_t",
+      "note": "Common T of both single-zero n=7 classes",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "n7_reduced": {
+      "auxiliary": false,
+      "key": "n7_reduced",
+      "note": "Reduced order-7 Latin squares",
+      "ratio": null,
+      "raw": "16942080",
+      "tex": "16{,}942{,}080",
+      "word": null
+    },
+    "n7_t_max": {
+      "auxiliary": false,
+      "key": "n7_t_max",
+      "note": "Maximum T among order-7 squares",
+      "ratio": null,
+      "raw": "133",
+      "tex": "133",
+      "word": "one hundred thirty-three"
+    },
+    "n7_t_min": {
+      "auxiliary": false,
+      "key": "n7_t_min",
+      "note": "Minimum T among order-7 squares",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "n7_three_zero_main": {
+      "auxiliary": false,
+      "key": "n7_three_zero_main",
+      "note": "Order-7 main classes with all 3 signed sums 0",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "n7_two_zero_main": {
+      "auxiliary": false,
+      "key": "n7_two_zero_main",
+      "note": "Order-7 main classes with exactly 2 signed sums 0",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "n7_wit16_bach": {
+      "auxiliary": false,
+      "key": "n7_wit16_bach",
+      "note": "Bachelor cells of T=16 total sign-null witness",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "n7_wit16_interc": {
+      "auxiliary": false,
+      "key": "n7_wit16_interc",
+      "note": "Intercalates of T=16 total sign-null witness",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "n7_wit16_quad": {
+      "auxiliary": false,
+      "key": "n7_wit16_quad",
+      "note": "Common quadrant size of T=16 total sign-null witness",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "n7_wit16_rows": {
+      "auxiliary": false,
+      "key": "n7_wit16_rows",
+      "note": "Compact row encoding of W16 total sign-null witness",
+      "ratio": null,
+      "raw": "0123456; 1234560; 2015643; 3546201; 4602315; 5460132; 6351024",
+      "tex": "\\texttt{0123456;\\allowbreak{} 1234560;\\allowbreak{} 2015643;\\allowbreak{} 3546201;\\allowbreak{} 4602315;\\allowbreak{} 5460132;\\allowbreak{} 6351024}",
+      "word": null
+    },
+    "n7_wit16_t": {
+      "auxiliary": false,
+      "key": "n7_wit16_t",
+      "note": "Transversals of total sign-null witness 2",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "n7_wit24_bach": {
+      "auxiliary": false,
+      "key": "n7_wit24_bach",
+      "note": "Bachelor cells of T=24 total sign-null witness",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "n7_wit24_interc": {
+      "auxiliary": false,
+      "key": "n7_wit24_interc",
+      "note": "Intercalates of T=24 total sign-null witness",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "n7_wit24_quad": {
+      "auxiliary": false,
+      "key": "n7_wit24_quad",
+      "note": "Common quadrant size of T=24 total sign-null witness",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "n7_wit24_rows": {
+      "auxiliary": false,
+      "key": "n7_wit24_rows",
+      "note": "Compact row encoding of W24 total sign-null witness",
+      "ratio": null,
+      "raw": "0123456; 1234560; 2015634; 3462105; 4651023; 5306241; 6540312",
+      "tex": "\\texttt{0123456;\\allowbreak{} 1234560;\\allowbreak{} 2015634;\\allowbreak{} 3462105;\\allowbreak{} 4651023;\\allowbreak{} 5306241;\\allowbreak{} 6540312}",
+      "word": null
+    },
+    "n7_wit24_t": {
+      "auxiliary": false,
+      "key": "n7_wit24_t",
+      "note": "Transversals of total sign-null witness 1",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "n7_zero_main": {
+      "auxiliary": false,
+      "key": "n7_zero_main",
+      "note": "Transversal-free order-7 main classes",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "n9_wanless_rows": {
+      "auxiliary": false,
+      "key": "n9_wanless_rows",
+      "note": "Compact row encoding of LS9fewtrans (order 9, T=68)",
+      "ratio": null,
+      "raw": "102567843; 021438567; 210384675; 843210756; 735146082; 368725401; 476851230; 587603124; 654072318",
+      "tex": "\\texttt{102567843}; \\texttt{021438567}; \\texttt{210384675}; \\texttt{843210756}; \\texttt{735146082}; \\texttt{368725401}; \\texttt{476851230}; \\texttt{587603124}; \\texttt{654072318}",
+      "word": null
+    },
+    "n9_wanless_t": {
+      "auxiliary": false,
+      "key": "n9_wanless_t",
+      "note": "T(LS9fewtrans)",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "perm_5_fact": {
+      "auxiliary": false,
+      "key": "perm_5_fact",
+      "note": "5! = 120 permutations checked at order 5",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "perm_7_fact": {
+      "auxiliary": false,
+      "key": "perm_7_fact",
+      "note": "7! = 5040 permutations checked at order 7",
+      "ratio": null,
+      "raw": "5040",
+      "tex": "5040",
+      "word": "five thousand forty"
+    },
+    "s0_ls7mu_bach": {
+      "auxiliary": false,
+      "key": "s0_ls7mu_bach",
+      "note": "Bachelor cells of LS7mu",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "s0_ls7mu_one_flip_t": {
+      "auxiliary": false,
+      "key": "s0_ls7mu_one_flip_t",
+      "note": "T after one switch in LS7mu",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "s0_ls7mu_t": {
+      "auxiliary": false,
+      "key": "s0_ls7mu_t",
+      "note": "T(LS7mu)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "s0_ls7mu_two_flips_t": {
+      "auxiliary": false,
+      "key": "s0_ls7mu_two_flips_t",
+      "note": "T after two switches in LS7mu",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "s0_ng5_bach": {
+      "auxiliary": false,
+      "key": "s0_ng5_bach",
+      "note": "Bachelor cells in LS5nongrp",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "s0_ng5_t": {
+      "auxiliary": true,
+      "key": "s0_ng5_t",
+      "note": "T(LS5nongrp)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "s0_v4_t": {
+      "auxiliary": false,
+      "key": "s0_v4_t",
+      "note": "T(V_4)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "s0_z3_t": {
+      "auxiliary": true,
+      "key": "s0_z3_t",
+      "note": "T(Z_3)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "s0_z4_t": {
+      "auxiliary": true,
+      "key": "s0_z4_t",
+      "note": "T(Z_4)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "s0_z5_t": {
+      "auxiliary": true,
+      "key": "s0_z5_t",
+      "note": "T(Z_5)",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "z2_check_max_n": {
+      "auxiliary": false,
+      "key": "z2_check_max_n",
+      "note": "Max odd order checked by IP",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "z2_def_seq": {
+      "auxiliary": false,
+      "key": "z2_def_seq",
+      "note": "Closed-form minZ2Defect sequence on 1..21",
+      "ratio": null,
+      "raw": "1, 3, 3, 7, 5, 11, 7, 15, 9, 19, 11",
+      "tex": "1, 3, 3, 7, 5, 11, 7, 15, 9, 19, 11",
+      "word": null
+    },
+    "z2_rows_checked": {
+      "auxiliary": true,
+      "key": "z2_rows_checked",
+      "note": "Number of odd orders verified in Z_2 dichotomy",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "z2_wit_n11_t": {
+      "auxiliary": true,
+      "key": "z2_wit_n11_t",
+      "note": "Transversal count of Konig Z_2-defect witness at n=11",
+      "ratio": null,
+      "raw": "37851",
+      "tex": "37{,}851",
+      "word": "thirty-seven thousand eight hundred fifty-one"
+    },
+    "z2_wit_n13_t": {
+      "auxiliary": true,
+      "key": "z2_wit_n13_t",
+      "note": "Transversal count of Konig Z_2-defect witness at n=13",
+      "ratio": null,
+      "raw": "52865",
+      "tex": "52{,}865",
+      "word": "fifty-two thousand eight hundred sixty-five"
+    },
+    "z2_wit_n1_t": {
+      "auxiliary": true,
+      "key": "z2_wit_n1_t",
+      "note": "Transversal count of Konig Z_2-defect witness at n=1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "z2_wit_n3_t": {
+      "auxiliary": true,
+      "key": "z2_wit_n3_t",
+      "note": "Transversal count of Konig Z_2-defect witness at n=3",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "z2_wit_n5_t": {
+      "auxiliary": true,
+      "key": "z2_wit_n5_t",
+      "note": "Transversal count of Konig Z_2-defect witness at n=5",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "z2_wit_n7_d": {
+      "auxiliary": true,
+      "key": "z2_wit_n7_d",
+      "note": "Defect of Konig witness at n=7",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "z2_wit_n7_t": {
+      "auxiliary": true,
+      "key": "z2_wit_n7_t",
+      "note": "Transversal count of Konig Z_2-defect witness at n=7",
+      "ratio": null,
+      "raw": "133",
+      "tex": "133",
+      "word": "one hundred thirty-three"
+    },
+    "z2_wit_n9_d": {
+      "auxiliary": true,
+      "key": "z2_wit_n9_d",
+      "note": "Defect of Konig witness at n=9",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "z2_wit_n9_t": {
+      "auxiliary": true,
+      "key": "z2_wit_n9_t",
+      "note": "Transversal count of Konig Z_2-defect witness at n=9",
+      "ratio": null,
+      "raw": "158",
+      "tex": "158",
+      "word": "one hundred fifty-eight"
+    },
+    "z2_wit_n9_t_main": {
+      "auxiliary": true,
+      "key": "z2_wit_n9_t_main",
+      "note": "Transversals of Konig witness at n=9",
+      "ratio": null,
+      "raw": "158",
+      "tex": "158",
+      "word": "one hundred fifty-eight"
+    },
+    "z2_witness_max_n": {
+      "auxiliary": false,
+      "key": "z2_witness_max_n",
+      "note": "Max odd order with Konig transversal witness",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "z4_grid_cells": {
+      "auxiliary": false,
+      "key": "z4_grid_cells",
+      "note": "4^2 = 16 cells of Z_4",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "z4_half_s9_sum": {
+      "auxiliary": false,
+      "key": "z4_half_s9_sum",
+      "note": "Sum of z4HalfWitness over S_9",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "z4_int_nu": {
+      "auxiliary": false,
+      "key": "z4_int_nu",
+      "note": "Integer max partial transversal nu(Z_4)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "z4_lp_gap": {
+      "auxiliary": false,
+      "key": "z4_lp_gap",
+      "note": "LP integrality gap on Z_4",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "z4_lp_opt": {
+      "auxiliary": false,
+      "key": "z4_lp_opt",
+      "note": "LP optimum nu*_line(Z_4) = nu*_clique(Z_4)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "z4_no_cut_max": {
+      "auxiliary": false,
+      "key": "z4_no_cut_max",
+      "note": "Max 0-1 support size checked with no cut < n/4",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "z4_num_lines": {
+      "auxiliary": true,
+      "key": "z4_num_lines",
+      "note": "3 x 4 = 12 lines of P_line(Z_4)",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "z4_ord_lp_63_expr": {
+      "auxiliary": false,
+      "key": "z4_ord_lp_63_expr",
+      "note": "252/63 unreduced",
+      "ratio": "252/63",
+      "raw": "252/63",
+      "tex": "252/63",
+      "word": null
+    },
+    "z4_ord_pclique_63_expr": {
+      "auxiliary": false,
+      "key": "z4_ord_pclique_63_expr",
+      "note": "224/63 unreduced",
+      "ratio": "224/63",
+      "raw": "224/63",
+      "tex": "224/63",
+      "word": null
+    },
+    "z4_ord_pline_63_expr": {
+      "auxiliary": false,
+      "key": "z4_ord_pline_63_expr",
+      "note": "216/63 unreduced",
+      "ratio": "216/63",
+      "raw": "216/63",
+      "tex": "216/63",
+      "word": null
+    },
+    "z4_pclique_32": {
+      "auxiliary": false,
+      "key": "z4_pclique_32",
+      "note": "Orbit aggregate RHS 16 * 2 = 32",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "z4_pclique_bound": {
+      "auxiliary": false,
+      "key": "z4_pclique_bound",
+      "note": "CG1 dual upper bound 32/9 from S_9 over P_clique(Z_4)",
+      "ratio": "32/9",
+      "raw": "32/9",
+      "tex": "32/9",
+      "word": null
+    },
+    "z4_pclique_floor": {
+      "auxiliary": false,
+      "key": "z4_pclique_floor",
+      "note": "Floored RHS of S_9 cut",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "z4_pclique_raw_ratio": {
+      "auxiliary": false,
+      "key": "z4_pclique_raw_ratio",
+      "note": "Raw 5-clique multiplier RHS 5/2 for S_9",
+      "ratio": "5/2",
+      "raw": "5/2",
+      "tex": "5/2",
+      "word": null
+    },
+    "z4_pline_48": {
+      "auxiliary": false,
+      "key": "z4_pline_48",
+      "note": "Orbit aggregate RHS 16 * 3 = 48",
+      "ratio": null,
+      "raw": "48",
+      "tex": "48",
+      "word": "forty-eight"
+    },
+    "z4_pline_bound": {
+      "auxiliary": false,
+      "key": "z4_pline_bound",
+      "note": "CG1 dual upper bound 24/7 over P_line(Z_4)",
+      "ratio": "24/7",
+      "raw": "24/7",
+      "tex": "24/7",
+      "word": null
+    },
+    "z4_pline_cell_wt": {
+      "auxiliary": false,
+      "key": "z4_pline_cell_wt",
+      "note": "Primal cell value 3/14 achieving cut sum 3 and total 24/7",
+      "ratio": "3/14",
+      "raw": "3/14",
+      "tex": "3/14",
+      "word": null
+    },
+    "z4_pline_dual_mult": {
+      "auxiliary": false,
+      "key": "z4_pline_dual_mult",
+      "note": "Normalized dual multiplier 1/14 per translated P_line cut",
+      "ratio": "1/14",
+      "raw": "1/14",
+      "tex": "1/14",
+      "word": null
+    },
+    "z4_pline_floor": {
+      "auxiliary": false,
+      "key": "z4_pline_floor",
+      "note": "Floored RHS of direct P_line CG1 cut",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "z4_pline_raw_ratio": {
+      "auxiliary": false,
+      "key": "z4_pline_raw_ratio",
+      "note": "Raw P_line multiplier RHS 15/4",
+      "ratio": "15/4",
+      "raw": "15/4",
+      "tex": "15/4",
+      "word": null
+    },
+    "z4_pline_wt_sum": {
+      "auxiliary": false,
+      "key": "z4_pline_wt_sum",
+      "note": "Weight sum of direct P_line CG1 cut",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "z4_s9_card": {
+      "auxiliary": false,
+      "key": "z4_s9_card",
+      "note": "Cardinality |S_9|",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "z4_s9_cg1_denom": {
+      "auxiliary": false,
+      "key": "z4_s9_cg1_denom",
+      "note": "Convex combination denominator 1 + |E| = 13 for S_9 CG1 witness",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "z4_s9_cg1_sum": {
+      "auxiliary": false,
+      "key": "z4_s9_cg1_sum",
+      "note": "Sum 27/13 > 2 of S_9 CG1 witness over S_9",
+      "ratio": "27/13",
+      "raw": "27/13",
+      "tex": "27/13",
+      "word": null
+    },
+    "z4_s9_cg1_val_rem": {
+      "auxiliary": false,
+      "key": "z4_s9_cg1_val_rem",
+      "note": "Coordinate value 2/13 of S_9 CG1 witness on {(0,0),(0,2),(2,0)}",
+      "ratio": "2/13",
+      "raw": "2/13",
+      "tex": "2/13",
+      "word": null
+    },
+    "z4_s9_cg1_val_w6": {
+      "auxiliary": false,
+      "key": "z4_s9_cg1_val_w6",
+      "note": "Coordinate value 7/26 of S_9 CG1 witness on Q_4 union Q_5",
+      "ratio": "7/26",
+      "raw": "7/26",
+      "tex": "7/26",
+      "word": null
+    },
+    "z4_s9_cover": {
+      "auxiliary": false,
+      "key": "z4_s9_cover",
+      "note": "Translate cover multiplicity of S_9 on Z_4",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "z4_s9_edge_count": {
+      "auxiliary": false,
+      "key": "z4_s9_edge_count",
+      "note": "Number of non-conflicting cell pairs E inside S_9",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "z4_s9_nu": {
+      "auxiliary": false,
+      "key": "z4_s9_nu",
+      "note": "Maximum partial transversal size inside S_9",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "z4_s9_uniform_ratio": {
+      "auxiliary": false,
+      "key": "z4_s9_uniform_ratio",
+      "note": "Uniform primal LHS 9/4 on S_9",
+      "ratio": "9/4",
+      "raw": "9/4",
+      "tex": "9/4",
+      "word": null
+    },
+    "z4_tri_raw_ratio": {
+      "auxiliary": false,
+      "key": "z4_tri_raw_ratio",
+      "note": "Raw triangle multiplier RHS 3/2",
+      "ratio": "3/2",
+      "raw": "3/2",
+      "tex": "3/2",
+      "word": null
+    },
+    "z5_d_min": {
+      "auxiliary": false,
+      "key": "z5_d_min",
+      "note": "Minimum reduced Hamming distance around Z_5",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "z5_d_off_trade": {
+      "auxiliary": false,
+      "key": "z5_d_off_trade",
+      "note": "Min reduced Z_5 distance with 5 | S_cs^(0,0)",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "z7_d9_common_t": {
+      "auxiliary": false,
+      "key": "z7_d9_common_t",
+      "note": "Common transversal count T of all reduced d=9 Z_7 perturbations",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "z7_d9_count": {
+      "auxiliary": false,
+      "key": "z7_d9_count",
+      "note": "Count of reduced d=9 Z_7 perturbations",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "z7_d9_internal_zero": {
+      "auxiliary": true,
+      "key": "z7_d9_internal_zero",
+      "note": "Count of d=9 trades with internal zero cofactor mod 7",
+      "ratio": null,
+      "raw": "66",
+      "tex": "66",
+      "word": "sixty-six"
+    },
+    "z7_d_min": {
+      "auxiliary": false,
+      "key": "z7_d_min",
+      "note": "Minimum reduced Hamming distance around Z_7",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "z7_d_off_trade": {
+      "auxiliary": false,
+      "key": "z7_d_off_trade",
+      "note": "Min reduced Z_7 distance with 7 | S_cs^(0,0)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "z7_d_unred_on_trade": {
+      "auxiliary": false,
+      "key": "z7_d_unred_on_trade",
+      "note": "Unreduced Z_7 Hamming distance of translated zero-cofactor square",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "z8_part": {
+      "auxiliary": false,
+      "key": "z8_part",
+      "note": "Maximum partial transversal in Z_8",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "z8_t": {
+      "auxiliary": false,
+      "key": "z8_t",
+      "note": "T(Z_8)",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    }
+  }
+}
