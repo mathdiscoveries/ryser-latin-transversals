@@ -143,7 +143,7 @@ def make_discovery_architecture(out_dir: Path) -> None:
     box(
         1.55, 3.55, 6.9, 0.75,
         r'Ryser Odd-Order Transversal Problem (Open for Odd $n \geq 11$)',
-        'Conjecture: every odd-order Latin square satisfies $T(L) \\geq 1$ (even orders fail: $T(\\mathbb{Z}_{2k}) = 0$).\nWhich algebraic, trade, parity, and polyhedral walls block standard proof routes?',
+        'Conjecture: every odd-order Latin square satisfies $T(L) \\geq 1$ (even orders fail: $T(\\mathbb{Z}_{2k}) = 0$ for $k \\geq 1$).\nWhich algebraic, trade, parity, and polyhedral walls block standard proof routes?',
         NAVY, bg='#EEF3F9', title_fs=7.5, body_fs=6.3,
     )
 

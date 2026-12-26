@@ -4,10 +4,11 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computation script for Ryser's transversal manuscript. | not named in the text | 37 s |
-| `paper/figures/make_figures.py` | Generate publication-quality 300-DPI figures for the manuscript. | not named in the text | 22 s |
+| `paper/compute.py` | Hermetic exact computation script for Ryser's transversal manuscript. | not named in the text | 41 s |
+| `paper/figures/make_figures.py` | Generate publication-quality 300-DPI figures for the manuscript. | not named in the text | 2 s |
+| `paper/ouropen_emit.py` | Zero-dependency value emitter for hermetic `compute.py` scripts. | not named in the text | used by `compute.py` |
 | `paper/verifiers/__init__.py` | Self-contained exact combinatorial and polyhedral verifiers. | not named in the text | not run for this page |
-| `paper/verifiers/ryser_certificates.py` | Self-contained zero-float certificates for Ryser's transversal problem. | Sections 2, 9 | 1 s |
+| `paper/verifiers/ryser_certificates.py` | Self-contained zero-float certificates for Ryser's transversal problem. | Sections 2, 9 | used by `compute.py` |
 
 ## What rests on a program
 
@@ -16,17 +17,9 @@ The paper's list of its claims ties no statement to a program.
 ## How to run
 
 Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
-They need Python 3 and matplotlib, numpy, verifiers.
+They need Python 3 and matplotlib, numpy.
 
-## Which statement rests on which program
-
-The classification of all Latin squares of orders 1 to 7 up to symmetry (Section 9 of the paper, with 147 main classes and 564 isotopy classes at order 7, and the numbers of classes without a transversal) rests on `verifiers/ryser_certificates.py`; `compute.py` calls it and writes the paper's numbers.
-
-## What was run again
-
-On 25 December 2026 both programs ran again, on two machines, and all numbers were equal to the recorded ones.
-
-These files belong to the edition 2026-12-12-v5 of the paper.
+These files belong to the edition 2026-12-26-v6 of the paper.
 
 ## Checksums
 
