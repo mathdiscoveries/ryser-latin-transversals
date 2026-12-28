@@ -111,7 +111,7 @@ sources:
     location: "https://zbmath.org/1046.05015"
     relationship: independently-proves
     author_endorsement: n/a
-    note: "Bull. Inst. Combin. Appl. 38 (2003), 11-18. Exact smallest Latin trade sizes in cyclic Latin squares Z_5 (d = 8) and Z_7 (d = 9), re-certified in pure Lean kernel alongside the Z_7 distance-9 trade classification and cofactor-vanishing radii."
+    note: "Bull. Inst. Combin. Appl. 38 (2003), 11-18. Gives another proof of the lower bound of Drápal and Kepka, logarithmic in the smallest prime divisor of n, for the size of a Latin trade in the cyclic square (abstract read). The minimum sizes at Z_5 (d = 8) and Z_7 (d = 9) are proved in this package, alongside the Z_7 distance-9 trade classification and cofactor-vanishing radii."
   - title: "The number of transversals in a Latin square"
     authors:
       - "Brendan D. McKay"
@@ -207,7 +207,7 @@ sources:
     id: "doi:10.2140/pjm.1955.5.541"
     type: paper
     location: "https://doi.org/10.2140/pjm.1955.5.541"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
     note: "Pacific Journal of Mathematics 5 (1955), 541-549. Foundational theory of complete mappings (orthogonal mates) of finite groups, establishing that every odd-order group (including non-abelian odd-order groups) admits a complete mapping and posing the Hall-Paige conjecture (later resolved by Wilcox 2009, Evans 2009, and Bray-Cai-Cameron-Spiga-Zhang 2019); our formalization independently re-proves the odd-order group mate theorem in Lean and builds constructive heterogeneous block-extension and Frobenius-group witnesses on top of it."
   - title: "All group-based latin squares possess near transversals"
@@ -257,7 +257,7 @@ sources:
     location: "https://doi.org/10.1137/090773751"
     relationship: background
     author_endorsement: n/a
-    note: "SIAM J. Discrete Math. 24 (2010), 394-399. Contextual background (metadata and abstract checked) on signed transversal sums for primes minus one via polynomial congruences."
+    note: "SIAM J. Discrete Math. 24 (2010), 394-399. Contextual background (metadata and abstract checked) proving, by a formula for a hyperdeterminant, that the numbers of even and odd Latin squares of order p - 1 differ."
   - title: "How not to prove the Alon-Tarsi conjecture"
     authors:
       - "D. S. Stones"
@@ -267,7 +267,7 @@ sources:
     location: "https://doi.org/10.1215/00277630-1543769"
     relationship: background
     author_endorsement: n/a
-    note: "Nagoya Math. J. 205 (2012), 1-24. Contextual background (metadata and abstract checked) on limitations of naive signed transversal arguments."
+    note: "Nagoya Math. J. 205 (2012), 1-24. Contextual background (metadata and abstract checked) on congruences for the numbers of even and odd Latin squares that keep Drisko's method from extending."
   - title: "Enumeration of MOLS of small order"
     authors:
       - "J. Egan"
@@ -287,7 +287,7 @@ sources:
     location: "https://doi.org/10.37236/6481"
     relationship: background
     author_endorsement: n/a
-    note: "Electron. J. Combin. 24(1) (2017), P1.45. Contextual background (metadata and abstract checked) on constructions of even-order Latin squares with zero transversals."
+    note: "Electron. J. Combin. 24(2) (2017), P2.45. Contextual background (metadata and abstract checked) on constructions of even-order Latin squares with zero transversals."
   - title: "What did Ryser Conjecture?"
     authors:
       - "D. Best"
@@ -457,14 +457,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "All 5 of 5 structural theorem families and 70 of 70 compared theorems (70/73 total claims) are proved unconditionally in pure-kernel Lean 4, including the concrete order-9 witness LS9fewtrans with certified exact count T = 68 (class-wide order-9 minimality is cited from McKay-McLeod-Wanless 2006 and not proved in Lean). Three large-scale finite computational censuses (complete 1 <= n <= 7 orbit-stabilizer enumeration of 166 main / 593 isotopy classes across orders 1..7, including 16,942,080 reduced / 147 main classes at n = 7; uniqueness of the 2 total-null classes across all 147 order-7 main classes; and large-order MITM DP counts at n = 11, 13) are classified written / external_compute_scale in the companion preprint trust boundary and supported by the bundled zero-float Python verifier certificates/m1_verify.py (with certificates/charter_check.py and receipt certificates/m1_receipt.json, SHA-256 ac62b223ba563034b5f9f5933f843e660803cce2c212990c85a4d8135c55b1d7) alongside the companion verifier at https://mathdiscoveries.org/results/ryser-latin-transversals, as documented in BARRIERS.md. Ryser's Conjecture for general odd orders remains open."
