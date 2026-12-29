@@ -56,7 +56,7 @@ sources:
     type: paper
     relationship: independently-proves
     author_endorsement: n/a
-    note: "Classical obstruction to transversals on even cyclic Latin squares Z_{2k}, independently proved in cyclicSquare_even_no_transversal."
+    note: "Classical obstruction to transversals on even cyclic Latin squares Z_{2k} (k >= 1), independently proved in cyclicSquare_even_no_transversal."
   - title: "A note on finite abelian groups"
     authors:
       - "Lowell J. Paige"
@@ -102,14 +102,14 @@ sources:
     location: "https://zbmath.org/0697.05018"
     relationship: background
     author_endorsement: n/a
-    note: "Comment. Math. Univ. Carolin. 30 (1989), 621-626. Contextual background on early lower bounds for Hamming distances between distinct group tables and cyclic Latin squares; this package certifies the concrete cyclic trade radii at orders 5 and 7 (d_min(Z_5) = 8, d_min(Z_7) = 9) alongside the general d < 2n translation reduction."
+    note: "Comment. Math. Univ. Carolin. 30 (1989), 621-626. Contextual background: lower bound e ln p + 3 for the Hamming distance from the table of a finite cyclic group of odd order n >= 3 to any other Latin square, where p is the least prime divisor of n (review read); this package certifies the concrete cyclic trade radii at orders 5 and 7 (d_min(Z_5) = 8, d_min(Z_7) = 9) alongside the general d < 2n translation reduction."
   - title: "The size of the smallest Latin trade in a back circulant Latin square"
     authors:
       - "Nicholas J. Cavenagh"
     id: "Zbl 1046.05015"
     type: paper
     location: "https://zbmath.org/1046.05015"
-    relationship: independently-proves
+    relationship: background
     author_endorsement: n/a
     note: "Bull. Inst. Combin. Appl. 38 (2003), 11-18. Gives another proof of the lower bound of Drápal and Kepka, logarithmic in the smallest prime divisor of n, for the size of a Latin trade in the cyclic square (abstract read). The minimum sizes at Z_5 (d = 8) and Z_7 (d = 9) are proved in this package, alongside the Z_7 distance-9 trade classification and cofactor-vanishing radii."
   - title: "The number of transversals in a Latin square"
@@ -239,7 +239,7 @@ sources:
     location: "https://doi.org/10.1016/0024-3795(90)90378-p"
     relationship: background
     author_endorsement: n/a
-    note: "Linear Algebra Appl. 131 (1990), 125-129. Contextual background (metadata and abstract checked) proving that every even-order Latin square has an even number of transversals."
+    note: "Linear Algebra Appl. 131 (1990), 125-129. Contextual background (metadata and abstract checked) proving that every Latin square of positive even order has an even number of transversals."
   - title: "On the Number of Even and Odd Latin Squares of Order p+1"
     authors:
       - "A. A. Drisko"
