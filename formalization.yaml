@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvátal–Gomory Bounds"
+  name: "Ryser Latin Transversals: Mod-4 Z_2-Defect Law & Order-7 Sign Wall"
   description: >-
     A transversal of an order-n Latin square picks n cells covering each row,
     column, and symbol once; Ryser's odd-order transversal conjecture remains open.
@@ -32,7 +32,7 @@ classification:
   msc2020: ["05B15", "05C70", "52B12", "20D60"]
 
 sources:
-  - title: "Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvátal–Gomory Bounds"
+  - title: "Ryser Latin Transversals: Mod-4 Z_2-Defect Law & Order-7 Sign Wall"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25120673"

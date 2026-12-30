@@ -1,4 +1,4 @@
-# Ryser's Odd-Order Transversals: Mod-4 Z_2-Defect Dichotomy, Group Mates, Order-7 Sign-Nullity Wall, and Chvátal–Gomory Bounds
+# Ryser Latin Transversals: Mod-4 Z_2-Defect Law & Order-7 Sign Wall
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
