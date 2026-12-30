@@ -4,22 +4,20 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computation script for Ryser's transversal manuscript. | not named in the text | 40 s |
+| `paper/compute.py` | Hermetic exact computation script for Ryser's transversal manuscript. | not named in the text | 42 s |
 | `paper/figures/make_figures.py` | Generate publication-quality 300-DPI figures for the manuscript. | not named in the text | 2 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 | `paper/verifiers/__init__.py` | Self-contained exact combinatorial and polyhedral verifiers. | not named in the text | not run for this page |
 | `paper/verifiers/ryser_certificates.py` | Self-contained zero-float certificates for Ryser's transversal problem. | Sections 2, 9 | used by `compute.py` |
 
-## What rests on a program
-
-The paper's list of its claims ties no statement to a program.
-
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output. They ended without an error and gave the recorded text files here again byte for byte. Pictures were not compared: they, their file sizes and their checksums depend on the drawing library.
+The timed runs used Python 3.11.2.
 The Python import scan found matplotlib, numpy.
 
-These files belong to the edition 2026-12-28-v7 of the paper.
+These files belong to the edition 2026-12-30-v8 of the paper.
 
 ## Checksums
 

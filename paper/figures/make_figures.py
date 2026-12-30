@@ -171,7 +171,7 @@ def make_discovery_architecture(out_dir: Path) -> None:
     box(
         0.15, 0.12, 5.45, 0.96,
         'Pure-Kernel Lean 4 (70/70 Compared Theorems, 0 sorry)',
-        'Standard axioms only (0 custom axioms); 247/247 declarations checked in\nVerify.lean; 50/50 nonvacuity witnesses in receipt (70/73 claims, 96%).',
+        'Standard axioms only (0 custom axioms); 247/247 declarations checked in\nVerify.lean; 47/47 nonvacuity witnesses in receipt (70/73 claims, 96%).',
         TEAL, bg='#EFFAF7', title_fs=7.0, body_fs=6.1,
     )
     box(
