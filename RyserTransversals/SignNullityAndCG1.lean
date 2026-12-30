@@ -12,7 +12,20 @@ public import RyserTransversals.IntercalatesAndRadii
 public import Mathlib.Algebra.Order.Floor.Ring
 public import Mathlib.Data.Rat.Floor
 
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Best–Wanless 4-Point Walsh–Hadamard Identity, $n = 7$ Total Sign-Nullity Witnesses, Maximal Conflict-Clique Bound, Clique-LP Collapse, & $\mathbb{Z}_4$ $\mathrm{CG}_1$ Upper-Bound Certificates and Exact Rank-2 Separation

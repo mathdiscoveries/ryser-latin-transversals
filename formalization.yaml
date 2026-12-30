@@ -48,7 +48,7 @@ sources:
     type: paper
     relationship: background
     author_endorsement: n/a
-    note: "Formulated the open odd-order transversal existence conjecture (conventionally called Ryser's Conjecture: every odd-order Latin square has at least one transversal). As documented in Best and Wanless (arXiv:1801.02893, 2018), this open existence statement is distinct from the stronger transversal-parity conjecture T(L) = n (mod 2) later attributed to Ryser (1967) in parts of the literature (even half proved by Balasubramanian 1990; odd half false for orders n >= 7); Best and Wanless's translation shows only the odd-order existence conjecture appears in Ryser (1967)."
+    note: "Formulated the open odd-order transversal existence conjecture (conventionally called Ryser's Conjecture: every odd-order Latin square has at least one transversal). As documented in Best and Wanless (arXiv:1801.02893, 2018), this open existence statement is distinct from the stronger transversal-parity conjecture T(L) = n (mod 2) later attributed to Ryser (1967) in parts of the literature (Balasubramanian 1990 proved that every Latin square of positive even order n has an even number of transversals; odd half false for orders n >= 7); Best and Wanless's translation shows only the odd-order existence conjecture appears in Ryser (1967)."
   - title: "Recherches sur une nouvelle espece de quarres magiques"
     authors:
       - "Leonhard Euler"
@@ -72,9 +72,21 @@ sources:
     id: "doi:10.1090/s0002-9939-1952-0050579-7"
     type: paper
     location: "https://doi.org/10.1090/s0002-9939-1952-0050579-7"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Proc. Amer. Math. Soc. 3 (1952), 584-587. Proves that a sequence (a_1, ..., a_n) in a finite abelian group G of order n satisfies sum a_i = 0 iff there exist bijections (b_i) and (c_i) of G realizing the prescribed differences b_i - c_i = a_i for all i; specializing to a_i = x_i (enumerating G) yields complete mappings / orthomorphisms when sum_{x in G} x = 0. This package does not formalize Hall's general sufficiency theorem; cyclicSquare_even_no_transversal and delta_lemma_obstruction establish only the necessity and obstruction direction."
+    note: "Proc. Amer. Math. Soc. 3 (1952), 584-587. Proves that a sequence (a_1, ..., a_n) in a finite abelian group G of order n satisfies sum a_i = 0 iff there exist bijections (b_i) and (c_i) of G realizing the prescribed differences b_i - c_i = a_i for all i; specializing to a_i = x_i (enumerating G) yields complete mappings / orthomorphisms when sum_{x in G} x = 0. The criterion is given here as quoted in Chapelier-Laget, Gerber, Jacon and Lecouvey, Theorem 2.1; the original was not read. C03 (cyclicSquare_even_no_transversal) proves the necessity direction for the sequence that lists the elements of Z_{2k} (k >= 1), whose sum is not 0, and C06 (delta_lemma_obstruction) extends this case to zero-defect Delta-colourings of any Latin square. Neither the necessity direction for other sequences nor Hall's sufficiency theorem is formalized."
+  - title: "Entropy of affine permutations and universality of affine atomic lengths"
+    authors:
+      - "Nathan Chapelier-Laget"
+      - "Thomas Gerber"
+      - "Nicolas Jacon"
+      - "Cédric Lecouvey"
+    id: "arXiv:2603.22256"
+    type: paper
+    location: "https://arxiv.org/abs/2603.22256"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "arXiv preprint (2026). States Hall's theorem of 1952 as Theorem 2.1, the form used here. C03 (cyclicSquare_even_no_transversal) proves its necessity direction for the sequence that lists the elements of Z_{2k} (k >= 1), and C06 (delta_lemma_obstruction) extends this case to zero-defect Delta-colourings of any Latin square. The rest of that theorem, and the paper's own results on affine permutations, are not formalized."
   - title: "The Construction of Orthogonal Latin Squares"
     authors:
       - "Henry B. Mann"
@@ -83,16 +95,26 @@ sources:
     location: "https://doi.org/10.1214/aoms/1177731539"
     relationship: background
     author_endorsement: n/a
-    note: "Ann. Math. Statist. 13 (1942), 418-423. Classical subsquare and block obstructions on Latin square transversals, refined here to the exact odd-order mod-4 Z_2-defect dichotomy."
+    note: "Ann. Math. Statist. 13 (1942), 418-423. Contextual background on complete mappings of groups and the construction of orthogonal Latin squares."
   - title: "On orthogonal Latin squares"
     authors:
       - "Henry B. Mann"
     id: "doi:10.1090/s0002-9904-1944-08127-5"
     type: paper
     location: "https://doi.org/10.1090/s0002-9904-1944-08127-5"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Bull. Amer. Math. Soc. 50 (1944), 249-257. Congruence conditions for orthogonal Latin squares and transversals, refined here to the exact odd-order mod-4 Z_2-defect dichotomy."
+    note: "Bull. Amer. Math. Soc. 50 (1944), 249-257. Mann's theorem, as quoted in Parker and Somer, Theorem 1: for t >= 2, a Latin square of order 4t + 2 has no orthogonal mate if it has a subarray of 2t + 1 rows and 2t + 1 columns in which all entries but at most t belong to one set of 2t + 1 symbols. The original was not read. C09 (z2_defect_lower_bound), C10 (z2_defect_tight) and C11 (z2_min_defect_dichotomy) carry this block obstruction over to odd orders: they determine the minimum number of defect cells over all Latin squares of odd order n and all Z_2-colourings with K = 1. The Lean proves this by its own argument, and Mann's theorem itself is not formalized."
+  - title: "A partial generalization of Mann's theorem concerning orthogonal Latin squares"
+    authors:
+      - "E. T. Parker"
+      - "Lawrence Somer"
+    id: "doi:10.4153/CMB-1988-059-7"
+    type: paper
+    location: "https://doi.org/10.4153/CMB-1988-059-7"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Canad. Math. Bull. 31(4) (1988), 409-413. States Mann's theorem of 1944 as Theorem 1, and in Lemma 2 that a transversal contains an odd number of special cells. These special cells are the defect cells of a Z_2-colouring with K = 1. C09 (z2_defect_lower_bound), C10 (z2_defect_tight) and C11 (z2_min_defect_dichotomy) determine the minimum number of defect cells for such colourings at odd orders, by an argument of our own. The theorems of that paper are not formalized."
   - title: "On a distance of groups and Latin squares"
     authors:
       - "Ales Drapal"
@@ -100,18 +122,18 @@ sources:
     id: "Zbl 0697.05018"
     type: paper
     location: "https://zbmath.org/0697.05018"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Comment. Math. Univ. Carolin. 30 (1989), 621-626. Contextual background: lower bound e ln p + 3 for the Hamming distance from the table of a finite cyclic group of odd order n >= 3 to any other Latin square, where p is the least prime divisor of n (review read); this package certifies the concrete cyclic trade radii at orders 5 and 7 (d_min(Z_5) = 8, d_min(Z_7) = 9) alongside the general d < 2n translation reduction."
+    note: "Comment. Math. Univ. Carolin. 30 (1989), 621-626. Proves the lower bound e ln p + 3 for the Hamming distance from the table of a finite cyclic group of odd order n >= 3 to any other Latin square, where p is the least prime divisor of n (review read). This gives distance at least 8 at n = 5 and at least 9 at n = 7. The first clauses of C39 (z5_perturbation_and_cofactor_radius) and C40 (z7_perturbation_and_cofactor_radii) independently prove these two cases by a trade search verified in Lean. The bound for general n is not formalized, and the squares that attain 8 and 9, the cofactor statements and the d < 2n translation reduction are not attributed to this paper."
   - title: "The size of the smallest Latin trade in a back circulant Latin square"
     authors:
       - "Nicholas J. Cavenagh"
     id: "Zbl 1046.05015"
     type: paper
     location: "https://zbmath.org/1046.05015"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Bull. Inst. Combin. Appl. 38 (2003), 11-18. Gives another proof of the lower bound of Drápal and Kepka, logarithmic in the smallest prime divisor of n, for the size of a Latin trade in the cyclic square (abstract read). The minimum sizes at Z_5 (d = 8) and Z_7 (d = 9) are proved in this package, alongside the Z_7 distance-9 trade classification and cofactor-vanishing radii."
+    note: "Bull. Inst. Combin. Appl. 38 (2003), 11-18. Gives another proof of the lower bound of Drápal and Kepka, logarithmic in the smallest prime divisor of n, for the size of a Latin trade in the cyclic square (abstract read). The bound of Drápal and Kepka gives at least 8 at n = 5 and at least 9 at n = 7. The first clauses of C39 (z5_perturbation_and_cofactor_radius) and C40 (z7_perturbation_and_cofactor_radii) independently prove these two cases by a trade search verified in Lean. The bound for general n is not formalized, and the squares that attain 8 and 9, the Z_7 distance-9 trade classification, the cofactor statements and the d < 2n translation reduction are not attributed to this paper."
   - title: "The number of transversals in a Latin square"
     authors:
       - "Brendan D. McKay"
@@ -129,9 +151,9 @@ sources:
     id: "doi:10.1017/cbo9781139004114.010"
     type: paper
     location: "https://doi.org/10.1017/cbo9781139004114.010"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Surveys in Combinatorics 2011 (2011), 403-437. Survey of transversals in Latin squares, the Delta-lemma, Euler-Maillet obstructions, and Ryser's Conjecture."
+    note: "Surveys in Combinatorics 2011 (2011), 403-437. Survey of transversals in Latin squares, the Delta-lemma, Euler-Maillet obstructions, and Ryser's Conjecture. C03 (cyclicSquare_even_no_transversal) independently proves the classical obstruction that Z_{2k} has no transversal for k >= 1, and C06 (delta_lemma_obstruction) independently proves the Delta-lemma obstruction in the form for zero-defect colourings over any abelian group. The survey's other results are not formalized, and Ryser's Conjecture is neither assumed nor proved."
   - title: "Parity of transversals of Latin squares"
     authors:
       - "Darcy Best"
@@ -168,12 +190,12 @@ sources:
     id: "doi:10.1016/0166-218x(89)90014-0"
     type: paper
     location: "https://doi.org/10.1016/0166-218x(89)90014-0"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Discrete Applied Mathematics 23 (1989), 201-229. Contextual background on clique facets of the three-index assignment polytope motivating our independent rational Chvatal-Gomory multiplier certificates on Z_4."
+    note: "Discrete Applied Mathematics 23 (1989), 201-229. Describes the cliques of the intersection graph of the three-index assignment constraints in three classes (abstract read). The triples (row, column, symbol) of a Latin square induce its conflict graph in that graph. For this case C50 (nonline_conflict_clique_card_le_four) proves that a conflict clique not contained in one row, column or symbol class has at most 4 cells, and C51 (conflict_clique_card_le_max_four) that every conflict clique at order n has at most max(n, 4) cells, both by a case analysis of our own. Neither its description of all cliques nor its facet results are formalized."
   - title: "A new class of facets for the Latin square polytope"
     authors:
-      - "George Appa"
+      - "Gautam Appa"
       - "Dimitris Magos"
       - "Ioannis Mourtos"
     id: "doi:10.1016/j.dam.2005.09.014"
@@ -217,13 +239,13 @@ sources:
     id: "doi:10.1002/jcd.21701"
     type: paper
     location: "https://doi.org/10.1002/jcd.21701"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Journal of Combinatorial Designs 28(5) (2020), 358-365 (arXiv:1905.07071). Proves that every finite group Cayley table possesses a near transversal (partial transversal of size n - 1). Combined with the even-cyclic obstruction T(Z_{2k}) = 0, this gives nu(Z_{2k}) = 2k - 1 for every k >= 1; this package certifies the even-cyclic upper bound nu(Z_{2k}) <= 2k - 1 (C65) and the concrete order-8 exact case nu(Z_8) = 7 (C66)."
+    note: "Journal of Combinatorial Designs 28(5) (2020), 358-365 (arXiv:1905.07071). Proves that every finite group Cayley table possesses a near transversal (partial transversal of size n - 1). C66 (cyclicSquare8_nu_eq_seven) independently proves the case of the group Z_8, by an explicit partial transversal of 7 cells, and with T(Z_8) = 0 obtains nu(Z_8) = 7. Their theorem for other groups is not formalized. Combined with the even-cyclic obstruction T(Z_{2k}) = 0, it gives nu(Z_{2k}) = 2k - 1 for every k >= 1; of this general statement the package proves only the upper bound nu(Z_{2k}) <= 2k - 1 (C65, cyclicSquare_even_partialTransversal_card_le)."
   - title: "On latin squares and the facial structure of related polytopes"
     authors:
-      - "R. Euler"
-      - "R. E. Burkard"
+      - "Reinhardt Euler"
+      - "Rainer E. Burkard"
       - "R. Grommes"
     id: "doi:10.1016/0012-365x(86)90116-0"
     type: paper
@@ -242,7 +264,7 @@ sources:
     note: "Linear Algebra Appl. 131 (1990), 125-129. Contextual background (metadata and abstract checked) proving that every Latin square of positive even order has an even number of transversals."
   - title: "On the Number of Even and Odd Latin Squares of Order p+1"
     authors:
-      - "A. A. Drisko"
+      - "Arthur A. Drisko"
     id: "doi:10.1006/aima.1997.1623"
     type: paper
     location: "https://doi.org/10.1006/aima.1997.1623"
@@ -251,7 +273,7 @@ sources:
     note: "Adv. Math. 128 (1997), 20-35. Contextual background (metadata and abstract checked) on the Alon-Tarsi sign difference for prime plus one orders."
   - title: "The Conjectures of Alon-Tarsi and Rota in Dimension Prime Minus One"
     authors:
-      - "D. G. Glynn"
+      - "David G. Glynn"
     id: "doi:10.1137/090773751"
     type: paper
     location: "https://doi.org/10.1137/090773751"
@@ -260,8 +282,8 @@ sources:
     note: "SIAM J. Discrete Math. 24 (2010), 394-399. Contextual background (metadata and abstract checked) proving, by a formula for a hyperdeterminant, that the numbers of even and odd Latin squares of order p - 1 differ."
   - title: "How not to prove the Alon-Tarsi conjecture"
     authors:
-      - "D. S. Stones"
-      - "I. M. Wanless"
+      - "Douglas S. Stones"
+      - "Ian M. Wanless"
     id: "doi:10.1215/00277630-1543769"
     type: paper
     location: "https://doi.org/10.1215/00277630-1543769"
@@ -270,8 +292,8 @@ sources:
     note: "Nagoya Math. J. 205 (2012), 1-24. Contextual background (metadata and abstract checked) on congruences for the numbers of even and odd Latin squares that keep Drisko's method from extending."
   - title: "Enumeration of MOLS of small order"
     authors:
-      - "J. Egan"
-      - "I. M. Wanless"
+      - "Judith Egan"
+      - "Ian M. Wanless"
     id: "doi:10.1090/mcom/3010"
     type: paper
     location: "https://doi.org/10.1090/mcom/3010"
@@ -280,8 +302,8 @@ sources:
     note: "Math. Comp. 85 (2016), 799-824. Contextual background (metadata and abstract checked) on small-order enumeration of mutually orthogonal Latin squares."
   - title: "Latin Squares with No Transversals"
     authors:
-      - "N. J. Cavenagh"
-      - "I. M. Wanless"
+      - "Nicholas J. Cavenagh"
+      - "Ian M. Wanless"
     id: "doi:10.37236/6481"
     type: paper
     location: "https://doi.org/10.37236/6481"
@@ -290,8 +312,8 @@ sources:
     note: "Electron. J. Combin. 24(2) (2017), P2.45. Contextual background (metadata and abstract checked) on constructions of even-order Latin squares with zero transversals."
   - title: "What did Ryser Conjecture?"
     authors:
-      - "D. Best"
-      - "I. M. Wanless"
+      - "Darcy Best"
+      - "Ian M. Wanless"
     id: "arXiv:1801.02893"
     type: paper
     location: "https://arxiv.org/abs/1801.02893"
@@ -300,11 +322,11 @@ sources:
     note: "arXiv:1801.02893 (2018). Contextual background (arXiv paper and translation of Ryser 1967 inspected) translating Ryser (1967) and distinguishing the open odd-order transversal existence conjecture present in Ryser (1967) from the transversal-parity assertion T(L) = n (mod 2) (odd half false for n >= 7) and the multipartite hypergraph conjecture later misattributed to that paper."
   - title: "The Hall-Paige conjecture, and synchronization for affine and diagonal groups"
     authors:
-      - "J. N. Bray"
-      - "Q. Cai"
-      - "P. J. Cameron"
-      - "P. Spiga"
-      - "H. Zhang"
+      - "John N. Bray"
+      - "Qi Cai"
+      - "Peter J. Cameron"
+      - "Pablo Spiga"
+      - "Hua Zhang"
     id: "arXiv:1811.12671"
     type: paper
     location: "https://arxiv.org/abs/1811.12671"
@@ -313,10 +335,10 @@ sources:
     note: "arXiv:1811.12671 (2019). Contextual background (arXiv paper Section 2 inspected) on the final J_4 case completing the proof of the Hall-Paige conjecture."
   - title: "New bounds for Ryser's conjecture and related problems"
     authors:
-      - "P. Keevash"
-      - "A. Pokrovskiy"
-      - "B. Sudakov"
-      - "L. Yepremyan"
+      - "Peter Keevash"
+      - "Alexey Pokrovskiy"
+      - "Benny Sudakov"
+      - "Liana Yepremyan"
     id: "arXiv:2005.00526"
     type: paper
     location: "https://arxiv.org/abs/2005.00526"
@@ -325,7 +347,7 @@ sources:
     note: "arXiv:2005.00526 (2020). Contextual background (arXiv abstract and metadata checked) proving partial transversals of size n - O(log n / log log n)."
   - title: "A proof of the Ryser-Brualdi-Stein conjecture for large even n"
     authors:
-      - "R. Montgomery"
+      - "Richard Montgomery"
     id: "arXiv:2310.19779"
     type: paper
     location: "https://arxiv.org/abs/2310.19779"
@@ -334,9 +356,9 @@ sources:
     note: "arXiv:2310.19779 (2023). Contextual background (arXiv abstract and metadata checked) proving that for all sufficiently large orders n (even or odd), every Latin square of order n contains a partial transversal of size n - 1, thereby settling the Ryser-Brualdi-Stein conjecture for large even n while full transversals of size n remain open for general odd n."
   - title: "Entropy Bounds for Perfect Matchings in Bipartite Hypergraphs"
     authors:
-      - "T. Dai"
-      - "A. Divoux"
-      - "T. Kelly"
+      - "Tantan Dai"
+      - "Alexander Divoux"
+      - "Tom Kelly"
     id: "arXiv:2506.17652"
     type: paper
     location: "https://arxiv.org/abs/2506.17652"
@@ -345,8 +367,8 @@ sources:
     note: "arXiv:2506.17652 (2025). Contextual background (arXiv abstract and metadata checked) on upper bounds for minimum transversal counts via entropy and block methods."
   - title: "Latin Squares whose transversals intersect in unusual ways"
     authors:
-      - "A. Ghafari"
-      - "I. M. Wanless"
+      - "Afsane Ghafari"
+      - "Ian M. Wanless"
     id: "arXiv:2607.17547"
     type: paper
     location: "https://arxiv.org/abs/2607.17547"
@@ -355,7 +377,7 @@ sources:
     note: "arXiv:2607.17547 (2026). Contextual background (arXiv abstract and metadata checked) on dominant and intersection-restricted transversals in small and moderate orders."
   - title: "Latin Squares with Few Transversals"
     authors:
-      - "Z. Luria"
+      - "Zur Luria"
     id: "arXiv:2609.08624"
     type: paper
     location: "https://arxiv.org/abs/2609.08624"
@@ -364,8 +386,8 @@ sources:
     note: "arXiv:2609.08624 (2026). Contextual background (arXiv abstract and metadata checked) on explicit constructions of odd-order Latin squares with relatively few transversals."
   - title: "Counting Near-Spanning Matchings in Latin Squares and Steiner Triple Systems"
     authors:
-      - "Y. Tang"
-      - "Y. Zhao"
+      - "Yantao Tang"
+      - "Yi Zhao"
     id: "arXiv:2609.11006"
     type: paper
     location: "https://arxiv.org/abs/2609.11006"
@@ -374,10 +396,10 @@ sources:
     note: "arXiv:2609.11006 (2026). Contextual background (arXiv abstract and metadata checked) on asymptotic counting of size n - 1 partial transversals."
   - title: "Counting transversals in Latin squares over groups of even order"
     authors:
-      - "J. A. Davis"
-      - "J. Jedwab"
-      - "I. M. Wanless"
-      - "A. Wiebe"
+      - "James A. Davis"
+      - "Jonathan Jedwab"
+      - "Ian M. Wanless"
+      - "Amy Wiebe"
     id: "arXiv:2610.35611"
     type: paper
     location: "https://arxiv.org/abs/2610.35611"
@@ -387,7 +409,7 @@ sources:
 
   - title: "On the system of two all_different predicates"
     authors:
-      - "George Appa"
+      - "Gautam Appa"
       - "Dimitris Magos"
       - "Ioannis Mourtos"
     id: "doi:10.1016/j.ipl.2005.01.009"
@@ -417,7 +439,7 @@ sources:
   - title: "Small Latin arrays have a near transversal"
     authors:
       - "Darcy Best"
-      - "K. Pula"
+      - "Kyle Pula"
       - "Ian M. Wanless"
     id: "arXiv:1911.05936"
     type: paper

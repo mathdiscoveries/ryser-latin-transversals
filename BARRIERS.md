@@ -35,8 +35,9 @@ the current Lean certificate.
 - **Historical note:** In his 1967 Oberwolfach paper (*Neuere Probleme der Kombinatorik*,
   translated in Best & Wanless, `arXiv:1801.02893`, 2018), Ryser stated this open odd-order
   existence conjecture; it is distinct from the stronger transversal-parity conjecture
-  $T(L) \equiv n \pmod 2$ later attributed to that paper in parts of the literature (whose even
-  half was proved by Balasubramanian 1990 and whose odd half fails for orders $n \ge 7$, e.g.,
+  $T(L) \equiv n \pmod 2$ later attributed to that paper in parts of the literature
+  (Balasubramanian 1990 proved that every Latin square of positive even order $n$ has an even
+  number of transversals, and the odd half of the conjecture fails for orders $n \ge 7$, e.g.,
   `n7TotalNullWit24` with $T = 24$, `n7TotalNullWit16` with $T = 16$, and `n7EvenPos` with
   $T = 30$; Best & Wanless show that only the odd-order existence conjecture appears in
   Ryser 1967).

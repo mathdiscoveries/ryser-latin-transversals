@@ -17,7 +17,12 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.Perm.Sign
 
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Tauto
 
 /-!
 # Foundations for `RyserTransversals`: Latin Squares, Transversals, Cayley Tables, and Exact Kernel Enumeration

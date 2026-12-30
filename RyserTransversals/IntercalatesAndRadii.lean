@@ -10,7 +10,17 @@ public import RyserTransversals.Basic
 public import RyserTransversals.DeltaAndGroupMates
 public import Mathlib.Data.Nat.Prime.Basic
 
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Associated
+import Mathlib.Data.Nat.Prime.Int
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Tauto
 
 /-!
 # Intercalates, Translation-Autotopism Reduction, Vandermonde Formula, and Pure-Kernel $\mathbb{Z}_5$ / $\mathbb{Z}_7$ Perturbation & Cofactor Vanishing Radii

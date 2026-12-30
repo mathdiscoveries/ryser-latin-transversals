@@ -345,7 +345,7 @@ RyserTransversals.instGroupF21 : Group RyserTransversals.F21
 RyserTransversals.card_F21 : Fintype.card RyserTransversals.F21 = 21
 'RyserTransversals.card_F21' depends on axioms: [propext, Classical.choice, Quot.sound]
 RyserTransversals.F21_nonabelian : ∃ x y, x * y ≠ y * x
-'RyserTransversals.F21_nonabelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RyserTransversals.F21_nonabelian' depends on axioms: [propext, Quot.sound]
 RyserTransversals.f21Equiv : Fin 21 ≃ RyserTransversals.F21
 'RyserTransversals.f21Equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
 RyserTransversals.f21_orthogonalMate_and_no_intercalate : RyserTransversals.IsOrthogonalMate

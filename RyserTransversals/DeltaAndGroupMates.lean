@@ -10,7 +10,19 @@ public import RyserTransversals.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.Logic.Equiv.Fin.Basic
 
-import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Group
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NthRewrite
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Universal Odd-Order $\Delta$-Lemma No-Go, Mod-4 $\mathbb{Z}_2$-Defect Law, Odd-Order Group Orthogonal Mates, and Heterogeneous Block Extensions

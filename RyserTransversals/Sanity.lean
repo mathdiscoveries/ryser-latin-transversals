@@ -7,15 +7,16 @@ module
 
 public import RyserTransversals
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Kernel-Checked Hypothesis-Satisfiability Witnesses and Definition Tests (`RyserTransversals.Sanity`)
 
 Provides:
-1. Constructive hypothesis-satisfiability witnesses (`∃ ..., True`) for every binder-bearing compared
-   theorem in `Challenge.lean` (all 50 binder-bearing theorems of the 70 compared theorems;
-   the remaining 20 are zero-leading-binder closed propositions);
+1. Constructive hypothesis-satisfiability witnesses (`∃ ..., True`) for the 47 of the 70 compared
+   theorems in `Challenge.lean` that need one (of the other 23, 20 are zero-leading-binder closed
+   propositions, and 3 quantify over one natural number and have no hypothesis);
 2. Affirmative and negative/mutant tests for every public `def` and `structure` in
    `Challenge.lean` (all 78 non-instance definitions and structures).
 
@@ -740,7 +741,7 @@ theorem ls9FewTrans_pos : transversalCount ls9FewTrans = 68 :=
 
 theorem ls9FewTrans_neg : (ls9FewTrans.entry 0 0).val ≠ 0 := by decide
 
-/-! ## 3. Hypothesis-Satisfiability Witnesses for All 50 Binder-Bearing Compared Theorems -/
+/-! ## 3. Hypothesis-Satisfiability Witnesses for the 47 Compared Theorems That Need One -/
 
 -- [C01] transversalCount_ge_sub_hammingDist_of_disjoint
 theorem transversalCount_ge_sub_hammingDist_of_disjoint_nonvacuous :
@@ -762,16 +763,6 @@ theorem transversalCount_ge_sub_hammingDist_nonvacuous :
 theorem cyclicSquare_even_no_transversal_nonvacuous :
     ∃ (k : ℕ) (_ : 1 ≤ k), True :=
   ⟨1, le_refl 1, trivial⟩
-
--- [C04] cyclicSquare_odd_has_transversal
-theorem cyclicSquare_odd_has_transversal_nonvacuous :
-    ∃ _k : ℕ, True :=
-  ⟨0, trivial⟩
-
--- [C05] cyclicSquare_odd_transversalCount_pos
-theorem cyclicSquare_odd_transversalCount_pos_nonvacuous :
-    ∃ _k : ℕ, True :=
-  ⟨0, trivial⟩
 
 -- [C06] cyclicSquare_even_partialTransversal_card_le
 theorem cyclicSquare_even_partialTransversal_card_le_nonvacuous :
@@ -892,11 +883,6 @@ theorem turnIntercalate_k0Transversals_eq_nonvacuous :
 theorem turnIntercalate_transversalCount_change_nonvacuous :
     ∃ (n : ℕ) (L : LatinSquare n) (_ : Intercalate L), True :=
   ⟨4, kleinFourSquare, kleinFourIntercalate, trivial⟩
-
--- [C34] intercalateCount_cyclic_even
-theorem intercalateCount_cyclic_even_nonvacuous :
-    ∃ _m : ℕ, True :=
-  ⟨2, trivial⟩
 
 -- [C35] vandermonde_mul_signedSumCS
 theorem vandermonde_mul_signedSumCS_nonvacuous :

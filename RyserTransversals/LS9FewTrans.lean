@@ -8,8 +8,6 @@ module
 public import RyserTransversals.Defs
 public import RyserTransversals.Basic
 
-import Mathlib.Tactic
-
 /-!
 # Pure-Kernel Concrete Order-9 Witness (`LS9fewtrans`, $T = 68$)
 

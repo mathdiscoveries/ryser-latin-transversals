@@ -53,6 +53,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.4153/CMB-1988-059-7",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1007/s10623-006-0012-8",
       "relation": "references",
       "resource_type": "publication-article"
@@ -199,6 +204,11 @@
     },
     {
       "identifier": "https://arxiv.org/abs/2611.12780",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2603.22256",
       "relation": "references",
       "resource_type": "publication-preprint"
     },
