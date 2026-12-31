@@ -4,7 +4,7 @@ These are the programs of the paper, with the files they read and write. The Lea
 
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
-| `paper/compute.py` | Hermetic exact computation script for Ryser's transversal manuscript. | not named in the text | 42 s |
+| `paper/compute.py` | Hermetic exact computation script for Ryser's transversal manuscript. | not named in the text | 40 s |
 | `paper/figures/make_figures.py` | Generate publication-quality 300-DPI figures for the manuscript. | not named in the text | 2 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 | `paper/verifiers/__init__.py` | Self-contained exact combinatorial and polyhedral verifiers. | not named in the text | not run for this page |
@@ -17,7 +17,9 @@ The timed programs ran in a fresh copy without their recorded output. They ended
 The timed runs used Python 3.11.2.
 The Python import scan found matplotlib, numpy.
 
-These files belong to the edition 2026-12-30-v8 of the paper.
+These files belong to the edition 2026-12-31-v6 of the paper.
+<!-- One edition, two numbers: readers count the editions that were published, the folder below is numbered by draft. -->
+<!-- edition folder 2026-12-31-v9 -->
 
 ## Checksums
 
